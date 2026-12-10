@@ -1,0 +1,173 @@
+"""Generates migration v2: staff role (calendar work, no money), news, analytics events."""
+import re
+ROOT = '/home/claude/grabagit-booking'
+m1 = open(f'{ROOT}/supabase/migrations/20261210000000_init.sql').read()
+
+def fn(name):
+    a = m1.index(f'create or replace function public.{name}(')
+    b = m1.index('end $$;', a) + len('end $$;')
+    return m1[a:b].replace('is_admin()', 'is_staff()').replace("'admins only'", "'studio staff only'")
+
+calendar_fns = '\n\n'.join(fn(n) for n in ['book_lessons', 'move_lesson', 'cancel_lesson', 'join_group', 'leave_group', 'cancel_session'])
+
+sql = f"""-- GRAB A GIT · v2: staff role, news, analytics
+-- staff = studio helpers: calendar, groups, families, news; no prices paid, balances or payments.
+begin;
+
+alter table public.profiles drop constraint if exists profiles_role_check;
+alter table public.profiles add constraint profiles_role_check check (role in ('parent','staff','admin'));
+
+create or replace function public.is_staff() returns boolean
+language sql stable security definer set search_path = public as $$
+  select exists (select 1 from profiles where id = auth.uid() and role in ('staff','admin'));
+$$;
+
+-- calendar functions: studio staff may act for any family
+{calendar_fns}
+
+-- reads for staff
+drop policy if exists kids_read on public.kids;
+create policy kids_read on public.kids for select to authenticated using (parent_id = auth.uid() or is_staff());
+drop policy if exists enr_read on public.enrollments;
+create policy enr_read on public.enrollments for select to authenticated using (owns_kid(kid_id) or is_staff());
+drop policy if exists enr_admin on public.enrollments;
+create policy enr_admin on public.enrollments for all to authenticated using (is_staff()) with check (is_staff());
+drop policy if exists abs_read on public.absences;
+create policy abs_read on public.absences for select to authenticated using (owns_kid(kid_id) or is_staff());
+drop policy if exists abs_insert on public.absences;
+create policy abs_insert on public.absences for insert to authenticated with check (owns_kid(kid_id) or is_staff());
+drop policy if exists abs_delete on public.absences;
+create policy abs_delete on public.absences for delete to authenticated using (owns_kid(kid_id) or is_staff());
+drop policy if exists ovr_admin on public.session_overrides;
+create policy ovr_admin on public.session_overrides for all to authenticated using (is_staff()) with check (is_staff());
+drop policy if exists teachers_admin on public.teachers;
+create policy teachers_admin on public.teachers for all to authenticated using (is_staff()) with check (is_staff());
+drop policy if exists groups_admin on public.groups;
+create policy groups_admin on public.groups for all to authenticated using (is_staff()) with check (is_staff());
+
+-- staff see lessons and people without any money fields
+create or replace function public.staff_lessons(p_from date, p_to date)
+returns table (id uuid, kid_id uuid, teacher_id uuid, instrument text, date date, start time, dur int, status text)
+language plpgsql stable security definer set search_path = public as $$
+begin
+  if not is_staff() then raise exception 'studio staff only'; end if;
+  return query select l.id, l.kid_id, l.teacher_id, l.instrument, l.date, l.start, l.dur, l.status
+               from lessons l where l.date between p_from and p_to;
+end $$;
+
+create or replace function public.staff_people()
+returns table (id uuid, role text, name text, phone text, email text, lang text, created_at timestamptz)
+language plpgsql stable security definer set search_path = public as $$
+begin
+  if not is_staff() then raise exception 'studio staff only'; end if;
+  return query select p.id, p.role, p.name, p.phone, p.email, p.lang, p.created_at from profiles p;
+end $$;
+
+-- admin gives a role to an existing account (by e-mail)
+create or replace function public.set_role(p_email text, p_role text)
+returns void language plpgsql security definer set search_path = public as $$
+declare n int;
+begin
+  if not is_admin() then raise exception 'admins only'; end if;
+  if p_role not in ('parent','staff','admin') then raise exception 'bad role'; end if;
+  if lower(p_email) = lower((select email from profiles where id = auth.uid())) and p_role <> 'admin' then
+    raise exception 'you cannot remove your own admin role'; end if;
+  update profiles set role = p_role where lower(email) = lower(trim(p_email));
+  get diagnostics n = row_count;
+  if n = 0 then raise exception 'no account with this e-mail'; end if;
+end $$;
+
+-- ============ removing a student from an account (archive, keeps payment history) ============
+alter table public.kids add column if not exists archived_at timestamptz;
+create or replace function public.archive_kid(p_kid uuid)
+returns json language plpgsql security definer set search_path = public as $$
+declare k kids; ch int; l lessons; cancelled int := 0; kept int := 0; cur text := month_of(local_now()::date);
+begin
+  select * into k from kids where id = p_kid for update;
+  if k is null or not (is_staff() or k.parent_id = auth.uid()) then raise exception 'not your child'; end if;
+  if k.archived_at is not null then return json_build_object('cancelled',0,'kept',0); end if;
+  select cancel_h into ch from settings where id = 1;
+  perform set_config('gag.internal', '1', true);
+  for l in select * from lessons where kid_id = p_kid and status = 'booked' and (date + start) > local_now() for update loop
+    if is_staff() or (l.date + l.start) >= local_now() + make_interval(hours => ch) then
+      update lessons set status = 'cancelled', paid = false where id = l.id;
+      if l.paid then update profiles set credit = credit + l.price where id = k.parent_id; end if;
+      cancelled := cancelled + 1;
+    else
+      kept := kept + 1;          -- less than 24 h away: stays, as with a normal cancellation
+    end if;
+  end loop;
+  delete from enrollments where kid_id = p_kid and from_month > cur;
+  update enrollments set to_month = cur where kid_id = p_kid and (to_month is null or to_month > cur);
+  update kids set archived_at = now() where id = p_kid;
+  return json_build_object('cancelled', cancelled, 'kept', kept);
+end $$;
+-- parents remove students only through archive_kid
+drop policy if exists kids_delete on public.kids;
+create policy kids_delete on public.kids for delete to authenticated using (is_admin());
+
+-- ============ news ============
+create table if not exists public.news (
+  id uuid primary key default gen_random_uuid(),
+  title text not null check (char_length(title) between 1 and 160),
+  body text not null default '' check (char_length(body) <= 4000),
+  pinned boolean not null default false,
+  published boolean not null default true,
+  author uuid default auth.uid(),
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+alter table public.news enable row level security;
+drop policy if exists news_read on public.news;
+create policy news_read on public.news for select to authenticated using (published or is_staff());
+drop policy if exists news_write on public.news;
+create policy news_write on public.news for all to authenticated using (is_staff()) with check (is_staff());
+grant select, insert, update, delete on public.news to authenticated;
+
+-- ============ analytics & crash reports ============
+create table if not exists public.app_events (
+  id bigserial primary key,
+  user_id uuid default auth.uid(),
+  name text not null check (char_length(name) <= 64),
+  props jsonb not null default '{{}}',
+  app text check (app in ('parent','admin')),
+  path text,
+  ua text,
+  created_at timestamptz not null default now()
+);
+create index if not exists app_events_time on public.app_events (created_at desc);
+create index if not exists app_events_name on public.app_events (name, created_at desc);
+alter table public.app_events enable row level security;
+drop policy if exists ev_insert on public.app_events;
+create policy ev_insert on public.app_events for insert to anon, authenticated
+  with check ((user_id is null or user_id = auth.uid()) and pg_column_size(props) < 4000);
+drop policy if exists ev_read on public.app_events;
+create policy ev_read on public.app_events for select to authenticated using (is_admin());
+grant insert on public.app_events to anon, authenticated;
+grant select on public.app_events to authenticated;
+grant usage, select on sequence public.app_events_id_seq to anon, authenticated;
+
+-- every payment also lands in the event log (stub, Stripe or cash)
+create or replace function public.log_payment() returns trigger
+language plpgsql security definer set search_path = public as $$
+begin
+  insert into app_events (user_id, name, props, app)
+  values (new.parent_id, 'payment_recorded',
+          jsonb_build_object('payment_id', new.id, 'total', new.total, 'credit', new.credit, 'method', new.method, 'items', coalesce(array_length(new.items,1),0)),
+          case when new.method = 'cash' then 'admin' else 'parent' end);
+  return new;
+end $$;
+drop trigger if exists payments_log on public.payments;
+create trigger payments_log after insert on public.payments for each row execute function public.log_payment();
+
+grant execute on all functions in schema public to authenticated;
+revoke execute on function public.finalize_checkout(uuid, text, text) from public, anon, authenticated;
+revoke execute on function public.charge_price(text, uuid) from public, anon, authenticated;
+grant execute on function public.finalize_checkout(uuid, text, text) to service_role;
+
+insert into public.news (title, body, pinned) values
+ ('Witamy w nowym kalendarzu lekcji!', 'Tu zapiszesz dziecko na lekcje i do grup, przełożysz lub odwołasz zajęcia i zapłacisz online. Zacznij od dodania ucznia w Profilu.', true);
+commit;
+"""
+open(f'{ROOT}/supabase/migrations/20261211000000_staff_news_analytics.sql', 'w').write(sql)
+print('ok', len(sql))

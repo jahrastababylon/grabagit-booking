@@ -20,21 +20,31 @@
 - места в группах;
 - кто что видит: родитель видит только свои данные, о чужих занятиях знает только, что это время занято.
 
-Тесты прав доступа: `test/test_db.py`, 51 проверка.
+Тесты прав доступа: `test/test_db.py` (51) и `test/test_v2.py` (31): роли, деньги, новости, аналитика, удаление ученика.
+
+Аналитика и ошибки пишутся в таблицу `app_events` (без внешних сервисов, RODO-friendly); оплаты попадают туда автоматически триггером. Смотреть: панель → Analityka.
 
 ## Первый запуск (один раз)
 
-1. **База.** Supabase → SQL Editor → New query → вставить весь файл `supabase/setup_all.sql` → Run.
+1. **База.** Supabase → SQL Editor → New query → вставить `supabase/setup_full.sql` → Run (новый проект).
+   Если v1 уже стоит: запустить только `supabase/migrations/20261211000000_staff_news_analytics.sql`.
 2. **Адреса для входа.** Supabase → Authentication → URL Configuration:
    - Site URL: `https://jahrastababylon.github.io/grabagit-booking/`
    - Redirect URLs: добавить `https://jahrastababylon.github.io/grabagit-booking/**`
-3. **Почта.** Встроенная почта Supabase отправляет лишь несколько писем в час. Для теста можно выключить подтверждение: Authentication → Sign In / Providers → Email → Confirm email. Перед запуском лучше подключить свой SMTP: Authentication → Emails → SMTP Settings.
-4. **Админ.** Анна регистрируется в приложении для родителей, после этого в SQL Editor:
+3. **Письма с брендингом.** Supabase → Authentication → Emails → Templates:
+   - *Confirm signup*: тема `GRAB A GIT · Potwierdź konto`, тело — `supabase/email/confirm-signup.html`
+   - *Reset password*: тема `GRAB A GIT · Ustaw nowe hasło`, тело — `supabase/email/reset-password.html`
+   Ссылка в письме ведёт сразу на наш сайт (`?token_hash=…`), сайт сам подтверждает аккаунт. Site URL должен заканчиваться на `/`.
+   Отправитель «GRAB A GIT» вместо «Supabase Auth» — только со своим SMTP: Authentication → Emails → SMTP Settings
+   (быстро: Gmail студии, smtp.gmail.com:465, логин grabagitstudio@gmail.com + пароль приложения Google; лучше: Brevo/Resend с доменом grabagitstudio.pl).
+4. **Почта (лимиты).** Встроенная почта Supabase отправляет лишь несколько писем в час. Для теста можно выключить подтверждение: Authentication → Sign In / Providers → Email → Confirm email. Перед запуском лучше подключить свой SMTP: Authentication → Emails → SMTP Settings.
+5. **Админ.** Анна регистрируется в приложении для родителей, после этого в SQL Editor:
    ```sql
    update public.profiles set role = 'admin' where email = 'grabagitstudio@gmail.com';
    ```
    Затем входит в панель студии по ссылке `admin.html`.
-5. **Настоящие данные.** В панели проверить часы работы преподавателей, цены и группы (сейчас там примерные цены групп).
+6. **Роли.** Админ: Ustawienia → Zespół → e-mail + роль. *Obsługa* видит календарь, группы, семьи, новости, но не цены, оплаты и балансы.
+7. **Настоящие данные.** В панели проверить часы работы преподавателей, цены и группы (сейчас там примерные цены групп).
 
 ## Когда откроется Stripe
 

@@ -52,6 +52,7 @@ m = src.copy(); m.thumbnail((150, 228), Image.LANCZOS)
 icon.alpha_composite(m, ((256 - m.width) // 2, (256 - m.height) // 2))
 icon.resize((64, 64), Image.LANCZOS).save(f'{W}/favicon.png')
 icon.resize((180, 180), Image.LANCZOS).save(f'{W}/apple-touch-icon.png')
+shutil.copy(f'{ROOT}/assets/email-logo.png', f'{W}/email-logo.png')
 
 # ---- single-file demo (no backend, #admin for the panel) ----
 os.makedirs(f'{ROOT}/dist', exist_ok=True)

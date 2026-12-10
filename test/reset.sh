@@ -1,0 +1,5 @@
+#!/bin/bash
+# fresh local database: auth stub + v1 + v2 (+ optional test users)
+cd /home/claude/grabagit-booking
+P="psql -h /tmp/pg -p 5544 -U postgres -v ON_ERROR_STOP=1 -q"
+$P -c "drop database if exists gag" -c "create database gag" >/dev/null && $P -d gag -f test/00_auth_stub.sql && $P -d gag -f test/01_supabase_extras.sql && $P -d gag -f supabase/setup_all.sql 2>/dev/null && $P -d gag -f supabase/migrations/20261211000000_staff_news_analytics.sql 2>/dev/null

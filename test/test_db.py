@@ -124,7 +124,7 @@ sid = f'{pair}@{sat}'
 q("select pay_stub(%s,false)", ([f'ses:{sid}:{kA2}'],), who=A)
 q("select cancel_session(%s)", (sid,), who=ADM)
 check('studio cancels paid pair session -> 50 zł back to balance', q("select credit from profiles where id=%s", (A,))[0][0] == 50)
-raises('parent cancels a group session', "select cancel_session(%s)", (sid,), who=A, text='admins only')
+raises('parent cancels a group session', "select cancel_session(%s)", (sid,), who=A, text='staff only')
 # credit applies on next payment
 nxt_l = q("select id from lessons where kid_id=%s and status='booked' and not paid limit 1", (kA,))[0][0]
 co2 = q("select checkout_create(%s,false)", ([f'les:{nxt_l}'],), who=A)[0][0]
