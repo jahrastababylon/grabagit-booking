@@ -166,9 +166,16 @@ Object.assign(TX.uk,{
  rodoL:'Приймаю {a}правила студії{/a} та обробку моїх даних і даних учня для проведення занять (RODO). *',photoL:'Погоджуюсь на публікацію фото й відео із занять і концертів у медіа студії (необов\'язково).',needRodo:'Позначте згоду RODO — без неї ми не можемо створити акаунт.',consT:'Згоди',consAsk:'Підтвердіть згоди',consAskD:'Правила студії вимагають згоди на обробку даних. Згода на фото добровільна, її можна змінити в профілі.',rodoAt:'RODO прийнято',photoYes:'Фото: так',photoNo:'Фото: ні',
  dueBy:'Термін оплати',dueDate:'до {x}',dueWas:'минув {x}',dueHint:'Заняття поточного місяця та борги.'
 });
+Object.assign(TX.pl,{cnoteL:'Wiadomość dla studia (nieobowiązkowo)',cnoteLS:'Wiadomość dla rodziny (nieobowiązkowo)',cnotePh:'Np. choroba, wyjazd. Nie musisz podawać powodu.',cnoteT:'Wiadomość przy odwołaniu',byFam:'od rodziny',byStudio:'od studia',at_cancel:'Odwołania (7 dni)',t_cancelled:'Odwołane zajęcia',noMsg:'bez wiadomości',details:'Szczegóły'});
+Object.assign(TX.en,{cnoteL:'Message to the studio (optional)',cnoteLS:'Message to the family (optional)',cnotePh:'E.g. illness, a trip. You don\'t have to give a reason.',cnoteT:'Cancellation message',byFam:'from the family',byStudio:'from the studio',at_cancel:'Cancellations (7 days)',t_cancelled:'Cancelled classes',noMsg:'no message',details:'Details'});
+Object.assign(TX.uk,{cnoteL:'Повідомлення студії (необов\'язково)',cnoteLS:'Повідомлення родині (необов\'язково)',cnotePh:'Напр. хвороба, поїздка. Причину вказувати не обов\'язково.',cnoteT:'Повідомлення при скасуванні',byFam:'від родини',byStudio:'від студії',at_cancel:'Скасування (7 днів)',t_cancelled:'Скасовані заняття',noMsg:'без повідомлення',details:'Деталі'});
+function cancelBox(l){
+ if(live(l)&&l.status!=='late'||(!l.cancelNote&&!l.cancelledBy))return '';
+ return `<div class="tnote cn">${ic('x',18)}<div><b>${t('cnoteT')}</b>${l.cancelledBy?`<span class="bd mute">${t(l.cancelledBy==='studio'?'byStudio':'byFam')}</span>`:''}${l.cancelNote?`<p>${esc(l.cancelNote).replace(/\n/g,'<br>')}</p>`:`<p class="note" style="margin:6px 0 0">${t('noMsg')}</p>`}</div></div>`;
+}
 const RULES_URL='https://grabagitstudio.pl/';
 const tl=k=>t(k).replace('{a}',`<a href="${RULES_URL}" target="_blank" rel="noopener">`).replace('{/a}','</a>');
-const KEY='gag.db.v5';
+const KEY='gag.db.v6';
 const DEF={price:{30:70,45:100,60:130},rent:50,cancelH:24,dueDay:10,trial:true,room:{price:50,promo:30,code:'solo',open:9,close:22}};
 const ROOMC='#56607a';
 function seed(){
@@ -215,6 +222,7 @@ function seed(){
  const evNames=['view','login','booking_created','checkout_started','payment_succeeded','group_joined','lesson_cancelled','absence_reported'],events=[];
  for(let i=0;i<14;i++)for(let j=0;j<(3+((i*7)%5));j++){const nm=evNames[(i+j)%evNames.length];events.push({id:uid(),name:nm,userId:['u1','u2','u3'][j%3],app:'parent',props:{},path:'/',ua:'demo',at:ago(i)+'T1'+(j%9)+':00:00'})}
  events.push({id:uid(),name:'error',userId:'u2',app:'parent',props:{msg:'Przykładowy błąd: brak połączenia',src:'app.js',line:120},path:'/',ua:'demo',at:ago(1)+'T18:20:00'});
+ {const zl2=lessons.filter(l=>l.kidId==='k1'&&l.date>ymd(addD(now,8))).sort(cmp)[0];if(zl2)Object.assign(zl2,{status:'cancelled',cancelNote:'Wyjeżdżamy do babci na weekend, Zosia wróci w kolejnym tygodniu.',cancelledBy:'parent',cancelledAt:new Date(Date.now()-36e5*20).toISOString()})}
  const nxt=dw=>{let d=addD(now,3);while(d.getDay()!==dw)d=addD(d,1);return ymd(d)};
  const rooms=[{id:uid(),parentId:'u2',date:nxt(6),start:'14:00',hours:2,price:100,promo:false,band:'Olek & Friends',status:'booked',paid:false},
   {id:uid(),parentId:'u1',date:nxt(3),start:'19:00',hours:1,price:30,promo:true,band:'',status:'booked',paid:false}];
@@ -230,7 +238,7 @@ const price=d=>+db.settings.price[d];
 const hm=s=>s?String(s).slice(0,5):s;
 const mapUser=u=>({id:u.id,role:u.role,name:u.name,phone:u.phone,email:u.email,credit:u.credit,lang:u.lang,created:String(u.created_at||'').slice(0,10),teacherId:u.teacher_id||null,consKnown:'rodo_at' in u,rodo:u.rodo_at?String(u.rodo_at).slice(0,10):null,photo:!!u.photo_consent});
 const mapSet=st=>({price:st.price,rent:st.rent,cancelH:st.cancel_h,dueDay:st.due_day,stub:st.stub_payments,trial:st.trial_enabled!==false,room:{price:st.room_price??DEF.room.price,promo:st.room_promo_price??DEF.room.promo,code:st.room_promo_code??DEF.room.code,open:st.room_open??DEF.room.open,close:st.room_close??DEF.room.close}});
-const mapLes=(l,stf)=>({id:l.id,kidId:l.kid_id,teacherId:l.teacher_id,instrument:l.instrument,date:l.date,start:hm(l.start),dur:l.dur,price:l.price||0,status:l.status,paid:stf?true:l.paid,trial:!!l.trial,attended:l.attended??null,note:l.note||''});
+const mapLes=(l,stf)=>({cancelNote:l.cancel_note||'',cancelledBy:l.cancelled_by||'',cancelledAt:l.cancelled_at||null,id:l.id,kidId:l.kid_id,teacherId:l.teacher_id,instrument:l.instrument,date:l.date,start:hm(l.start),dur:l.dur,price:l.price||0,status:l.status,paid:stf?true:l.paid,trial:!!l.trial,attended:l.attended??null,note:l.note||''});
 const mapRoom=x=>({id:x.id,parentId:x.user_id,date:x.date,start:hm(x.start),hours:x.hours,price:x.price,promo:x.promo,band:x.band||'',status:x.status,paid:x.paid});
 const R=async(fn,args)=>{const {data,error}=await sb.rpc(fn,args);if(error)throw error;return data};
 const T=async q=>{const {data,error}=await q;if(error)throw error;return data};
@@ -299,7 +307,7 @@ const Live={
  setPass:(uid,pass)=>R('admin_set_password',{p_user:uid,p_password:pass}),
  consent:(rodo,photo)=>T(sb.from('profiles').update(Object.assign({photo_consent:photo},rodo?{rodo_at:new Date().toISOString()}:{})).eq('id',me.id)),
  move:(id,date,start,tch)=>R('move_lesson',{p_id:id,p_date:date,p_start:start,p_teacher:tch}),
- cancel:id=>R('cancel_lesson',{p_id:id}),
+ cancel:(id,note)=>R('cancel_lesson',{p_id:id,...(note?{p_note:note}:{})}),
  join:(g,kid,m)=>R('join_group',{p_group:g,p_kid:kid,p_month:m}),
  leave:e=>R('leave_group',{p_enr:e}),
  absence:(sid,kid,on)=>on?T(sb.from('absences').insert({session_id:sid,kid_id:kid})):T(sb.from('absences').delete().eq('session_id',sid).eq('kid_id',kid)),
@@ -606,6 +614,7 @@ function itemHTML(x){
   return `<button class="les grp ${x.status}" data-a="gp:${x.id}~${x.kidId}" style="--c:${colorOf(x)}"><span class="tm">${x.start}<small>${x.dur} ${t('min')}</small></span><span class="inf"><b>${esc(kid(x.kidId).name)} · ${esc(g.name)}</b><small>${t('group')} · ${esc(te.name)}</small></span>${badge(x)}</button>`;
  }
  const k=kid(x.kidId);
+ if(x.cancelNote&&x.status!=='booked')return `<button class="les ${x.status}" data-a="les:${x.id}" style="--c:${colorOf(x)}"><span class="tm">${x.start}<small>${x.dur} ${t('min')}</small></span><span class="inf"><b>${esc(k.name)} · ${t('i_'+x.instrument)}</b><small>„${esc(x.cancelNote.length>60?x.cancelNote.slice(0,60)+'…':x.cancelNote)}”</small></span>${badge(x)}</button>`;
  const sub=isTeacher()?(x.attended===true?'✓ '+t('wasHere'):x.attended===false?t('wasNot'):esc(parentOf(k).name)):isStudio()?esc(parentOf(k).name):esc(te.name)+(x.note?' · '+t('noteFromT'):'');
  return `<button class="les ${x.status}" data-a="les:${x.id}" style="--c:${colorOf(x)}"><span class="tm">${x.start}<small>${x.dur} ${t('min')}</small></span><span class="inf"><b>${esc(k.name)} · ${t('i_'+x.instrument)}</b><small>${sub}</small></span>${badge(x)}</button>`;
 }
@@ -737,7 +746,8 @@ function openLesson(id,mode){
  const h=(dtOf(l)-new Date())/36e5,fut=h>0,free=h>=db.settings.cancelH;
  let foot='',note='';
  if(mode==='cancel'){
-  note=`<div class="box${free||st?'':' hot'}"><p>${st?t('cancelTeacher'):free?t('cancelFree'):t('cancelLate')}</p>${l.paid&&(free||st)?`<p>${t('creditNote')}</p>`:''}</div>`;
+  note=`<div class="box${free||st?'':' hot'}"><p>${st?t('cancelTeacher'):free?t('cancelFree'):t('cancelLate')}</p>${l.paid&&(free||st)?`<p>${t('creditNote')}</p>`:''}</div>
+  <div class="form" style="margin-top:12px"><label>${st?t('cnoteLS'):t('cnoteL')}<textarea id="cnote" maxlength="500" placeholder="${t('cnotePh')}"></textarea></label></div>`;
   foot=`<div class="row"><button class="btn ghost" data-a="les:${id}">${t('keep')}</button><button class="btn hot" data-a="docancel:${id}">${t('confirmCancel')}</button></div>`;
  }else{
   const b=[];
@@ -753,14 +763,16 @@ function openLesson(id,mode){
  <dt>${t('teacher')}</dt><dd>${esc(te.name)}</dd>
  ${st?`<dt>${t('family')}</dt><dd><button class="lnk" data-a="fam:${p.id}">${esc(p.name)}</button><br>${esc(p.phone||'')} · ${esc(p.email||'')}</dd>`:''}
  ${st&&!canMoney()?`<dt>${t('length')}</dt><dd>${l.dur} ${t('min')} ${badge(l)}</dd>`:`<dt>${t('price')}</dt><dd>${l.trial?t('st_trial'):zl(l.price)} · ${l.dur} ${t('min')} &nbsp;${l.trial?'':badge(l)}</dd>`}
- <dt>${t('place')}</dt><dd>ul. Friedleina 3/1a, Kraków</dd></dl>${noteBox(l.note,l.attended)}${note}</div><footer class="shf">${foot}</footer>`,st);
+ <dt>${t('place')}</dt><dd>ul. Friedleina 3/1a, Kraków</dd></dl>${cancelBox(l)}${noteBox(l.note,l.attended)}${note}</div><footer class="shf">${foot}</footer>`,st);
 }
 function doCancel(id){
- track('lesson_cancelled',{by:me.role});
- if(LIVE)return liveDo(()=>Live.cancel(id),t('cancelledT'),()=>{closeSheet();S.pick=null});
+ const msg=($('#cnote')?.value||'').trim().slice(0,500);
+ track('lesson_cancelled',{by:me.role,msg:!!msg});
+ if(LIVE)return liveDo(()=>Live.cancel(id,msg),t('cancelledT'),()=>{closeSheet();S.pick=null});
  const l=lesson(id),h=(dtOf(l)-new Date())/36e5;
  if(isStudio()||h>=db.settings.cancelH){l.status='cancelled';if(l.paid){const p=parentOf(kid(l.kidId));p.credit=(p.credit||0)+l.price;l.paid=false}}
  else l.status='late';
+ Object.assign(l,{cancelNote:msg,cancelledBy:isStudio()?'studio':'parent',cancelledAt:new Date().toISOString()});
  save();closeSheet();S.pick=null;toast(t('cancelledT'));render();
 }
 
@@ -924,6 +936,7 @@ function aDash(){
  const late=db.lessons.filter(l=>l.status==='late'&&l.date.slice(0,7)===mk).sort(cmp);
  const fresh=parents().filter(u=>u.created>=ymd(addD(new Date(),-14)));
  const invs=db.payments.filter(p=>p.invoice==='req');
+ const cxl=db.lessons.filter(l=>l.cancelledAt&&Date.now()-Date.parse(l.cancelledAt)<7*864e5).sort((a,b)=>String(b.cancelledAt).localeCompare(String(a.cancelledAt)));
  const absList=Object.keys(db.abs).map(k=>{const i=k.lastIndexOf(':');const s=sessionById(k.slice(0,i));return s&&s.date>=tk&&s.date<=ymd(addD(new Date(),7))?{s,kidId:k.slice(i+1)}:null}).filter(Boolean).sort((a,b)=>cmp(a.s,b.s));
  const li=(main,sub,btn='')=>`<li><span>${main}<small>${sub}</small></span>${btn}</li>`;
  const box=(title,items)=>`<section class="panel"><h2>${title}</h2>${items.length?`<ul class="al">${items.join('')}</ul>`:`<p class="note">${t('none')}</p>`}</section>`;
@@ -933,6 +946,7 @@ function aDash(){
  <div class="att">
  ${M?box(t('at_over'),debt.map(x=>li(`<button class="lnk" data-a="fam:${x.u.id}">${esc(x.u.name)}</button>`,`${zl(sumP(x.d))} · ${pN(x.d.length)}${overdue(x.u.id)?' · '+t('overdue'):''}`,`<button class="btn ghost" data-a="cashall:${x.u.id}">${t('cashAll')}</button>`))):''}
  ${box(t('at_abs'),absList.map(a=>li(`${esc(kid(a.kidId).name)} · ${esc(group(a.s.groupId).name)}`,`${fShort(a.s.date)}, ${a.s.start}`)))}
+ ${box(t('at_cancel'),cxl.map(l=>li(`${esc(kid(l.kidId)?.name||'')} · ${t('i_'+l.instrument)} <small class="note" style="display:inline">${t(l.cancelledBy==='studio'?'byStudio':'byFam')}</small>`,`${fShort(l.date)}, ${l.start}${l.cancelNote?` · „${esc(l.cancelNote.length>90?l.cancelNote.slice(0,90)+'…':l.cancelNote)}”`:''}`,`<button class="btn ghost" data-a="les:${l.id}">${t('details')}</button>`)))}
  ${box(t('at_late'),late.map(l=>li(`${esc(kid(l.kidId).name)} · ${t('i_'+l.instrument)}`,`${fShort(l.date)}, ${l.start} · ${esc(parentOf(kid(l.kidId)).name)}`,`<button class="btn ghost" data-a="les:${l.id}">${l.paid?t('st_paid'):t('st_unpaid')}</button>`)))}
  ${box(t('at_new'),fresh.map(u=>li(`<button class="lnk" data-a="fam:${u.id}">${esc(u.name)}</button>`,`${t('since')} ${fShort(u.created)} · ${db.kids.filter(k=>k.parentId===u.id).map(k=>esc(k.name)).join(', ')||'—'}`)))}
  ${M?box(t('at_inv'),invs.map(p=>li(esc(user(p.parentId).name),`${fShort(p.date)} · ${zl(p.total)}`,`<button class="btn ghost" data-a="invdone:${p.id}">${t('invIssued')}</button>`))):''}
@@ -1257,11 +1271,13 @@ const myItems=(from,to)=>adminItems(from,to).filter(x=>x.teacherId===(db.teacher
 function tToday(){
  S.tday??=todayK();const k=S.tday,items=myItems(k,k).filter(live).sort(cmp),tk=todayK();
  const week=myItems(ymd(monday(new Date())),ymd(addD(monday(new Date()),6))).filter(live).length;
+ const cx=myItems(tk,ymd(addD(new Date(),14))).filter(x=>!isGrp(x)&&!live(x)).sort(cmp);
  const fill=db.lessons.filter(l=>l.teacherId===(db.teacherId||me.teacherId)&&l.status==='booked'&&l.attended==null&&l.date<=tk&&l.date>=ymd(addD(new Date(),-14))&&dtOf(l)<new Date()).sort(cmp).reverse();
  return abar(cap(fLong(pd(k))),`<button class="btn ghost" data-a="tday:0">${t('today')}</button><button class="ib" data-a="tday:-1" aria-label="‹">${ic('left')}</button><button class="ib" data-a="tday:1" aria-label="›">${ic('right')}</button>`)
  +`<div class="kpis">${kpi(t('k_today'),myItems(tk,tk).filter(live).length)}${kpi(t('k_week'),week)}${kpi(t('k_students'),myKidsT().length)}${kpi(t('toFill'),fill.length,fill.length?'warn':'')}</div>
  <div class="two"><section class="panel"><h2>${cap(fLong(pd(k)))}</h2>${items.length?`<div class="list">${items.map(itemHTML).join('')}</div>`:`<p class="empty">${t('noLessons')}</p>`}</section>
- <section class="panel"><h2>${t('toFill')}</h2><p class="note">${t('toFillD')}</p>${fill.length?`<div class="list">${fill.map(itemHTML).join('')}</div>`:`<p class="note">${t('none')}</p>`}</section></div>`;
+ <section class="panel"><h2>${t('toFill')}</h2><p class="note">${t('toFillD')}</p>${fill.length?`<div class="list">${fill.map(itemHTML).join('')}</div>`:`<p class="note">${t('none')}</p>`}
+ ${cx.length?`<h2 style="margin-top:20px">${t('t_cancelled')}</h2><div class="list">${cx.map(itemHTML).join('')}</div>`:''}</section></div>`;
 }
 function tStudents(){
  const tk=todayK(),next=k=>myItems(tk,ymd(addD(new Date(),60))).filter(x=>live(x)&&(x.kidId===k.id||(isGrp(x)&&memberOf(x.groupId,k.id,x.orig.slice(0,7))))).sort(cmp)[0];
@@ -1275,7 +1291,7 @@ function openLessonT(id){
  openSheet(head(esc(k.name)+' · '+t('i_'+l.instrument))+`<form id="fnote" data-id="${id}"><div class="shb"><dl class="kv">
  <dt>${t('when')}</dt><dd>${esc(fLong(pd(l.date)))}, ${l.start}–${fromMin(toMin(l.start)+l.dur)} ${badge(l)}</dd>
  <dt>${t('family')}</dt><dd>${esc(p.name)}<br>${p.phone?`<a href="tel:${esc(String(p.phone).replace(/\s/g,''))}">${esc(p.phone)}</a> · `:''}${esc(p.email||'')}</dd>
- <dt>${t('consT')}</dt><dd><span class="bd ${p.photo?'ok':'mute'}">${p.photo?t('photoYes'):t('photoNo')}</span></dd></dl>
+ <dt>${t('consT')}</dt><dd><span class="bd ${p.photo?'ok':'mute'}">${p.photo?t('photoYes'):t('photoNo')}</span></dd></dl>${cancelBox(l)}
  ${live(l)?`<fieldset><legend>${t('attended')}</legend><div class="seg att"><label><input type="radio" name="att" value="1"${l.attended===true?' checked':''}><span>✓ ${t('wasHere')}</span></label><label><input type="radio" name="att" value="0"${l.attended===false?' checked':''}><span>${t('wasNot')}</span></label></div></fieldset>
  <div class="form" style="margin-top:14px"><label>${t('noteL')}<textarea name="note" maxlength="2000" placeholder="${t('noteHint')}">${esc(l.note||'')}</textarea></label></div>`:''}
  </div><footer class="shf">${live(l)?`<button class="btn pri wide" type="submit">${t('save')}</button>`:`<button type="button" class="btn ghost wide" data-a="close">${t('close')}</button>`}</footer></form>`,true);

@@ -549,3 +549,5 @@ input[type=checkbox],input[type=radio]{accent-color:var(--forest)}
 .row2 label{align-content:start}
 .kv a,td a{color:var(--leaf);font-weight:500}
 @media(max-width:600px){.abar h1{flex:1 1 100%;font-size:24px}}
+.tnote.cn{background:var(--soft);border:1px solid var(--line)}
+.tnote.cn svg{color:var(--mute)}
