@@ -135,8 +135,42 @@ const sumP=a=>a.reduce((s,x)=>s+x.price,0);
    Prototype storage: this browser's localStorage under one key.
    Production: the same shapes become tables in a hosted Postgres (users, kids, teachers,
    lessons, groups, enrollments, session_overrides, absences, payments, settings). */
-const KEY='gag.db.v4';
-const DEF={price:{30:70,45:100,60:130},rent:50,cancelH:24,dueDay:10};
+
+Object.assign(TX.pl,{
+ trialOn:'Pierwsza lekcja próbna — gratis',trialD:'Pierwsza lekcja nowego ucznia jest bezpłatna. Odwołana min. {h} h wcześniej — wraca do wykorzystania.',trialIncl:'w tym lekcja próbna gratis',st_trial:'Próbna · gratis',f4:'Pierwsza lekcja gratis',ob_trial:'Umów lekcję próbną',
+ e_trial:'Lekcja próbna przysługuje tylko nowemu uczniowi',e_trialOff:'Lekcje próbne są wyłączone',e_open:'Poza godzinami otwarcia sali',
+ room:'Sala prób',roomD:'Sala do prób dla zespołów i do ćwiczeń solo. Rezerwacja na pełne godziny, odwołanie do {h} h przed.',roomBook:'Zarezerwuj salę',hoursL:'Ile godzin',perH:'zł/h',band:'Zespół / nazwa (opcjonalnie)',promo:'Kod promocyjny',promoOk:'Kod przyjęty',promoHint:'Ćwiczysz sam? Kod „{c}” obniża cenę do {p} zł/h.',roomMine:'Twoje rezerwacje sali',roomBooked:'Sala zarezerwowana',roomFree:'Wolne godziny',roomCancel:'Odwołanie min. {h} h przed — opłacona kwota wraca na saldo. Później rezerwacja pozostaje płatna.',noRoom:'Brak rezerwacji sali',a_room:'Sala prób',roomWeek:'Godzin w tym tygodniu',roomRev:'Sala · przychód w miesiącu',upcomingR:'Najbliższe rezerwacje',pastR:'Ostatnie 2 tygodnie',solo:'solo',
+ s_room:'Sala prób i lekcja próbna',s_roomPrice:'Cena za godzinę (zł)',s_roomPromo:'Cena z kodem (zł/h)',s_roomCode:'Kod promocyjny',s_open:'Otwarcie (godz.)',s_close:'Zamknięcie (godz.)',s_trial:'Pierwsza lekcja nowego ucznia gratis',
+ role_teacher:'Nauczyciel',tCab:'Panel nauczyciela',t_today:'Moje zajęcia',t_students:'Moi uczniowie',attended:'Obecność',wasHere:'Był(a)',wasNot:'Nieobecny(a)',noteL:'Notatka i zadanie domowe',noteHint:'Rodzina zobaczy notatkę w szczegółach zajęć.',noteFromT:'Od nauczyciela',groupNote:'Notatka dla grupy',toFill:'Do uzupełnienia',toFillD:'Zajęcia z ostatnich dni bez zaznaczonej obecności',k_students:'Uczniów',
+ teachLogin:'Konto do logowania',giveLogin:'Utwórz login',newPassBtn:'Nowe hasło',credsT:'Dane do logowania',credsHint:'Przekaż je nauczycielowi osobiście. Hasło widać tylko teraz — później można nadać nowe.',hasLogin:'Login',noLogin:'Bez konta — nauczyciel nie widzi jeszcze swojego panelu.',passL:'Hasło',copyCreds:'Kopiuj dane',admDemoTeacher:'Demo: nauczyciel',genPass:'Wygeneruj',loginUrl:'Adres panelu',
+ rodoL:'Akceptuję {a}regulamin studia{/a} i przetwarzanie danych moich i ucznia w celu prowadzenia zajęć (RODO). *',photoL:'Zgadzam się na publikację zdjęć i nagrań z zajęć i koncertów w mediach studia (opcjonalnie).',needRodo:'Zaznacz zgodę RODO — bez niej nie możemy założyć konta.',consT:'Zgody',consAsk:'Potwierdź zgody',consAskD:'Regulamin studia wymaga zgody na przetwarzanie danych. Zgoda na zdjęcia jest dobrowolna i możesz ją zmienić w profilu.',rodoAt:'RODO zaakceptowane',photoYes:'Zdjęcia: tak',photoNo:'Zdjęcia: nie',
+ dueBy:'Termin płatności',dueDate:'do {x}',dueWas:'minął {x}',dueHint:'Zajęcia z bieżącego miesiąca i zaległe.'
+});
+Object.assign(TX.en,{
+ trialOn:'First lesson is a free trial',trialD:'A new student\'s first lesson is free. Cancel at least {h} h ahead and you keep it.',trialIncl:'incl. free trial lesson',st_trial:'Trial · free',f4:'First lesson free',ob_trial:'Book a free trial',
+ e_trial:'The trial lesson is for new students only',e_trialOff:'Trial lessons are switched off',e_open:'Outside the room\'s opening hours',
+ room:'Rehearsal room',roomD:'A room for band rehearsals and solo practice. Booked by the full hour, cancel up to {h} h before.',roomBook:'Book the room',hoursL:'How many hours',perH:'zł/h',band:'Band / name (optional)',promo:'Promo code',promoOk:'Code accepted',promoHint:'Practising alone? Code “{c}” brings it down to {p} zł/h.',roomMine:'Your room bookings',roomBooked:'Room booked',roomFree:'Free times',roomCancel:'Cancel at least {h} h before and any payment goes to your balance. Later, the booking stays payable.',noRoom:'No room bookings',a_room:'Rehearsal room',roomWeek:'Hours this week',roomRev:'Room · revenue this month',upcomingR:'Upcoming bookings',pastR:'Last 2 weeks',solo:'solo',
+ s_room:'Rehearsal room & trial lesson',s_roomPrice:'Price per hour (zł)',s_roomPromo:'Price with code (zł/h)',s_roomCode:'Promo code',s_open:'Opens (hour)',s_close:'Closes (hour)',s_trial:'First lesson of a new student is free',
+ role_teacher:'Teacher',tCab:'Teacher panel',t_today:'My classes',t_students:'My students',attended:'Attendance',wasHere:'Attended',wasNot:'Absent',noteL:'Note & homework',noteHint:'The family sees this note in the class details.',noteFromT:'From the teacher',groupNote:'Note for the group',toFill:'To fill in',toFillD:'Recent classes without attendance',k_students:'Students',
+ teachLogin:'Login',giveLogin:'Create login',newPassBtn:'New password',credsT:'Login details',credsHint:'Hand them to the teacher in person. The password is shown only now — you can set a new one later.',hasLogin:'Login',noLogin:'No login yet — the teacher can\'t see their panel.',passL:'Password',copyCreds:'Copy details',admDemoTeacher:'Demo: teacher',genPass:'Generate',loginUrl:'Panel address',
+ rodoL:'I accept the {a}studio rules{/a} and the processing of my and the student\'s data to run the classes (GDPR). *',photoL:'I agree to photos and videos from classes and concerts being published in the studio\'s media (optional).',needRodo:'Please tick the GDPR consent — we can\'t create the account without it.',consT:'Consents',consAsk:'Confirm consents',consAskD:'The studio rules require consent to data processing. Photo consent is optional and you can change it in your profile.',rodoAt:'GDPR accepted',photoYes:'Photos: yes',photoNo:'Photos: no',
+ dueBy:'Payment due',dueDate:'by {x}',dueWas:'was {x}',dueHint:'This month\'s classes and anything overdue.'
+});
+Object.assign(TX.uk,{
+ trialOn:'Перший урок — пробний, безкоштовно',trialD:'Перший урок нового учня безкоштовний. Скасуєте щонайменше за {h} год — він залишиться за вами.',trialIncl:'з них пробний безкоштовно',st_trial:'Пробний · безкоштовно',f4:'Перший урок безкоштовно',ob_trial:'Записатися на пробний',
+ e_trial:'Пробний урок лише для нового учня',e_trialOff:'Пробні уроки вимкнено',e_open:'Поза годинами роботи кімнати',
+ room:'Репетиційна кімната',roomD:'Кімната для репетицій гуртів і самостійних занять. Бронювання на повні години, скасування до {h} год.',roomBook:'Забронювати кімнату',hoursL:'Скільки годин',perH:'зл/год',band:'Гурт / назва (необов\'язково)',promo:'Промокод',promoOk:'Код прийнято',promoHint:'Займаєтесь самі? Код «{c}» знижує ціну до {p} зл/год.',roomMine:'Ваші бронювання кімнати',roomBooked:'Кімнату заброньовано',roomFree:'Вільний час',roomCancel:'Скасування щонайменше за {h} год — оплата повертається на баланс. Пізніше бронювання залишається платним.',noRoom:'Немає бронювань кімнати',a_room:'Репетиційна',roomWeek:'Годин цього тижня',roomRev:'Кімната · дохід за місяць',upcomingR:'Найближчі бронювання',pastR:'Останні 2 тижні',solo:'solo',
+ s_room:'Репетиційна кімната і пробний урок',s_roomPrice:'Ціна за годину (зл)',s_roomPromo:'Ціна з кодом (зл/год)',s_roomCode:'Промокод',s_open:'Відкриття (год)',s_close:'Закриття (год)',s_trial:'Перший урок нового учня безкоштовно',
+ role_teacher:'Викладач',tCab:'Кабінет викладача',t_today:'Мої заняття',t_students:'Мої учні',attended:'Присутність',wasHere:'Був(ла)',wasNot:'Не було',noteL:'Нотатка і домашнє завдання',noteHint:'Родина побачить нотатку в деталях заняття.',noteFromT:'Від викладача',groupNote:'Нотатка для групи',toFill:'Заповнити',toFillD:'Заняття останніх днів без позначеної присутності',k_students:'Учнів',
+ teachLogin:'Логін',giveLogin:'Створити логін',newPassBtn:'Новий пароль',credsT:'Дані для входу',credsHint:'Передайте їх викладачу особисто. Пароль видно лише зараз — пізніше можна задати новий.',hasLogin:'Логін',noLogin:'Немає акаунта — викладач ще не бачить свого кабінету.',passL:'Пароль',copyCreds:'Копіювати',admDemoTeacher:'Демо: викладач',genPass:'Згенерувати',loginUrl:'Адреса панелі',
+ rodoL:'Приймаю {a}правила студії{/a} та обробку моїх даних і даних учня для проведення занять (RODO). *',photoL:'Погоджуюсь на публікацію фото й відео із занять і концертів у медіа студії (необов\'язково).',needRodo:'Позначте згоду RODO — без неї ми не можемо створити акаунт.',consT:'Згоди',consAsk:'Підтвердіть згоди',consAskD:'Правила студії вимагають згоди на обробку даних. Згода на фото добровільна, її можна змінити в профілі.',rodoAt:'RODO прийнято',photoYes:'Фото: так',photoNo:'Фото: ні',
+ dueBy:'Термін оплати',dueDate:'до {x}',dueWas:'минув {x}',dueHint:'Заняття поточного місяця та борги.'
+});
+const RULES_URL='https://grabagitstudio.pl/';
+const tl=k=>t(k).replace('{a}',`<a href="${RULES_URL}" target="_blank" rel="noopener">`).replace('{/a}','</a>');
+const KEY='gag.db.v5';
+const DEF={price:{30:70,45:100,60:130},rent:50,cancelH:24,dueDay:10,trial:true,room:{price:50,promo:30,code:'solo',open:9,close:22}};
+const ROOMC='#56607a';
 function seed(){
  const teachers=[
   {id:'anna',name:'Anna Hrabovska',instr:['piano','violin','guitar','ukulele'],color:TCOL[0],hours:{1:[14,20],2:[14,20],3:[14,20],4:[14,20],5:[14,19],6:[10,14]}},
@@ -148,7 +182,9 @@ function seed(){
   {id:'u2',role:'parent',name:'Piotr Nowak',email:'piotr@example.com',phone:'+48 555 030 400',pass:hash('demo'),credit:0,created:ago(6)},
   {id:'u3',role:'parent',name:'Olena Shevchenko',email:'olena@example.com',phone:'+48 555 070 800',pass:hash('demo'),credit:0,created:ago(40)},
   {id:'s1',role:'admin',name:'Anna Hrabovska',email:'studio@grabagit.pl',phone:'+48 667 932 476',pass:hash('demo'),created:ago(160)},
-  {id:'s2',role:'staff',name:'Ola (obsługa)',email:'obsluga@grabagit.pl',phone:'+48 555 090 100',pass:hash('demo'),created:ago(30)}];
+  {id:'s2',role:'staff',name:'Ola (obsługa)',email:'obsluga@grabagit.pl',phone:'+48 555 090 100',pass:hash('demo'),created:ago(30)},
+  {id:'t1',role:'teacher',teacherId:'ed',name:'Ed Romanov',email:'ed@grabagit.pl',phone:'',pass:hash('demo'),created:ago(20),rodo:ago(20)}];
+ users[0].rodo=ago(90);users[0].photo=true;users[1].rodo=ago(6);users[1].photo=false;
  const kids=[{id:'k1',parentId:'u1',name:'Zosia',year:2017,instrument:'piano',color:0},{id:'k2',parentId:'u1',name:'Kuba',year:2014,instrument:'drums',color:1},{id:'k3',parentId:'u2',name:'Lena',year:2012,instrument:'vocal',color:2},{id:'k4',parentId:'u2',name:'Olek',year:2015,instrument:'guitar',color:3},{id:'k5',parentId:'u3',name:'Mila',year:2016,instrument:'vocal',color:4}];
  const groups=[
   {id:'g1',name:'Wokal dzieci 7–10',instrument:'vocal',teacherId:'sofiia',dur:60,cap:6,billing:'month',price:320,days:[{dow:1,start:'16:00'},{dow:3,start:'16:00'}],active:true},
@@ -160,6 +196,8 @@ function seed(){
  const now=new Date(),y=now.getFullYear(),m=now.getMonth(),tk=ymd(now);
  const lessons=[],payments=[],paid={};
  for(let d=new Date(y,m,1);d<=new Date(y,m+2,0);d=addD(d,1))for(const p of plan)if(d.getDay()===p[3])lessons.push({id:uid(),kidId:p[0],teacherId:p[1],instrument:p[2],date:ymd(d),start:p[4],dur:p[5],price:DEF.price[p[5]],status:'booked',paid:false});
+ {const ol=lessons.filter(l=>l.kidId==='k4').sort(cmp)[0];if(ol)Object.assign(ol,{trial:true,price:0,paid:true})}
+ {const kb=lessons.filter(l=>l.kidId==='k2'&&l.date<tk).sort(cmp);kb.forEach((l,i)=>{if(i!==kb.length-1)l.attended=true});const lst=kb[kb.length-1];if(lst)lst.note='Groove ósemkowy 80 BPM + przejścia na tom. Ćwiczyć z metronomem 10 min dziennie.'}
  for(const pid of ['u1','u2']){
   const ks=kids.filter(k=>k.parentId===pid).map(k=>k.id);
   let ls=lessons.filter(l=>ks.includes(l.kidId)&&l.date<tk);
@@ -177,23 +215,30 @@ function seed(){
  const evNames=['view','login','booking_created','checkout_started','payment_succeeded','group_joined','lesson_cancelled','absence_reported'],events=[];
  for(let i=0;i<14;i++)for(let j=0;j<(3+((i*7)%5));j++){const nm=evNames[(i+j)%evNames.length];events.push({id:uid(),name:nm,userId:['u1','u2','u3'][j%3],app:'parent',props:{},path:'/',ua:'demo',at:ago(i)+'T1'+(j%9)+':00:00'})}
  events.push({id:uid(),name:'error',userId:'u2',app:'parent',props:{msg:'Przykładowy błąd: brak połączenia',src:'app.js',line:120},path:'/',ua:'demo',at:ago(1)+'T18:20:00'});
- return {teachers,users,kids,lessons,payments,groups,enr,ovr:{},abs,paid,news,events,settings:JSON.parse(JSON.stringify(DEF))};
+ const nxt=dw=>{let d=addD(now,3);while(d.getDay()!==dw)d=addD(d,1);return ymd(d)};
+ const rooms=[{id:uid(),parentId:'u2',date:nxt(6),start:'14:00',hours:2,price:100,promo:false,band:'Olek & Friends',status:'booked',paid:false},
+  {id:uid(),parentId:'u1',date:nxt(3),start:'19:00',hours:1,price:30,promo:true,band:'',status:'booked',paid:false}];
+ return {teachers,users,kids,lessons,payments,groups,enr,ovr:{},abs,paid,news,events,rooms,snotes:{},settings:JSON.parse(JSON.stringify(DEF))};
 }
-db=LIVE?{teachers:[],users:[],kids:[],lessons:[],payments:[],groups:[],enr:[],ovr:{},abs:{},paid:{},busy:[],counts:{},news:[],events:[],settings:JSON.parse(JSON.stringify(DEF))}:(store.get(KEY)||seed());
-for(const k of ['groups','enr','news','events']) db[k]??=[];
-for(const k of ['ovr','abs','paid']) db[k]??={};
-db.settings??=JSON.parse(JSON.stringify(DEF));
+db=LIVE?{teachers:[],users:[],kids:[],lessons:[],payments:[],groups:[],enr:[],ovr:{},abs:{},paid:{},busy:[],counts:{},news:[],events:[],rooms:[],roomBusy:[],snotes:{},settings:JSON.parse(JSON.stringify(DEF))}:(store.get(KEY)||seed());
+for(const k of ['groups','enr','news','events','rooms','roomBusy']) db[k]??=[];
+for(const k of ['ovr','abs','paid','snotes']) db[k]??={};
+db.settings??=JSON.parse(JSON.stringify(DEF));db.settings.room??={...DEF.room};db.settings.trial??=true;
 const save=()=>{if(!LIVE)store.set(KEY,db)};
 save();
 const price=d=>+db.settings.price[d];
 const hm=s=>s?String(s).slice(0,5):s;
-const mapUser=u=>({id:u.id,role:u.role,name:u.name,phone:u.phone,email:u.email,credit:u.credit,lang:u.lang,created:String(u.created_at||'').slice(0,10)});
+const mapUser=u=>({id:u.id,role:u.role,name:u.name,phone:u.phone,email:u.email,credit:u.credit,lang:u.lang,created:String(u.created_at||'').slice(0,10),teacherId:u.teacher_id||null,consKnown:'rodo_at' in u,rodo:u.rodo_at?String(u.rodo_at).slice(0,10):null,photo:!!u.photo_consent});
+const mapSet=st=>({price:st.price,rent:st.rent,cancelH:st.cancel_h,dueDay:st.due_day,stub:st.stub_payments,trial:st.trial_enabled!==false,room:{price:st.room_price??DEF.room.price,promo:st.room_promo_price??DEF.room.promo,code:st.room_promo_code??DEF.room.code,open:st.room_open??DEF.room.open,close:st.room_close??DEF.room.close}});
+const mapLes=(l,stf)=>({id:l.id,kidId:l.kid_id,teacherId:l.teacher_id,instrument:l.instrument,date:l.date,start:hm(l.start),dur:l.dur,price:l.price||0,status:l.status,paid:stf?true:l.paid,trial:!!l.trial,attended:l.attended??null,note:l.note||''});
+const mapRoom=x=>({id:x.id,parentId:x.user_id,date:x.date,start:hm(x.start),hours:x.hours,price:x.price,promo:x.promo,band:x.band||'',status:x.status,paid:x.paid});
 const R=async(fn,args)=>{const {data,error}=await sb.rpc(fn,args);if(error)throw error;return data};
 const T=async q=>{const {data,error}=await q;if(error)throw error;return data};
 const Live={
  async me(){const {data:{session}}=await sb.auth.getSession();if(!session)return null;return mapUser(await T(sb.from('profiles').select('*').eq('id',session.user.id).single()))},
  async load(){
   const role=me&&me.role,adm=role==='admin',stf=role==='staff',studio=adm||stf,t0=ymd(addD(new Date(),-7)),t1=ymd(addD(new Date(),80)),none=Promise.resolve({data:[]});
+  if(role==='teacher')return Live.loadTeacher();
   const r=await Promise.all([sb.from('settings').select('*').single(),sb.from('teachers').select('*').order('sort'),sb.from('groups').select('*').order('name'),sb.from('kids').select('*').order('created_at'),sb.from('enrollments').select('*'),
    stf?sb.rpc('staff_lessons',{p_from:ymd(addD(new Date(),-150)),p_to:ymd(addD(new Date(),200))}):sb.from('lessons').select('*'),
    sb.from('session_overrides').select('*'),sb.from('absences').select('*'),
@@ -201,17 +246,18 @@ const Live={
    adm?sb.from('profiles').select('*'):stf?sb.rpc('staff_people'):sb.from('profiles').select('*').eq('id',me.id),
    studio?none:sb.rpc('busy_slots',{p_from:t0,p_to:t1}),studio?none:sb.rpc('group_counts',{p_from:addM(curM(),-1),p_to:addM(curM(),2)}),
    sb.from('news').select('*').order('pinned',{ascending:false}).order('created_at',{ascending:false}).limit(60),
-   adm?sb.from('app_events').select('*').gte('created_at',new Date(Date.now()-30*864e5).toISOString()).order('created_at',{ascending:false}).limit(3000):none]);
-  // news (13) and events (14) are optional: a missing table must not block the app
+   adm?sb.from('app_events').select('*').gte('created_at',new Date(Date.now()-30*864e5).toISOString()).order('created_at',{ascending:false}).limit(3000):none,
+   sb.from('room_bookings').select('*').gte('date',ymd(addD(new Date(),-120))),sb.from('session_notes').select('*'),studio?none:sb.rpc('room_busy',{p_from:todayK(),p_to:ymd(addD(new Date(),40))})]);
+  // news, events, room bookings, notes (13+) are optional: a missing table must not block the app
   r.slice(13).forEach(x=>{if(x.error){console.warn('optional data unavailable',x.error.message);x.data=[];x.error=null}});
   const bad=r.find(x=>x.error);if(bad)throw bad.error;
-  const [st,te,gr,ki,en,le,ov,ab,pa,pi,pr,bu,co,nw,evs]=r.map(x=>x.data||[]);
-  db={settings:{price:st.price,rent:st.rent,cancelH:st.cancel_h,dueDay:st.due_day,stub:st.stub_payments},
+  const [st,te,gr,ki,en,le,ov,ab,pa,pi,pr,bu,co,nw,evs,rb,sn,rbz]=r.map(x=>x.data||[]);
+  db={settings:mapSet(st),rooms:rb.map(mapRoom),snotes:Object.fromEntries(sn.map(n=>[n.session_id,n.note])),roomBusy:rbz.map(x=>({id:x.id,date:x.date,start:hm(x.start),hours:x.hours,status:'booked'})),
    teachers:te.filter(x=>x.active).map(x=>({id:x.id,name:x.name,instr:x.instr||[],color:x.color,hours:x.hours||{},bio:x.bio||''})),
    groups:gr.map(g=>({id:g.id,name:g.name,instrument:g.instrument,teacherId:g.teacher_id,dur:g.dur,cap:g.cap,billing:g.billing,price:g.price,days:g.days||[],active:g.active})),
    kids:ki.map(k=>({id:k.id,parentId:k.parent_id,name:k.name,year:k.birth_year||'',instrument:k.instrument,color:k.color,archived:!!k.archived_at})),
    enr:en.map(e=>({id:e.id,groupId:e.group_id,kidId:e.kid_id,from:e.from_month,since:e.since,to:e.to_month})),
-   lessons:le.map(l=>({id:l.id,kidId:l.kid_id,teacherId:l.teacher_id,instrument:l.instrument,date:l.date,start:hm(l.start),dur:l.dur,price:l.price||0,status:l.status,paid:stf?true:l.paid})),
+   lessons:le.map(l=>mapLes(l,stf)),
    ovr:Object.fromEntries(ov.map(o=>[o.session_id,Object.assign({},o.date?{date:o.date}:{},o.start?{start:hm(o.start)}:{},o.cancelled?{cancelled:true}:{})])),
    abs:Object.fromEntries(ab.map(a=>[a.session_id+':'+a.kid_id,true])),
    payments:pa.map(p=>({id:p.id,parentId:p.parent_id,date:p.date,items:p.items||[],rent:p.rent,total:p.total,credit:p.credit,method:p.method,invoice:p.invoice||false})),
@@ -224,7 +270,34 @@ const Live={
   co.forEach(c=>{db.counts[c.group_id+'|'+c.month]=c.n});
   me=db.users.find(u=>u.id===me.id)||me;
  },
- book:(kid,tch,ins,dur,start,dates)=>R('book_lessons',{p_kid:kid,p_teacher:tch,p_instrument:ins,p_dur:dur,p_start:start,p_dates:dates}),
+ async loadTeacher(){
+  const r=await Promise.all([sb.from('settings').select('*').single(),sb.from('teachers').select('*').order('sort'),sb.from('groups').select('*').order('name'),sb.from('session_overrides').select('*'),
+   sb.rpc('teacher_data',{p_from:ymd(addD(new Date(),-150)),p_to:ymd(addD(new Date(),200))}),
+   sb.from('news').select('*').eq('published',true).order('pinned',{ascending:false}).order('created_at',{ascending:false}).limit(60)]);
+  if(r[5].error){r[5].data=[];r[5].error=null}
+  const bad=r.find(x=>x.error);if(bad)throw bad.error;
+  const [st,te,gr,ov,d,nw]=r.map(x=>x.data||[]);
+  db={settings:mapSet(st),teacherId:d.teacher_id,
+   teachers:te.filter(x=>x.active).map(x=>({id:x.id,name:x.name,instr:x.instr||[],color:x.color,hours:x.hours||{},bio:x.bio||''})),
+   groups:gr.map(g=>({id:g.id,name:g.name,instrument:g.instrument,teacherId:g.teacher_id,dur:g.dur,cap:g.cap,billing:g.billing,price:g.price,days:g.days||[],active:g.active})),
+   kids:(d.kids||[]).map(k=>({id:k.id,parentId:k.parent_id,name:k.name,year:k.birth_year||'',instrument:k.instrument,color:k.color})),
+   enr:(d.enrollments||[]).map(e=>({id:e.id,groupId:e.group_id,kidId:e.kid_id,from:e.from_month,since:e.since,to:e.to_month})),
+   lessons:(d.lessons||[]).map(l=>mapLes(l,true)),
+   ovr:Object.fromEntries(ov.map(o=>[o.session_id,Object.assign({},o.date?{date:o.date}:{},o.start?{start:hm(o.start)}:{},o.cancelled?{cancelled:true}:{})])),
+   abs:Object.fromEntries((d.absences||[]).map(a=>[a.session_id+':'+a.kid_id,true])),
+   snotes:Object.fromEntries((d.notes||[]).map(n=>[n.session_id,n.note])),
+   users:(d.parents||[]).map(p=>({id:p.id,role:'parent',name:p.name,phone:p.phone,email:p.email,photo:!!p.photo_consent,consKnown:true})).concat([me]),
+   payments:[],paid:{},busy:[],counts:{},events:[],rooms:[],roomBusy:[],
+   news:nw.map(n=>({id:n.id,title:n.title,body:n.body,pinned:n.pinned,published:n.published,created:n.created_at}))};
+ },
+ book:(kid,tch,ins,dur,start,dates,trial)=>R('book_lessons',{p_kid:kid,p_teacher:tch,p_instrument:ins,p_dur:dur,p_start:start,p_dates:dates,...(trial?{p_trial:true}:{})}),
+ note:(id,att,note)=>R('set_lesson_note',{p_id:id,p_attended:att,p_note:note}),
+ snote:(sid,note)=>R('set_session_note',{p_session:sid,p_note:note}),
+ bookRoom:x=>R('book_room',{p_date:x.date,p_start:x.start,p_hours:x.hours,p_promo:x.promo||'',p_band:x.band||''}),
+ cancelRoom:id=>R('cancel_room',{p_id:id}),
+ createUser:(email,pass,name,role,tid)=>R('admin_create_user',{p_email:email,p_password:pass,p_name:name,p_role:role,p_teacher:tid}),
+ setPass:(uid,pass)=>R('admin_set_password',{p_user:uid,p_password:pass}),
+ consent:(rodo,photo)=>T(sb.from('profiles').update(Object.assign({photo_consent:photo},rodo?{rodo_at:new Date().toISOString()}:{})).eq('id',me.id)),
  move:(id,date,start,tch)=>R('move_lesson',{p_id:id,p_date:date,p_start:start,p_teacher:tch}),
  cancel:id=>R('cancel_lesson',{p_id:id}),
  join:(g,kid,m)=>R('join_group',{p_group:g,p_kid:kid,p_month:m}),
@@ -243,7 +316,7 @@ const Live={
  moveSession:(sid,date,start)=>T(sb.from('session_overrides').upsert({session_id:sid,date,start,cancelled:false})),
  cancelSession:sid=>R('cancel_session',{p_session:sid}),
  restoreSession:sid=>T(sb.from('session_overrides').update({cancelled:false}).eq('session_id',sid)),
- saveSettings:s=>T(sb.from('settings').update({price:s.price,rent:s.rent,cancel_h:s.cancelH,due_day:s.dueDay}).eq('id',1)),
+ saveSettings:s=>T(sb.from('settings').update({price:s.price,rent:s.rent,cancel_h:s.cancelH,due_day:s.dueDay,trial_enabled:s.trial,room_price:s.room.price,room_promo_price:s.room.promo,room_promo_code:s.room.code,room_open:s.room.open,room_close:s.room.close}).eq('id',1)),
  updateMe:x=>T(sb.from('profiles').update({name:x.name,phone:x.phone,lang:x.lang}).eq('id',me.id)),
  archiveKid:id=>R('archive_kid',{p_kid:id}),
  setRole:(email,role)=>R('set_role',{p_email:email,p_role:role}),
@@ -251,7 +324,7 @@ const Live={
  delNews:id=>T(sb.from('news').delete().eq('id',id)),
  saveKid:(id,k)=>{const row={name:k.name,birth_year:k.year||null,instrument:k.instrument,color:k.color};return id==='new'?T(sb.from('kids').insert({...row,parent_id:me.id})):T(sb.from('kids').update(row).eq('id',id))}
 };
-const ERRS=[['slot taken','e_slot'],['group is full','full'],['already in group','inGroup'],['too late to move','lateNote'],['already paid','e_paid'],['Invalid login','errBad'],['already registered','errExists'],['Password should','e_pass'],['Email not confirmed','confirmEmail'],['rate limit','e_rate'],['Failed to fetch','offline']];
+const ERRS=[['slot taken','e_slot'],['group is full','full'],['already in group','inGroup'],['too late to move','lateNote'],['already paid','e_paid'],['Invalid login','errBad'],['already registered','errExists'],['Password should','e_pass'],['Email not confirmed','confirmEmail'],['rate limit','e_rate'],['Failed to fetch','offline'],['trial only','e_trial'],['switched off','e_trialOff'],['opening hours','e_open']];
 const errText=e=>{const m=String(e?.message||e||'');const hit=ERRS.find(([k])=>m.includes(k));return hit?t(hit[1]):t('e_generic')+(m?': '+m.slice(0,120):'')};
 async function liveDo(fn,msg,after){
  try{const r=await fn();await Live.load();if(after)after(r);else closeSheet();if(msg)toast(typeof msg==='function'?msg(r):msg);render();return r}
@@ -287,7 +360,9 @@ async function liveSignIn(email,pass){
 const S={booting:LIVE,recover:false,info:'',view:'cal',aview:'a_dash',month:new Date(new Date().getFullYear(),new Date().getMonth(),1),week:monday(new Date()),sel:todayK(),tf:'all',pm:1,pick:null,amode:'login',err:'',q:'',payM:0,reset:false,mv:null};
 const isAdminRoute=()=>window.GAG_MODE?window.GAG_MODE==='admin':location.hash==='#admin';
 let me=null;
-const isStaffRole=r=>r==='admin'||r==='staff';
+const isStaffRole=r=>r==='admin'||r==='staff'||r==='teacher';
+const isTeacher=()=>!!me&&me.role==='teacher';
+const isAdmin=()=>!!me&&me.role==='admin';
 const isStudio=()=>!!me&&isStaffRole(me.role);
 const canMoney=()=>!!me&&me.role==='admin';
 const syncMe=()=>{if(LIVE)return;const id=store.get(isAdminRoute()?'gag.admin':'gag.session');const u=db.users.find(x=>x.id===id);me=u&&(isAdminRoute()?isStaffRole(u.role):u.role==='parent')?u:null};
@@ -348,10 +423,13 @@ function parentItems(from,to){
  const ls=db.lessons.filter(l=>ks.has(l.kidId)&&l.date>=from&&l.date<=to);
  const gs=[];
  genSessions(from,to).forEach(s=>db.enr.filter(e=>ks.has(e.kidId)&&e.groupId===s.groupId&&inM(e,s.orig.slice(0,7))&&s.orig>=sinceOf(e)).forEach(e=>gs.push({...s,kidId:e.kidId,enrId:e.id})));
- return ls.concat(gs);
+ const rs=db.rooms.filter(r=>r.parentId===me.id&&r.date>=from&&r.date<=to).map(roomItem);
+ return ls.concat(gs,rs);
 }
 const adminItems=(from,to)=>db.lessons.filter(l=>l.date>=from&&l.date<=to).concat(genSessions(from,to));
 const isGrp=x=>x.kind==='group';
+const isRoom=x=>x.kind==='room';
+const roomItem=r=>({...r,kind:'room',dur:r.hours*60});
 const absKey=x=>x.id+':'+x.kidId;
 function itemPaid(x){if(!isGrp(x))return x.paid;const g=group(x.groupId);return g.billing==='month'?isPaid(subKey(x.enrId,x.orig.slice(0,7))):isPaid(sesKey(x.id,x.kidId))}
 function busyOn(date,tid,kidId,ex){
@@ -368,6 +446,10 @@ function charges(pid,uptoM,onlyM){
   if(!ks.has(l.kidId)||!live(l))return;const m=l.date.slice(0,7);if(onlyM?m!==onlyM:m>uptoM)return;
   out.push({key:'les:'+l.id,price:l.price,date:l.date,title:`${kid(l.kidId).name} · ${t('i_'+l.instrument)}`,sub:`${fShort(l.date)}, ${l.start} · ${teacher(l.teacherId).name}`,paid:l.paid,lesson:l});
  });
+ db.rooms.forEach(r=>{
+  if(r.parentId!==pid||!live(r))return;const m=r.date.slice(0,7);if(onlyM?m!==onlyM:m>uptoM)return;
+  out.push({key:'room:'+r.id,price:r.price,date:r.date,title:t('room')+(r.band?' · '+r.band:''),sub:`${fShort(r.date)}, ${r.start}–${fromMin(toMin(r.start)+r.hours*60)}${r.promo?' · '+t('solo'):''}`,paid:r.paid,room:r});
+ });
  db.enr.forEach(e=>{
   if(!ks.has(e.kidId))return;const g=group(e.groupId);if(!g)return;
   const end=e.to&&e.to<last?e.to:last;
@@ -379,9 +461,10 @@ function charges(pid,uptoM,onlyM){
  return out.sort((a,b)=>a.date.localeCompare(b.date));
 }
 const dueOf=pid=>charges(pid,curM()).filter(c=>!c.paid);
-const aheadOf=(pid,mk)=>charges(pid,null,mk).filter(c=>!c.paid&&(!c.lesson||c.lesson.status==='booked'));
+const aheadOf=(pid,mk)=>charges(pid,null,mk).filter(c=>!c.paid&&(!c.lesson||c.lesson.status==='booked')&&(!c.room||c.room.status==='booked'));
+function dueInfo(){const n=new Date(),d=new Date(n.getFullYear(),n.getMonth(),db.settings.dueDay);return {date:d,late:n.getDate()>db.settings.dueDay}}
 const overdue=pid=>{const d=dueOf(pid);return d.length>0&&(d.some(c=>c.date.slice(0,7)<curM())||new Date().getDate()>db.settings.dueDay)};
-function markPaid(keys,payId){keys.forEach(k=>{if(k.startsWith('les:')){const l=lesson(k.slice(4));if(l)l.paid=true}else db.paid[k]=payId})}
+function markPaid(keys,payId){keys.forEach(k=>{if(k.startsWith('les:')){const l=lesson(k.slice(4));if(l)l.paid=true}else if(k.startsWith('room:')){const r=db.rooms.find(x=>x.id===k.slice(5));if(r)r.paid=true}else db.paid[k]=payId})}
 
 /* ---------- payments adapter (Stripe stub) ----------
    Production: createSession → POST /api/checkout; the server creates a Stripe Checkout Session in PLN
@@ -394,7 +477,8 @@ const Payments={mode:'stub',
 /* ================= icons ================= */
 const IC={cal:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/>',pay:'<rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20M6 15h4"/>',teach:'<path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/>',prof:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>',fam:'<circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-3.5 3-5.5 7-5.5s7 2 7 5.5M16 4.5a3.5 3.5 0 0 1 0 7M18 14.6c2.4.6 4 2.4 4 5.4"/>',plus:'<path d="M12 5v14M5 12h14"/>',left:'<path d="M15 5l-7 7 7 7"/>',right:'<path d="M9 5l7 7-7 7"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>',lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',out:'<path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/>',check:'<circle cx="12" cy="12" r="10"/><path d="M7 12.5l3.5 3.5L17 9"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>',dash:'<rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/>',week:'<rect x="3" y="4" width="18" height="17" rx="3"/><path d="M3 9h18M9 9v12M15 9v12"/>',pays:'<path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2z"/><path d="M9 8h6M9 12h4"/>',set:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/>',grp:'<circle cx="7" cy="9" r="2.6"/><circle cx="17" cy="9" r="2.6"/><circle cx="12" cy="7" r="2.6"/><path d="M2 19c.5-3 2.5-4.5 5-4.5M22 19c-.5-3-2.5-4.5-5-4.5M7 20c.5-3.4 2.4-5 5-5s4.5 1.6 5 5"/>'};
 IC.megaphone='<path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1z"/><path d="M15 9a3 3 0 0 1 0 6M18 6a7 7 0 0 1 0 12"/>';IC.pin='<path d="M12 17v5M9 3h6l-1 6 3 3H7l3-3z"/>';IC.chart='<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>';
-Object.assign(IC,{a_news:IC.megaphone,a_stats:IC.chart,a_dash:IC.dash,a_week:IC.week,a_groups:IC.grp,a_fam:IC.fam,a_pays:IC.pays,a_teach:IC.teach,a_set:IC.set});
+IC.room='<rect x="5" y="2.5" width="14" height="19" rx="2.5"/><circle cx="12" cy="14.5" r="3.6"/><circle cx="12" cy="6.8" r="1.3"/>';IC.gift='<rect x="3" y="8" width="18" height="5" rx="1"/><path d="M5 13v8h14v-8M12 8v13M12 8c-1.5-3-5-4-5-1.5S10 8 12 8zm0 0c1.5-3 5-4 5-1.5S14 8 12 8z"/>';IC.shield='<path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>';IC.key='<circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3M15 8l2 2"/>';IC.note='<path d="M5 3h10l4 4v14H5z"/><path d="M14 3v5h5M8 12h8M8 16h6"/>';
+Object.assign(IC,{a_room:IC.room,t_today:IC.cal,t_students:IC.fam,a_news:IC.megaphone,a_stats:IC.chart,a_dash:IC.dash,a_week:IC.week,a_groups:IC.grp,a_fam:IC.fam,a_pays:IC.pays,a_teach:IC.teach,a_set:IC.set});
 const ic=(n,s=20)=>`<svg viewBox="0 0 24 24" width="${s}" height="${s}" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[n]}</svg>`;
 const ini=n=>String(n).split(/\s+/).map(w=>w[0]||'').join('').slice(0,2).toUpperCase();
 const chip=(a,v,label,on,c)=>`<button type="button" class="ch${on?' on':''}" data-a="${a}:${v}"${c?` style="--c:${c}"`:''}>${c?'<i></i>':''}${label}</button>`;
@@ -432,13 +516,14 @@ function renderParent(){
 function renderAuth(){
  const reg=S.amode==='reg';
  root.innerHTML=`<div class="auth"><section class="hero"><span class="logo mark" aria-hidden="true"></span><div class="wm">GRAB<br>A GIT</div>
- <div class="copy"><h1>${t('heroT')}</h1><p>${t('heroS')}</p><ul><li>${ic('cal')} ${t('f1')}</li><li>${ic('grp')} ${t('f2')}</li><li>${ic('pay')} ${t('f3')}</li></ul></div></section>
+ <div class="copy"><h1>${t('heroT')}</h1><p>${t('heroS')}</p><ul><li>${ic('cal')} ${t('f1')}</li><li>${ic('grp')} ${t('f2')}</li><li>${ic('pay')} ${t('f3')}</li>${db.settings.trial!==false?`<li>${ic('gift')} ${t('f4')}</li>`:''}</ul></div></section>
  <section class="aw"><div class="af">${langBtns()}
  <div class="seg"><button class="${reg?'':'on'}" data-a="amode:login">${t('login')}</button><button class="${reg?'on':''}" data-a="amode:reg">${t('reg')}</button></div>
  <form id="fauth" class="form" novalidate>
  ${reg?`<label>${t('name')}<input id="a-name" name="name" type="text" autocomplete="name"></label><label>${t('phone')}<input id="a-phone" name="phone" type="tel" autocomplete="tel"></label>`:''}
  <label>${t('email')}<input id="a-email" name="email" type="email" autocomplete="email"></label>
  <label>${t('pass')}<input id="a-pass" name="pass" type="password" autocomplete="${reg?'new-password':'current-password'}"></label>
+ ${reg?`<label class="cons"><input type="checkbox" name="rodo" id="a-rodo"><span>${tl('rodoL')}</span></label><label class="cons"><input type="checkbox" name="photo" id="a-photo"><span>${t('photoL')}</span></label>`:''}
  <p class="err">${esc(S.err)}</p>${S.info?`<div class="box">${esc(S.info)}</div>`:''}
  <button class="btn pri wide" type="submit">${reg?t('doReg'):t('doLogin')}</button></form>
  ${LIVE?(reg?'':`<button class="lnk" data-a="forgot">${t('forgot')}</button>`):`<p class="note" style="margin:0">${t('demo')}</p>
@@ -453,7 +538,8 @@ function login(u){track('login',{role:u.role});store.set(isStaffRole(u.role)?'ga
 /* home */
 function onboard(step){
  if(!S.obShown){S.obShown=true;track('onboarding_shown',{step})}
- const st=[['ob_s1','ob_s1d','kidedit:new','addKid'],['ob_s2','ob_s2d','book','book'],['ob_s3','ob_s3d','nav:pay','nav_pay']];
+ const tr=db.settings.trial!==false&&myKids()[0]&&trialOk(myKids()[0].id);
+ const st=[['ob_s1','ob_s1d','kidedit:new','addKid'],['ob_s2',tr?'trialD':'ob_s2d','book',tr?'ob_trial':'book'],['ob_s3','ob_s3d','nav:pay','nav_pay']];
  return `<section class="panel ob"><div class="obh"><span class="logo"></span><div><h2>${t('ob_title')}</h2><p class="note">${t('ob_text')}</p></div></div>
  <ol class="obs">${st.map((x,i)=>`<li class="${i<step?'done':i===step?'cur':''}"><span class="obn">${i<step?ic('check',18):i+1}</span><div><b>${t(x[0])}</b><small>${t(x[1])}</small></div>${i===step?`<button class="btn ${i===0?'hot':'pri'}" data-a="${x[2]}">${i===0?ic('plus'):''} ${t(x[3])}</button>`:''}</li>`).join('')}</ol></section>`;
 }
@@ -463,21 +549,21 @@ function newsStrip(){
  return `<section class="news">${ns.slice(0,2).map(n=>`<button class="nw" data-a="news:${n.id}"><span class="nwh">${n.pinned?ic('pin',15):ic('megaphone',15)} ${esc(fmt(new Date(n.created),{day:'numeric',month:'short'}))}${fresh(n)?`<i class="dot"></i>`:''}</span><b>${esc(n.title)}</b><small>${esc(n.body.slice(0,130))}${n.body.length>130?'…':''}</small></button>`).join('')}${ns.length>2?`<button class="nw more" data-a="newsall">${t('newsAll')} (${ns.length})</button>`:''}</section>`;
 }
 function vHome(){
- const ks0=myKids();
- if(!ks0.length)return newsStrip()+onboard(0);
+ const ks0=myKids(),cons=consPanel();
+ if(!ks0.length)return cons+newsStrip()+onboard(0);
  const now=new Date(),y=S.month.getFullYear(),mo=S.month.getMonth();
  const all=parentItems(ymd(addD(new Date(y,mo,1),-7)),ymd(addD(new Date(y,mo+1,0),14)));
  const soon=parentItems(todayK(),ymd(addD(now,62))).filter(x=>live(x)&&dtOf(x)>now).sort(cmp);
  const card=(a,icon,lb,body,cls='')=>`<button class="cd ${cls}" data-a="${a}"><span class="lb">${ic(icon,18)} ${lb}</span>${body}</button>`;
- const nx=soon[0],due=dueOf(me.id),ahead=soon.filter(x=>!isGrp(x)&&x.paid).length;
+ const nx=soon.find(x=>!isRoom(x)),due=dueOf(me.id),ahead=soon.filter(x=>!isGrp(x)&&!isRoom(x)&&x.paid).length,di=dueInfo();
  const nxTitle=nx?(isGrp(nx)?group(nx.groupId).name:t('i_'+nx.instrument)):'';
- const cards=card(nx?(isGrp(nx)?`gp:${nx.id}~${nx.kidId}`:'les:'+nx.id):'book','cal',t('c_next'),nx?`<b>${fShort(nx.date)} · ${esc(kid(nx.kidId).name)}</b><big>${nx.start}</big><small>${esc(nxTitle)} · ${esc(teacher(nx.teacherId).name)}</small>`:`<big>—</big><small>${t('noNext')}</small>`)
-  +card('nav:pay','pay',t('c_due'),`<big>${zl(sumP(due))}</big><small>${due.length?pN(due.length):t('allPaid')}</small>`,due.length?'warn':'')
+ const cards=card(nx?(isGrp(nx)?`gp:${nx.id}~${nx.kidId}`:'les:'+nx.id):'book','cal',t('c_next'),nx?`<b>${esc(kid(nx.kidId).name)} · ${esc(nxTitle)}</b><big>${nx.start}</big><small>${esc(teacher(nx.teacherId).name)}</small><span class="stub"><small>${fmt(pd(nx.date),{weekday:'short'})}</small><strong>${pd(nx.date).getDate()}</strong><small>${fmt(pd(nx.date),{month:'short'})}</small></span>`:`<big>—</big><small>${t('noNext')}</small>`,'tix')
+  +card('nav:pay','pay',t('c_due'),`<big>${zl(sumP(due))}</big><small>${due.length?pN(due.length):t('allPaid')}</small>${due.length?`<em class="ddl${di.late?' late':''}">${ic('cal',14)} ${t(di.late?'dueWas':'dueDate').replace('{x}',fmt(di.date,{day:'numeric',month:'long'}))}</em>`:''}`,due.length?'warn':'')
   +card('nav:pay','check',t('c_ahead'),`<big>${ahead}</big><small>${lw(ahead)}${me.credit?' · '+t('credit')+' '+zl(me.credit):''}</small>`);
  const started=soon.length||db.enr.some(e=>ks0.some(k=>k.id===e.kidId)&&(!e.to||e.to>=curM()));
- return `<div class="cards">${cards}</div>${started?'':onboard(1)}${newsStrip()}<div class="home"><section class="panel">${calHTML(all)}</section><section class="panel dayp">${dayHTML(all)}</section></div>`;
+ return `${cons}<div class="cards">${cards}</div>${started?'':onboard(1)}${newsStrip()}<div class="home"><section class="panel">${calHTML(all)}</section><section class="panel dayp">${dayHTML(all)}</section></div>`;
 }
-const colorOf=x=>isStudio()?teacher(x.teacherId).color:kc(kid(x.kidId));
+const colorOf=x=>isRoom(x)?ROOMC:isStudio()?teacher(x.teacherId).color:kc(kid(x.kidId));
 function calHTML(ls){
  const y=S.month.getFullYear(),mo=S.month.getMonth(),first=new Date(y,mo,1),off=(first.getDay()+6)%7,start=addD(first,-off);
  const rows=Math.ceil((off+new Date(y,mo+1,0).getDate())/7),tk=todayK(),by={};
@@ -499,6 +585,7 @@ function dayHTML(ls){
  return `<h2>${fLong(pd(S.sel))}</h2>${arr.length?`<div class="list">${arr.map(itemHTML).join('')}</div>`:`<p class="empty">${t('noLessons')}</p>`}${S.sel>=todayK()?`<button class="btn ghost wide" data-a="book:${S.sel}">${ic('plus')} ${t('bookDay')}</button>`:''}`;
 }
 function badge(x){
+ if(!isGrp(x)&&!isRoom(x)&&x.trial&&x.status==='booked')return `<span class="bd trial">${ic('gift',13)} ${t('st_trial')}</span>`;
  if(isStudio()&&!canMoney()&&!isGrp(x))return x.status==='cancelled'?`<span class="bd mute">${t('st_cancelled')}</span>`:x.status==='late'?`<span class="bd warn">${t('st_late')}</span>`:'';
  if(x.status==='cancelled')return `<span class="bd mute">${t('st_cancelled')}</span>`;
  if(isGrp(x)){
@@ -511,6 +598,7 @@ function badge(x){
  return x.paid?`<span class="bd ok">${t('st_paid')}</span>`:`<span class="bd warn">${t('st_unpaid')}</span>`;
 }
 function itemHTML(x){
+ if(isRoom(x))return `<button class="les room ${x.status}" data-a="room:${x.id}" style="--c:${ROOMC}"><span class="tm">${x.start}<small>${x.hours} h</small></span><span class="inf"><b>${t('room')}${x.band?' · '+esc(x.band):''}</b><small>${isStudio()?esc(user(x.parentId)?.name||''):fromMin(toMin(x.start)+x.hours*60)}${x.promo?' · '+t('solo'):''}</small></span>${badge(x)}</button>`;
  const te=teacher(x.teacherId);
  if(isGrp(x)){
   const g=group(x.groupId);
@@ -518,7 +606,7 @@ function itemHTML(x){
   return `<button class="les grp ${x.status}" data-a="gp:${x.id}~${x.kidId}" style="--c:${colorOf(x)}"><span class="tm">${x.start}<small>${x.dur} ${t('min')}</small></span><span class="inf"><b>${esc(kid(x.kidId).name)} · ${esc(g.name)}</b><small>${t('group')} · ${esc(te.name)}</small></span>${badge(x)}</button>`;
  }
  const k=kid(x.kidId);
- const sub=isStudio()?esc(parentOf(k).name):esc(te.name);
+ const sub=isTeacher()?(x.attended===true?'✓ '+t('wasHere'):x.attended===false?t('wasNot'):esc(parentOf(k).name)):isStudio()?esc(parentOf(k).name):esc(te.name)+(x.note?' · '+t('noteFromT'):'');
  return `<button class="les ${x.status}" data-a="les:${x.id}" style="--c:${colorOf(x)}"><span class="tm">${x.start}<small>${x.dur} ${t('min')}</small></span><span class="inf"><b>${esc(k.name)} · ${t('i_'+x.instrument)}</b><small>${sub}</small></span>${badge(x)}</button>`;
 }
 
@@ -559,7 +647,7 @@ function openBook(o={}){
  const ks=o.parentId?db.kids.filter(k=>k.parentId===o.parentId):myKids();
  if(!ks.length){toast(t('needKid'));if(!isStudio())openKid('new');return}
  const k=ks.find(x=>x.id===o.kidId)||ks[0];
- bk={extra:[],mode:o.mode||'indiv',kidId:k.id,instrument:k.instrument,teacherId:null,dur:45,date:o.date&&o.date>=todayK()?o.date:todayK(),start:null,repeat:'once',editId:null,want:o.start||null,gid:o.gid||null,gm:curM(),pool:o.parentId||null};
+ bk={trial:!o.edit&&trialOk(k.id),extra:[],mode:o.mode||'indiv',kidId:k.id,instrument:k.instrument,teacherId:null,dur:45,date:o.date&&o.date>=todayK()?o.date:todayK(),start:null,repeat:'once',editId:null,want:o.start||null,gid:o.gid||null,gm:curM(),pool:o.parentId||null};
  if(o.teacherId){const te=teacher(o.teacherId);bk.teacherId=te.id;if(!te.instr.includes(bk.instrument))bk.instrument=te.instr[0]}
  if(o.edit){const l=lesson(o.edit);Object.assign(bk,{kidId:l.kidId,instrument:l.instrument,teacherId:l.teacherId,dur:l.dur,date:l.date>=todayK()?l.date:todayK(),editId:l.id})}
  fixBook(!!o.start);
@@ -574,25 +662,27 @@ function kidPicker(){
 function renderBook(){
  const body=sh.querySelector('.shb'),top=body?body.scrollTop:0,strip=sh.querySelector('.strip'),sl0=strip?strip.scrollLeft:null;
  const ed=!!bk.editId,k=kid(bk.kidId);
- const modeSeg=ed?'':`<div class="seg" style="margin-top:4px"><button class="${bk.mode==='indiv'?'on':''}" data-a="bmode:indiv">${t('indiv')}</button><button class="${bk.mode==='group'?'on':''}" data-a="bmode:group">${t('groupT')}</button></div>`;
+ const modeSeg=ed?'':bookSeg();
  if(bk.mode==='group'){renderBookGroup(modeSeg);return}
+ if(bk.mode==='room'){renderRoom(modeSeg);return}
  const te=teacher(bk.teacherId);
  const ts=db.teachers.filter(x=>x.instr.includes(bk.instrument));
  const sl=(te?slots(te.id,bk.date,bk.dur,bk.kidId,bk.editId):[]).filter(x=>!bk.extra.some(e=>e.date===bk.date&&toMin(x)<toMin(e.start)+bk.dur&&toMin(e.start)<toMin(x)+bk.dur));
  if(bk.start&&!sl.includes(bk.start))bk.start=null;
  const days=[...Array(28)].map((_,i)=>addD(pd(todayK()),i));
- const n=ed?1:terms().reduce((a,x)=>a+datesFrom(x.date).length,0);
+ const n=ed?1:terms().reduce((a,x)=>a+datesFrom(x.date).length,0),trial=!ed&&bk.trial&&trialOk(bk.kidId),tot=price(bk.dur)*n-(trial&&n?price(bk.dur):0);
  sh.innerHTML=head(ed?t('reschedule'):t('book'))+`<div class="shb">${modeSeg}
  ${ed?`<div class="box">${esc(k.name)} · ${t('i_'+bk.instrument)} · ${bk.dur} ${t('min')}</div>`:`
  <fieldset><legend>${t('who')}</legend>${kidPicker()}</fieldset>
  <fieldset><legend>${t('instrument')}</legend><div class="chips">${INSTR.map(i=>chip('ins',i,t('i_'+i),i===bk.instrument)).join('')}</div></fieldset>`}
+ ${!ed&&trialOk(bk.kidId)?`<label class="trialck"><input type="checkbox" data-trial${bk.trial?' checked':''}><span class="ti">${ic('gift',22)}</span><span><b>${t('trialOn')}</b><small>${t('trialD')}</small></span></label>`:''}
  <fieldset><legend>${t('teacher')}</legend><div class="chips">${ts.map(x=>chip('tch',x.id,esc(x.name),x.id===bk.teacherId,x.color)).join('')}</div></fieldset>
  ${ed?'':`<fieldset><legend>${t('length')}</legend><div class="chips">${[30,45,60].map(d=>chip('dur',d,`${d} ${t('min')} · ${zl(price(d))}`,d===bk.dur)).join('')}</div></fieldset>`}
  <fieldset><legend>${t('day')}</legend><div class="strip">${days.map(d=>{const kk=ymd(d);return `<button type="button" class="dy${kk===bk.date?' on':''}" data-a="bday:${kk}"${works(te,kk)?'':' disabled'}><small>${fmt(d,{weekday:'short'})}</small><b>${d.getDate()}</b><small>${fmt(d,{month:'short'})}</small></button>`}).join('')}</div></fieldset>
  <fieldset><legend>${t('time')} · ${esc(fLong(pd(bk.date)))}</legend>${sl.length?`<div class="chips tms">${sl.map(s=>chip('bt',s,s,s===bk.start)).join('')}</div>`:`<p class="note">${t('noSlots')}</p>`}</fieldset>
  ${ed?'':`<div class="terms">${bk.extra.map((x,i)=>`<span class="term">${esc(cap(fmt(pd(x.date),{weekday:'short'})))} ${fmt(pd(x.date),{day:'numeric',month:'short'})} · ${x.start}<button type="button" data-a="brm:${i}" aria-label="${t('delete')}">${ic('x',14)}</button></span>`).join('')}${bk.start?`<button type="button" class="btn ghost" data-a="badd">${ic('plus')} ${t('addDay')}</button>`:''}</div>${bk.extra.length?`<p class="note">${t('termsHint')}</p>`:''}`}
  ${ed?'':`<fieldset><legend>${t('repeat')}</legend><div class="chips">${['once','month','4','8'].map(r=>chip('rep',r,t('rep_'+r),r===bk.repeat)).join('')}</div></fieldset>`}
- </div><footer class="shf"><div>${ed?'':`<small>${t('total')} · ${lessonsN(n)}</small><b>${zl(price(bk.dur)*n)}</b>`}</div><button class="btn pri" data-a="bsave"${(ed?bk.start:terms().length)?'':' disabled'}>${ed?t('saveNew'):t('confirmBook')}</button></footer>`;
+ </div><footer class="shf"><div>${ed?'':`<small>${t('total')} · ${lessonsN(n)}${trial&&n?' · '+t('trialIncl'):''}</small><b>${zl(tot)}</b>`}</div><button class="btn pri" data-a="bsave"${(ed?bk.start:terms().length)?'':' disabled'}>${ed?t('saveNew'):t('confirmBook')}</button></footer>`;
  sh.querySelector('.shb').scrollTop=top;
  const ns=sh.querySelector('.strip');if(sl0!==null)ns.scrollLeft=sl0;else{const on=ns.querySelector('.on');if(on)ns.scrollLeft=on.offsetLeft-ns.offsetLeft-8}
 }
@@ -621,7 +711,8 @@ function saveBook(){
  if(LIVE){
   if(bk.editId){const d=bk.date;return liveDo(()=>Live.move(bk.editId,bk.date,bk.start,bk.teacherId),t('moved'),()=>{track('lesson_moved');jumpTo(d);closeSheet()})}
   const b=bk,plan=terms().map(x=>({start:x.start,dates:datesFrom(x.date).map(ymd)}));if(!plan.length)return;
-  return liveDo(async()=>{let made=0,skipped=0;for(const p of plan){const r=await Live.book(b.kidId,b.teacherId,b.instrument,b.dur,p.start,p.dates);made+=r.made;skipped+=r.skipped}return {made,skipped}},
+  let tr=b.trial&&trialOk(b.kidId);if(tr)track('trial_booked');
+  return liveDo(async()=>{let made=0,skipped=0;for(const p of plan){const r=await Live.book(b.kidId,b.teacherId,b.instrument,b.dur,p.start,p.dates,tr);if(r.made)tr=false;made+=r.made;skipped+=r.skipped}return {made,skipped}},
    r=>`${t('booked')}: ${lessonsN(r.made)}${r.skipped?' · '+t('skipped')+': '+r.skipped:''}`,
    r=>{track('booking_created',{n:r.made,skipped:r.skipped,days:plan.length,repeat:b.repeat,by:me.role});jumpTo(plan[0].dates[0]);closeSheet();if(!isStudio())S.view='cal';S.pick=null});
  }
@@ -629,10 +720,10 @@ function saveBook(){
   const l=lesson(bk.editId);Object.assign(l,{date:bk.date,start:bk.start,teacherId:bk.teacherId,status:'booked'});
   save();jumpTo(l.date);closeSheet();toast(t('moved'));render();return;
  }
- let made=0,skip=0,firstK=null;const tl=terms();
+ let made=0,skip=0,firstK=null,tr=bk.trial&&trialOk(bk.kidId);const tl=terms();if(tr)track('trial_booked');
  for(const x of tl)for(const d of datesFrom(x.date)){
   const k=ymd(d);
-  if(slots(bk.teacherId,k,bk.dur,bk.kidId).includes(x.start)){db.lessons.push({id:uid(),kidId:bk.kidId,teacherId:bk.teacherId,instrument:bk.instrument,date:k,start:x.start,dur:bk.dur,price:price(bk.dur),status:'booked',paid:false});made++;firstK??=k}else skip++;
+  if(slots(bk.teacherId,k,bk.dur,bk.kidId).includes(x.start)){db.lessons.push({id:uid(),kidId:bk.kidId,teacherId:bk.teacherId,instrument:bk.instrument,date:k,start:x.start,dur:bk.dur,price:tr?0:price(bk.dur),status:'booked',paid:!!tr,trial:!!tr});tr=false;made++;firstK??=k}else skip++;
  }
  track('booking_created',{n:made,skipped:skip,days:tl.length,repeat:bk.repeat,by:me.role});
  save();if(firstK)jumpTo(firstK);
@@ -641,6 +732,7 @@ function saveBook(){
 
 /* individual lesson detail (parents and studio) */
 function openLesson(id,mode){
+ if(isTeacher())return openLessonT(id);
  const l=lesson(id),k=kid(l.kidId),te=teacher(l.teacherId),st=isStudio();
  const h=(dtOf(l)-new Date())/36e5,fut=h>0,free=h>=db.settings.cancelH;
  let foot='',note='';
@@ -660,8 +752,8 @@ function openLesson(id,mode){
  <dt>${t('when')}</dt><dd>${esc(fLong(pd(l.date)))}, ${l.start}–${fromMin(toMin(l.start)+l.dur)}</dd>
  <dt>${t('teacher')}</dt><dd>${esc(te.name)}</dd>
  ${st?`<dt>${t('family')}</dt><dd><button class="lnk" data-a="fam:${p.id}">${esc(p.name)}</button><br>${esc(p.phone||'')} · ${esc(p.email||'')}</dd>`:''}
- ${st&&!canMoney()?`<dt>${t('length')}</dt><dd>${l.dur} ${t('min')} ${badge(l)}</dd>`:`<dt>${t('price')}</dt><dd>${zl(l.price)} · ${l.dur} ${t('min')} &nbsp;${badge(l)}</dd>`}
- <dt>${t('place')}</dt><dd>ul. Friedleina 3/1a, Kraków</dd></dl>${note}</div><footer class="shf">${foot}</footer>`,st);
+ ${st&&!canMoney()?`<dt>${t('length')}</dt><dd>${l.dur} ${t('min')} ${badge(l)}</dd>`:`<dt>${t('price')}</dt><dd>${l.trial?t('st_trial'):zl(l.price)} · ${l.dur} ${t('min')} &nbsp;${l.trial?'':badge(l)}</dd>`}
+ <dt>${t('place')}</dt><dd>ul. Friedleina 3/1a, Kraków</dd></dl>${noteBox(l.note,l.attended)}${note}</div><footer class="shf">${foot}</footer>`,st);
 }
 function doCancel(id){
  track('lesson_cancelled',{by:me.role});
@@ -686,7 +778,7 @@ function openGroupParent(arg){
  <dt>${t('teacher')}</dt><dd>${esc(teacher(g.teacherId).name)}</dd>
  <dt>${t('group')}</dt><dd>${schedTxt(g)}</dd>
  <dt>${t('price')}</dt><dd>${priceTxt(g)} &nbsp;${badge(x)}</dd>
- <dt>${t('place')}</dt><dd>ul. Friedleina 3/1a, Kraków</dd></dl>${fut&&live(s)?`<div class="box">${t('absentNote')}</div>`:''}</div>
+ <dt>${t('place')}</dt><dd>ul. Friedleina 3/1a, Kraków</dd></dl>${noteBox(db.snotes[sid])}${fut&&live(s)?`<div class="box">${t('absentNote')}</div>`:''}</div>
  <footer class="shf"><div class="row">${b.join('')||`<button class="btn ghost" data-a="close">${t('close')}</button>`}</div></footer>`);
 }
 function openLeave(eid){
@@ -737,7 +829,7 @@ function vPay(){
  const inv=p=>p.invoice==='done'?t('invIssued'):p.invoice?t('invReq'):`<button class="lnk" data-a="inv:${p.id}">${t('invAsk')}</button>`;
  return `<div class="pt"><h1>${t('nav_pay')}</h1>${me.credit?`<span class="tag">${t('credit')}: ${zl(me.credit)}</span>`:''}</div>
  <div class="banner">${ic('info')} <span>${t('r2')} ${t('r1')} ${t('r3')}</span></div>
- <div class="two"><section class="panel"><h2>${t('dueTitle')}</h2><div class="big${tot?' warn':''}">${zl(tot)}</div>
+ <div class="two"><section class="panel"><h2>${t('dueTitle')}</h2><div class="big${tot?' warn':''}">${zl(tot)}</div>${due.length?dueLine():''}
  ${due.length?`<p class="note">${t('dueHint')}</p><ul class="rows">${due.map(c=>`<li>${row(c)}</li>`).join('')}</ul><button class="btn pri wide" data-a="paydue">${t('pay')} ${zl(Math.max(0,tot-Math.min(me.credit||0,tot)))}</button>`:`<p class="note">${t('allPaidMsg')}</p>`}</section>
  <section class="panel"><h2>${t('aheadTitle')}</h2><div class="seg">${mOpt(1)}${mOpt(2)}</div>
  ${ml.length?`<p class="note">${t('aheadHint')}</p>${ml.map(c=>`<label class="pk"><input type="checkbox" id="pk-${esc(c.key)}" data-pick="${esc(c.key)}"${S.pick.keys.has(c.key)?' checked':''}>${row(c)}</label>`).join('')}`:`<p class="note">${t('noAhead')}</p><button class="btn ghost" data-a="book:${mk}-01">${ic('plus')} ${t('bookMore')}</button>`}
@@ -759,6 +851,7 @@ function vTeach(){
  <div class="tgrid">${gs.map(g=>{const n=memberCount(g.id,mk),te=teacher(g.teacherId);return `<section class="panel tc"><div class="hd"><span class="ini" style="--c:${te.color}">${ic('grp',24)}</span><div><h2>${esc(g.name)}</h2><small class="note">${t('i_'+g.instrument)} · ${esc(te.name)}</small></div></div>
  <div class="price">${priceTxt(g)}</div><p class="hrs">${schedTxt(g)}</p><div class="seats" aria-label="${n}/${g.cap}"><i style="width:${Math.min(100,n/g.cap*100)}%"></i></div><p class="hrs">${n>=g.cap?t('full'):`${t('free')}: ${g.cap-n} ${plw(g.cap-n,'sw')}`}</p>
  <button class="btn pri" data-a="bookg:${g.id}">${ic('plus')} ${t('join')}</button></section>`}).join('')||`<p class="note">${t('noGroups')}</p>`}</div>
+ ${roomPanel()}
  <h3 class="sec">${t('teachers')}</h3>
  <div class="tgrid">${db.teachers.map(x=>`<section class="panel tc"><div class="hd"><span class="ini" style="--c:${x.color}">${esc(ini(x.name))}</span><h2>${esc(x.name)}</h2></div>
  <div class="tags">${x.instr.map(i=>`<span class="tag">${t('i_'+i)}</span>`).join('')}</div><p style="margin:0">${esc(bioOf(x))}</p>
@@ -774,6 +867,7 @@ function vProf(){
  <div style="display:grid;gap:20px"><section class="panel"><h2>${t('kids')}</h2><p class="note">${t('kidsHint')}</p>
  ${ks.map(k=>{const es=db.enr.filter(e=>e.kidId===k.id&&(!e.to||e.to>=mk));return `<div class="krow"><span class="ini" style="--c:${kc(k)}">${esc(ini(k.name))}</span><div><b>${esc(k.name)}</b><small>${t('i_'+k.instrument)}${k.year?' · '+esc(k.year):''}</small>${es.map(e=>{const g=group(e.groupId);return g?`<small>${t('group')}: ${esc(g.name)} (${fromTxt(e)}) ${e.to?'':`<button class="lnk" data-a="leave:${e.id}">${t('leave')}</button>`}</small>`:''}).join('')}</div><button class="btn ghost" data-a="kidedit:${k.id}">${t('edit')}</button></div>`}).join('')}
  <button class="btn ghost wide" data-a="kidedit:new" style="margin-top:12px">${ic('plus')} ${t('addKid')}</button></section>
+ <section class="panel"><h2>${t('consT')}</h2>${consForm()}</section>
  <section class="panel"><h2>GRAB A GIT</h2><p style="margin:0 0 10px">ul. Friedleina 3/1a, 30-009 Kraków<br>grabagitstudio@gmail.com · +48 667 932 476</p><h3 style="font-size:15px;margin:14px 0 8px">${t('rules')}</h3><ul class="rules"><li>${t('r1')}</li><li>${t('r2')}</li><li>${t('r3')}</li><li>${t('r4')}</li></ul></section></div></div>`;
 }
 function openKid(id){
@@ -804,19 +898,19 @@ function renderAdminLogin(){
  root.innerHTML=`<div class="alog"><div class="af">${langBtns()}${lockup(t('adm'),52)}<h1 style="font-size:22px">${t('admT')}</h1>
  <form id="fadm" class="form" novalidate><label>${t('email')}<input id="ad-email" name="email" type="email" autocomplete="username"></label><label>${t('pass')}<input id="ad-pass" name="pass" type="password" autocomplete="current-password"></label>
  <p class="err">${esc(S.err)}</p><button class="btn pri wide" type="submit">${t('doLogin')}</button></form>
- ${LIVE?`<button class="lnk" data-a="forgot">${t('forgot')}</button>`:`<button class="btn ghost wide" data-a="demo:studio@grabagit.pl">${t('admDemo')}</button><button class="btn ghost wide" data-a="demo:obsluga@grabagit.pl">${t('admDemoStaff')}</button>`}
+ ${LIVE?`<button class="lnk" data-a="forgot">${t('forgot')}</button>`:`<button class="btn ghost wide" data-a="demo:studio@grabagit.pl">${t('admDemo')}</button><button class="btn ghost wide" data-a="demo:obsluga@grabagit.pl">${t('admDemoStaff')}</button><button class="btn ghost wide" data-a="demo:ed@grabagit.pl">${t('admDemoTeacher')}</button>`}
  <p class="note" style="margin:0">${t('admNote')}</p></div></div>`;
 }
 function renderAdmin(){
- const nav=canMoney()?['a_dash','a_week','a_groups','a_fam','a_news','a_pays','a_stats','a_teach','a_set']:['a_dash','a_week','a_groups','a_fam','a_news','a_teach'];
- const V={a_dash:aDash,a_week:aWeek,a_groups:aGroups,a_fam:aFam,a_news:aNews,a_pays:aPays,a_stats:aStats,a_teach:aTeach,a_set:aSet};
- if(!nav.includes(S.aview))S.aview='a_dash';
- root.innerHTML=`<div class="adm"><aside class="aside">${lockup(t('adm'))}
+ const nav=isTeacher()?['t_today','a_week','t_students','a_news']:canMoney()?['a_dash','a_week','a_groups','a_room','a_fam','a_news','a_pays','a_stats','a_teach','a_set']:['a_dash','a_week','a_groups','a_room','a_fam','a_news','a_teach'];
+ const V={a_dash:aDash,a_week:aWeek,a_groups:aGroups,a_room:aRoom,a_fam:aFam,a_news:aNews,a_pays:aPays,a_stats:aStats,a_teach:aTeach,a_set:aSet,t_today:tToday,t_students:tStudents};
+ if(!nav.includes(S.aview))S.aview=nav[0];
+ root.innerHTML=`<div class="adm"><aside class="aside">${lockup(isTeacher()?t('tCab'):t('adm'))}
  ${nav.map(v=>`<button class="nv${S.aview===v?' on':''}" data-a="anav:${v}">${ic(v)} ${t(v)}</button>`).join('')}
  <div class="who"><b>${esc(me.name)}</b><span>${esc(me.email)}</span><span class="tag">${t('role_'+me.role)}</span><button class="lnk" data-a="logout">${t('logout')}</button></div></aside>
  <div class="acont">${V[S.aview]()}</div></div>`;
 }
-const abar=(title,extra='')=>`<div class="abar"><h1>${title}</h1>${extra}<button class="btn hot" data-a="book">${ic('plus')} ${t('book')}</button></div>`;
+const abar=(title,extra='')=>`<div class="abar"><h1>${title}</h1>${extra}${isTeacher()?'':`<button class="btn hot" data-a="book">${ic('plus')} ${t('book')}</button>`}</div>`;
 const kpi=(lb,v,cls='')=>`<div class="kpi ${cls}"><span>${lb}</span><b>${v}</b></div>`;
 
 function aDash(){
@@ -846,7 +940,7 @@ function aDash(){
 }
 
 function aWeek(){
- const H0=8,H1=22,PX=48,ws=S.week,tk=todayK();
+ const H0=8,H1=22,PX=48,ws=S.week,tk=todayK();if(isTeacher())S.tf=db.teacherId||me.teacherId;
  const days=[...Array(7)].map((_,i)=>addD(ws,i));
  const ls=adminItems(ymd(days[0]),ymd(days[6])).filter(l=>S.tf==='all'||l.teacherId===S.tf);
  const tf=S.tf==='all'?null:teacher(S.tf);
@@ -866,8 +960,8 @@ function aWeek(){
   return `<div class="col${k===tk?' now':''}" data-a="slot:${k}" style="height:${(H1-H0)*PX}px">${off}${blks}</div>`;
  }).join('');
  return abar(title,`<button class="btn ghost" data-a="wtoday">${t('today')}</button><button class="ib" data-a="wprev" aria-label="‹">${ic('left')}</button><button class="ib" data-a="wnext" aria-label="›">${ic('right')}</button>`)
- +`<div class="ch-row">${chip('tf','all',t('all'),S.tf==='all')}${db.teachers.map(x=>chip('tf',x.id,esc(x.name),S.tf===x.id,x.color)).join('')}</div>
- <div class="wkw"><div class="wk"><div class="wh"></div>${heads}<div class="tl" style="height:${(H1-H0)*PX}px">${times}</div>${cols}</div></div><p class="note">${t('clickSlot')}</p>`;
+ +`${isTeacher()?'':`<div class="ch-row">${chip('tf','all',t('all'),S.tf==='all')}${db.teachers.map(x=>chip('tf',x.id,esc(x.name),S.tf===x.id,x.color)).join('')}</div>`}
+ <div class="wkw"><div class="wk"><div class="wh"></div>${heads}<div class="tl" style="height:${(H1-H0)*PX}px">${times}</div>${cols}</div></div>${isTeacher()?'':`<p class="note">${t('clickSlot')}</p>`}`;
 }
 
 /* group session: studio view */
@@ -876,7 +970,7 @@ function openGroupAdmin(sid){
  const g=group(s.groupId),mk=s.orig.slice(0,7),ms=members(g.id,mk),fut=dtOf(s)>new Date();
  const mv=S.mv===sid;
  const memb=ms.map(e=>{const k=kid(e.kidId),ab=!!db.abs[sid+':'+e.kidId],p=g.billing==='month'?isPaid(subKey(e.id,mk)):isPaid(sesKey(sid,e.kidId));return `<div class="mem"><span><b>${esc(k.name)}</b><small>${esc(parentOf(k).name)} · ${esc(parentOf(k).phone||'')}</small></span><span>${ab?`<span class="bd mute">${t('st_absent')}</span> `:''}${canMoney()?`<span class="bd ${p?'ok':'warn'}">${p?t('st_paid'):t('st_unpaid')}</span>`:''}</span></div>`}).join('');
- const foot=mv?`<form id="fmove" class="row" data-sid="${sid}" style="align-items:end"><label style="flex:1">${t('newDate')}<input name="date" type="date" value="${s.date}" required></label><label style="flex:1">${t('newTime')}<input name="start" type="time" value="${s.start}" step="900" required></label><button class="btn pri" type="submit">${t('save')}</button></form>`
+ const foot=isTeacher()?`<form id="fsnote" class="form" data-sid="${sid}" style="width:100%"><label>${t('groupNote')}<textarea name="note" maxlength="2000" placeholder="${t('noteHint')}">${esc(db.snotes[sid]||'')}</textarea></label><button class="btn pri" type="submit">${t('save')}</button></form>`:mv?`<form id="fmove" class="row" data-sid="${sid}" style="align-items:end"><label style="flex:1">${t('newDate')}<input name="date" type="date" value="${s.date}" required></label><label style="flex:1">${t('newTime')}<input name="start" type="time" value="${s.start}" step="900" required></label><button class="btn pri" type="submit">${t('save')}</button></form>`
   :live(s)?`<div class="row">${fut?`<button class="btn ghost" data-a="gmove:${sid}">${t('moveS')}</button>`:''}<button class="btn ghost red" data-a="gcancel:${sid}">${t('cancelS')}</button></div>`
   :`<div class="row"><button class="btn pri" data-a="grestore:${sid}">${t('restoreS')}</button></div>`;
  openSheet(head(esc(g.name))+`<div class="shb"><dl class="kv">
@@ -884,7 +978,7 @@ function openGroupAdmin(sid){
  <dt>${t('teacher')}</dt><dd>${esc(teacher(g.teacherId).name)}</dd>
  <dt>${t('price')}</dt><dd>${priceTxt(g)}</dd></dl>
  <h3 style="font-size:15px;margin:16px 0 6px">${t('members')} · ${ms.length}/${g.cap}</h3>${memb||`<p class="note">${t('noMembers')}</p>`}
- ${live(s)?`<p class="note">${t('grpCancelNote')}</p>`:''}</div><footer class="shf">${foot}</footer>`,true);
+ ${isTeacher()?'':noteBox(db.snotes[sid])}${live(s)&&!isTeacher()?`<p class="note">${t('grpCancelNote')}</p>`:''}</div><footer class="shf">${foot}</footer>`,true);
 }
 function cancelSession(sid){
  if(LIVE)return liveDo(()=>Live.cancelSession(sid),t('cancelledT'),()=>openGroupAdmin(sid));
@@ -928,8 +1022,8 @@ function famRows(){
 }
 function famTable(){
  const fs=famRows();
- return `<table class="stack"><thead><tr><th>${t('family')}</th><th>${t('f_kids')}</th><th class="num">${t('f_month')}</th><th class="num">${t('groupsT')}</th>${canMoney()?`<th class="num">${t('f_due')}</th>`:''}<th>${t('since')}</th></tr></thead><tbody>
- ${fs.map(f=>`<tr class="trc" data-a="fam:${f.u.id}"><td data-l="${t('family')}"><b>${esc(f.u.name)}</b><br><small class="note">${esc(f.u.phone||'')} · ${esc(f.u.email)}</small></td><td data-l="${t('f_kids')}">${f.ks.filter(k=>!k.archived).map(k=>esc(k.name)+' ('+t('i_'+k.instrument)+')').join(', ')||'—'}</td><td class="num" data-l="${t('f_month')}">${f.month}</td><td class="num" data-l="${t('groupsT')}">${f.groups}</td>${canMoney()?`<td class="num" data-l="${t('f_due')}">${f.due.length?`<span class="bd warn">${zl(sumP(f.due))}</span>`:'0 zł'}</td>`:''}<td data-l="${t('since')}">${esc(fShort(f.u.created))}</td></tr>`).join('')||`<tr><td colspan="6" class="note">${t('none')}</td></tr>`}
+ return `<table class="stack"><thead><tr><th>${t('family')}</th><th>${t('f_kids')}</th><th class="num">${t('f_month')}</th><th class="num">${t('groupsT')}</th>${canMoney()?`<th class="num">${t('f_due')}</th>`:''}<th>${t('consT')}</th><th>${t('since')}</th></tr></thead><tbody>
+ ${fs.map(f=>`<tr class="trc" data-a="fam:${f.u.id}"><td data-l="${t('family')}"><b>${esc(f.u.name)}</b><br><small class="note">${esc(f.u.phone||'')} · ${esc(f.u.email)}</small></td><td data-l="${t('f_kids')}">${f.ks.filter(k=>!k.archived).map(k=>esc(k.name)+' ('+t('i_'+k.instrument)+')').join(', ')||'—'}</td><td class="num" data-l="${t('f_month')}">${f.month}</td><td class="num" data-l="${t('groupsT')}">${f.groups}</td>${canMoney()?`<td class="num" data-l="${t('f_due')}">${f.due.length?`<span class="bd warn">${zl(sumP(f.due))}</span>`:'0 zł'}</td>`:''}<td data-l="${t('consT')}">${consTags(f.u)}</td><td data-l="${t('since')}">${esc(fShort(f.u.created))}</td></tr>`).join('')||`<tr><td colspan="6" class="note">${t('none')}</td></tr>`}
  </tbody></table>`;
 }
 function aFam(){return abar(t('a_fam'),`<input class="search" id="q" type="search" placeholder="${t('search')}" value="${esc(S.q)}" data-q>`)+`<section class="panel"><div class="scroll" id="famt">${famTable()}</div></section>`}
@@ -939,7 +1033,7 @@ function openFam(pid){
  const due=dueOf(pid),pays=db.payments.filter(p=>p.parentId===pid).sort((a,b)=>b.date.localeCompare(a.date));
  const sec=s=>`<h3 style="font-size:15px;margin:18px 0 8px">${s}</h3>`;
  openSheet(head(esc(u.name))+`<div class="shb">
- <dl class="kv"><dt>${t('contact')}</dt><dd>${esc(u.phone||'—')}<br>${esc(u.email)}</dd><dt>${t('since')}</dt><dd>${esc(fShort(u.created))}</dd>${canMoney()&&u.credit?`<dt>${t('credit')}</dt><dd>${zl(u.credit)}</dd>`:''}</dl>
+ <dl class="kv"><dt>${t('contact')}</dt><dd>${esc(u.phone||'—')}<br>${esc(u.email)}</dd><dt>${t('since')}</dt><dd>${esc(fShort(u.created))}</dd><dt>${t('consT')}</dt><dd>${consTags(u)}</dd>${canMoney()&&u.credit?`<dt>${t('credit')}</dt><dd>${zl(u.credit)}</dd>`:''}</dl>
  ${sec(t('f_kids'))}${ks.map(k=>`<div class="krow"><span class="ini" style="--c:${kc(k)}">${esc(ini(k.name))}</span><div><b>${esc(k.name)}</b><small>${t('i_'+k.instrument)}${k.year?' · '+esc(k.year):''}</small>${db.enr.filter(e=>e.kidId===k.id&&inM(e,mk)).map(e=>`<small>${t('group')}: ${esc(group(e.groupId)?.name)}</small>`).join('')}</div></div>`).join('')||`<p class="note">${t('none')}</p>`}
  ${canMoney()?sec(t('unpaidL')+' · '+zl(sumP(due))):''}${canMoney()?'':'<!--'}${due.length?`<ul class="rows">${due.map(c=>`<li><span>${esc(c.title)}<small>${esc(c.sub)}</small></span><b>${zl(c.price)}</b></li>`).join('')}</ul>`:`<p class="note">${t('allPaid')}</p>`}
 ${canMoney()?'':'-->'} ${sec(t('upcoming'))}${up.length?`<div class="list">${up.map(itemHTML).join('')}</div>`:`<p class="note">${t('none')}</p>`}
@@ -973,7 +1067,7 @@ function aTeach(){
  <fieldset><legend>${t('instrs')}</legend><div class="ckl">${INSTR.map(i=>`<label><input type="checkbox" name="in_${i}"${x.instr.includes(i)?' checked':''}>${t('i_'+i)}</label>`).join('')}</div></fieldset>
  <fieldset><legend>${t('hours')}</legend>${DAYS.map(d=>{const h=x.hours[d];return `<div class="hrow"><label><input type="checkbox" name="on${d}"${h?' checked':''}>${wdS(d)}</label><span class="tt">${sel('f'+d,h?h[0]:15,wdS(d))} – ${sel('t'+d,h?h[1]:20,wdS(d))}</span></div>`}).join('')}</fieldset>
  <label>${t('bio')}<textarea name="bio">${esc(bioOf(x))}</textarea></label>
- <button class="btn pri" type="submit">${t('save')}</button></form></section>`).join('')}</div>`;
+ <button class="btn pri" type="submit">${t('save')}</button></form>${isAdmin()?tLoginRow(x):''}</section>`).join('')}</div>`;
 }
 function aSet(){
  const s=db.settings;
@@ -983,6 +1077,11 @@ function aSet(){
  <section class="panel form"><h2>${t('s_rules')}</h2><label>${t('s_cancel')}<input name="cancelH" type="number" min="0" max="168" value="${s.cancelH}"></label><label>${t('s_due')}<input name="dueDay" type="number" min="1" max="28" value="${s.dueDay}"></label>
  <label>${t('lang')}<select name="lang">${langOpts()}</select></label>
  <button class="btn pri" type="submit">${t('save')}</button></section>
+ <section class="panel form"><h2>${t('s_room')}</h2><label class="cons"><input type="checkbox" name="trial"${s.trial!==false?' checked':''}><span>${t('s_trial')}</span></label>
+ <div class="row2"><label>${t('s_roomPrice')}<input name="rprice" type="number" min="0" value="${s.room.price}"></label><label>${t('s_roomPromo')}<input name="rpromo" type="number" min="0" value="${s.room.promo}"></label></div>
+ <label>${t('s_roomCode')}<input name="rcode" type="text" maxlength="30" value="${esc(s.room.code)}"></label>
+ <div class="row2"><label>${t('s_open')}<input name="ropen" type="number" min="0" max="23" value="${s.room.open}"></label><label>${t('s_close')}<input name="rclose" type="number" min="1" max="24" value="${s.room.close}"></label></div>
+ <button class="btn pri" type="submit">${t('save')}</button></section>
  ${LIVE?'':`<section class="panel"><h2>${t('s_demo')}</h2><p class="note">${t('demoNote')}</p>${S.reset?`<div class="box hot"><p>${t('s_resetQ')}</p></div><div style="display:flex;gap:10px;flex-wrap:wrap"><button type="button" class="btn ghost" data-a="reset:no">${t('no')}</button><button type="button" class="btn hot" data-a="reset:yes">${t('yes')}</button></div>`:`<button type="button" class="btn ghost red" data-a="reset:ask">${t('s_reset')}</button>`}</section>`}</form>
  <div class="sgrid" style="margin-top:16px"><section class="panel"><h2>${t('team')}</h2>${db.users.filter(u=>isStaffRole(u.role)).map(u=>`<div class="mem"><span><b>${esc(u.name||u.email)}</b><small>${esc(u.email)}</small></span><span class="tag">${t('role_'+u.role)}</span></div>`).join('')}
  <form id="frole" class="form" style="margin-top:14px"><label>${t('email')}<input name="email" type="email" required></label><label>${t('role')}<select name="role"><option value="staff">${t('role_staff')}</option><option value="admin">${t('role_admin')}</option><option value="parent">${t('role_parent')}</option></select></label><button class="btn pri" type="submit">${t('setRole')}</button><p class="note">${t('teamHint')}</p></form></section></div>`;
@@ -991,6 +1090,7 @@ function aSet(){
 /* ================= news (studio) ================= */
 function aNews(){
  const ns=db.news;
+ if(isTeacher())return abar(t('a_news'))+`<section class="panel">${ns.length?ns.map(n=>`<article class="art"><small class="note">${esc(fmt(new Date(n.created),{day:'numeric',month:'long',year:'numeric'}))}</small><h3>${n.pinned?ic('pin',14)+' ':''}${esc(n.title)}</h3><p>${esc(n.body).replace(/\n/g,'<br>')}</p></article>`).join(''):`<p class="note">${t('noNews')}</p>`}</section>`;
  return abar(t('a_news'),`<button class="btn ghost" data-a="nedit:new">${ic('plus')} ${t('newsNew')}</button>`)+`<section class="panel">${ns.length?ns.map(n=>`<div class="mem"><span><b>${n.pinned?ic('pin',14)+' ':''}${esc(n.title)}</b><small>${esc(fmt(new Date(n.created),{day:'numeric',month:'long',year:'numeric'}))}${n.published?'':' · '+t('draft')} · ${esc(n.body.slice(0,90))}${n.body.length>90?'…':''}</small></span><span style="display:flex;gap:6px"><button class="btn ghost" data-a="nedit:${n.id}">${t('edit')}</button><button class="btn ghost red" data-a="ndel:${n.id}">${t('delete')}</button></span></div>`).join(''):`<p class="note">${t('noNews')}</p>`}</section>`;
 }
 function openNewsForm(id){
@@ -1039,6 +1139,169 @@ function cashPay(pid,items){
  markPaid(pay.items,pay.id);db.payments.push(pay);save();toast(t('saved'));
 }
 
+
+/* ================= v4: trial, room, consents, teacher cabinet ================= */
+const trialOk=kidId=>db.settings.trial!==false&&!!kidId&&!db.lessons.some(l=>l.kidId===kidId&&l.status!=='cancelled');
+function bookSeg(){
+ const m=[['indiv',t('indiv')],['group',t('groupT')]];if(!isStudio())m.push(['room',t('room')]);
+ return `<div class="seg" style="margin-top:4px">${m.map(([v,l])=>`<button class="${bk.mode===v?'on':''}" data-a="bmode:${v}">${l}</button>`).join('')}</div>`;
+}
+function noteBox(note,att){
+ if(!note&&att==null)return '';
+ return `<div class="tnote">${ic('note',18)}<div><b>${t('noteFromT')}</b>${att===true?`<span class="bd ok">✓ ${t('wasHere')}</span>`:att===false?`<span class="bd mute">${t('wasNot')}</span>`:''}${note?`<p>${esc(note).replace(/\n/g,'<br>')}</p>`:''}</div></div>`;
+}
+function dueLine(){
+ const d=dueInfo(),late=d.late||overdue(me.id);
+ return `<div class="due${late?' late':''}">${ic('cal',18)}<span>${t('dueBy')}</span><b>${t(d.late?'dueWas':'dueDate').replace('{x}',fmt(d.date,{day:'numeric',month:'long'}))}</b></div>`;
+}
+/* consents */
+const consTags=u=>u.consKnown===false?'—':`<span class="bd ${u.rodo?'ok':'warn'}">RODO${u.rodo?' ✓':' ✗'}</span> <span class="bd ${u.photo?'ok':'mute'}">${u.photo?t('photoYes'):t('photoNo')}</span>`;
+function consForm(){
+ if(me.consKnown===false)return `<p class="note">—</p>`;
+ return `<form id="fcons" class="form"><label class="cons"><input type="checkbox" name="rodo"${me.rodo?' checked disabled':''}><span>${tl('rodoL')}${me.rodo?`<small>${t('rodoAt')} ${esc(fShort(me.rodo))}</small>`:''}</span></label>
+ <label class="cons"><input type="checkbox" name="photo"${me.photo?' checked':''}><span>${t('photoL')}</span></label><button class="btn pri" type="submit">${t('save')}</button></form>`;
+}
+function consPanel(){
+ if(me.consKnown===false||me.rodo)return '';
+ return `<section class="panel consp"><div class="obh"><span class="ti">${ic('shield',22)}</span><div><h2>${t('consAsk')}</h2><p class="note">${t('consAskD')}</p></div></div>${consForm()}</section>`;
+}
+/* rehearsal room */
+let rm=null;
+const RS=()=>db.settings.room||DEF.room;
+const promoOk=c=>!!c&&!!RS().code&&c.trim().toLowerCase()===String(RS().code).toLowerCase();
+const roomRate=c=>promoOk(c)?RS().promo:RS().price;
+const roomBusyList=()=>LIVE&&!isStudio()?db.roomBusy.concat(db.rooms.filter(live)):db.rooms.filter(live);
+function roomStarts(date,hours){
+ const s=RS(),bz=roomBusyList().filter(b=>b.date===date),out=[],nowM=date===todayK()?new Date().getHours()*60+new Date().getMinutes():-1;
+ for(let h=s.open;h+hours<=s.close;h++){const a=h*60,b=a+hours*60;if(a<=nowM)continue;if(bz.some(x=>{const xs=toMin(x.start);return a<xs+x.hours*60&&xs<b}))continue;out.push(pad(h)+':00')}
+ return out;
+}
+function roomPanel(){
+ const s=RS(),mine=db.rooms.filter(r=>r.parentId===me.id&&live(r)&&r.date>=todayK()).sort(cmp);
+ return `<h3 class="sec">${t('room')}</h3><section class="panel roomc"><div class="rh"><span class="ti">${ic('room',24)}</span><div><h2>${t('room')}</h2><p class="note">${t('roomD')}</p></div>
+ <div class="rp"><b>${zl(s.price)}<small>/h</small></b>${s.code?`<span>${t('promoHint').replace('{c}',esc(s.code)).replace('{p}',s.promo)}</span>`:''}</div></div>
+ ${mine.length?`<div class="list">${mine.map(r=>itemHTML(roomItem(r))).join('')}</div>`:''}<button class="btn pri" data-a="roomnew">${ic('plus')} ${t('roomBook')}</button></section>`;
+}
+function openRoom(seg){
+ rm={date:todayK(),hours:1,start:null,band:'',promo:'',seg:!!seg};
+ for(let i=0;i<21;i++){const k=ymd(addD(new Date(),i));if(roomStarts(k,1).length){rm.date=k;break}}
+ if(!seg)openSheet('');renderRoom(seg?bookSeg():'');
+}
+function renderRoom(modeSeg=''){
+ const body=sh.querySelector('.shb'),top=body?body.scrollTop:0,strip=sh.querySelector('.strip'),sl0=strip?strip.scrollLeft:null;
+ const st=roomStarts(rm.date,rm.hours);if(rm.start&&!st.includes(rm.start))rm.start=null;
+ const days=[...Array(28)].map((_,i)=>addD(pd(todayK()),i)),rate=roomRate(rm.promo);
+ sh.innerHTML=head(t('roomBook'))+`<div class="shb">${modeSeg}<p class="note">${t('roomD')}</p>
+ <fieldset><legend>${t('hoursL')}</legend><div class="chips">${[1,2,3,4].map(h=>chip('rhrs',h,h+' h',h===rm.hours)).join('')}</div></fieldset>
+ <fieldset><legend>${t('day')}</legend><div class="strip">${days.map(d=>{const k=ymd(d);return `<button type="button" class="dy${k===rm.date?' on':''}" data-a="rday:${k}"><small>${fmt(d,{weekday:'short'})}</small><b>${d.getDate()}</b><small>${fmt(d,{month:'short'})}</small></button>`}).join('')}</div></fieldset>
+ <fieldset><legend>${t('roomFree')} · ${esc(fLong(pd(rm.date)))}</legend>${st.length?`<div class="chips tms">${st.map(x=>chip('rst',x,x+'–'+fromMin(toMin(x)+rm.hours*60),x===rm.start)).join('')}</div>`:`<p class="note">${t('noSlots')}</p>`}</fieldset>
+ <div class="row2 form"><label>${t('band')}<input type="text" data-rm="band" maxlength="80" value="${esc(rm.band)}"></label><label>${t('promo')}<input type="text" data-rm="promo" maxlength="30" value="${esc(rm.promo)}" autocomplete="off"><small class="promo${promoOk(rm.promo)?' on':''}" id="rmpromo">${promoOk(rm.promo)?'✓ '+t('promoOk')+' · '+RS().promo+' '+t('perH'):RS().code?t('promoHint').replace('{c}',esc(RS().code)).replace('{p}',RS().promo):''}</small></label></div>
+ <div class="box">${t('roomCancel')}</div>
+ </div><footer class="shf"><div><small id="rmsub">${rm.hours} h × ${rate} ${t('perH')}</small><b id="rmtot">${zl(rate*rm.hours)}</b></div><button class="btn pri" data-a="rsave"${rm.start?'':' disabled'}>${t('roomBook')}</button></footer>`;
+ sh.querySelector('.shb').scrollTop=top;
+ const ns=sh.querySelector('.strip');if(sl0!==null)ns.scrollLeft=sl0;else{const on=ns.querySelector('.on');if(on)ns.scrollLeft=on.offsetLeft-ns.offsetLeft-8}
+}
+const reRoom=()=>renderRoom(rm.seg?bookSeg():'');
+function roomTotals(){
+ const rate=roomRate(rm.promo),a=$('#rmtot'),b=$('#rmsub'),c=$('#rmpromo');
+ if(a)a.textContent=zl(rate*rm.hours);if(b)b.textContent=`${rm.hours} h × ${rate} ${t('perH')}`;
+ if(c){c.className='promo'+(promoOk(rm.promo)?' on':'');c.textContent=promoOk(rm.promo)?'✓ '+t('promoOk')+' · '+RS().promo+' '+t('perH'):RS().code?t('promoHint').replace('{c}',RS().code).replace('{p}',RS().promo):''}
+}
+function saveRoom(){
+ if(!rm.start)return;const x={...rm};track('room_booked',{hours:x.hours,promo:promoOk(x.promo)});
+ const done=()=>{jumpTo(x.date);closeSheet();S.view='cal'};
+ if(LIVE)return liveDo(()=>Live.bookRoom(x),t('roomBooked'),done);
+ if(!roomStarts(x.date,x.hours).includes(x.start)){toast(t('e_slot'));reRoom();return}
+ db.rooms.push({id:uid(),parentId:me.id,date:x.date,start:x.start,hours:x.hours,price:roomRate(x.promo)*x.hours,promo:promoOk(x.promo),band:x.band.trim(),status:'booked',paid:false});
+ save();done();toast(t('roomBooked'));render();
+}
+function openRoomDetail(id,mode){
+ const r=db.rooms.find(x=>x.id===id);if(!r)return;
+ const st=isStudio(),h=(dtOf(r)-new Date())/36e5,fut=h>0,free=h>=db.settings.cancelH,u=user(r.parentId);
+ let foot,note='';
+ if(mode==='cancel'){
+  note=`<div class="box${free||st?'':' hot'}"><p>${st?t('cancelTeacher'):free?t('cancelFree'):t('cancelLate')}</p>${r.paid&&(free||st)?`<p>${t('creditNote')}</p>`:''}</div>`;
+  foot=`<div class="row"><button class="btn ghost" data-a="room:${id}">${t('keep')}</button><button class="btn hot" data-a="rdocancel:${id}">${t('confirmCancel')}</button></div>`;
+ }else{
+  const b=[];
+  if(live(r)&&!r.paid&&(!st||canMoney()))b.push(st?`<button class="btn pri" data-a="rcash:${id}">${t('markCash')}</button>`:`<button class="btn pri" data-a="payone:room:${id}">${t('pay')} ${zl(r.price)}</button>`);
+  if(fut&&r.status==='booked'&&!isTeacher())b.push(`<button class="btn ghost red" data-a="rcancel:${id}">${st?t('studioCancel'):t('cancel')}</button>`);
+  foot=`<div class="row">${b.join('')||`<button class="btn ghost" data-a="close">${t('close')}</button>`}</div>`;
+ }
+ openSheet(head(t('room')+(r.band?' · '+esc(r.band):''))+`<div class="shb"><dl class="kv">
+ <dt>${t('when')}</dt><dd>${esc(fLong(pd(r.date)))}, ${r.start}–${fromMin(toMin(r.start)+r.hours*60)}</dd>
+ ${st&&u?`<dt>${t('family')}</dt><dd><button class="lnk" data-a="fam:${u.id}">${esc(u.name)}</button><br>${esc(u.phone||'')} · ${esc(u.email||'')}</dd>`:''}
+ ${st&&!canMoney()?`<dt>${t('length')}</dt><dd>${r.hours} h ${badge(r)}</dd>`:`<dt>${t('price')}</dt><dd>${zl(r.price)} · ${r.hours} h${r.promo?' · '+t('solo'):''} &nbsp;${badge(r)}</dd>`}
+ <dt>${t('place')}</dt><dd>ul. Friedleina 3/1a, Kraków</dd></dl>${note}</div><footer class="shf">${foot}</footer>`,st);
+}
+function doCancelRoom(id){
+ track('room_cancelled',{by:me.role});
+ if(LIVE)return liveDo(()=>Live.cancelRoom(id),t('cancelledT'));
+ const r=db.rooms.find(x=>x.id===id),h=(dtOf(r)-new Date())/36e5;
+ if(isStudio()||h>=db.settings.cancelH){r.status='cancelled';if(r.paid){const p=user(r.parentId);p.credit=(p.credit||0)+r.price;r.paid=false}}else r.status='late';
+ save();closeSheet();toast(t('cancelledT'));render();
+}
+function aRoom(){
+ const tk=todayK(),from=ymd(addD(new Date(),-14)),ws=ymd(monday(new Date())),we=ymd(addD(monday(new Date()),6)),mk=curM();
+ const all=db.rooms.filter(r=>r.date>=from).sort(cmp),up=all.filter(r=>r.date>=tk),past=all.filter(r=>r.date<tk).reverse();
+ const wh=db.rooms.filter(r=>live(r)&&r.date>=ws&&r.date<=we).reduce((a,r)=>a+r.hours,0);
+ const rev=db.rooms.filter(r=>r.paid&&r.date.slice(0,7)===mk).reduce((a,r)=>a+r.price,0);
+ const row=r=>`<tr class="trc" data-a="room:${r.id}"><td data-l="${t('when')}"><b>${esc(fShort(r.date))}</b> ${r.start}–${fromMin(toMin(r.start)+r.hours*60)}</td><td data-l="${t('family')}">${esc(user(r.parentId)?.name||'—')}${r.band?`<br><small class="note">${esc(r.band)}</small>`:''}</td><td class="num" data-l="h">${r.hours} h</td>${canMoney()?`<td class="num" data-l="${t('price')}">${zl(r.price)}${r.promo?` <small class="note">${t('solo')}</small>`:''}</td>`:''}<td data-l="">${badge(r)}</td></tr>`;
+ const tbl=rs=>rs.length?`<div class="scroll"><table class="stack"><thead><tr><th>${t('when')}</th><th>${t('family')}</th><th class="num">h</th>${canMoney()?`<th class="num">${t('price')}</th>`:''}<th></th></tr></thead><tbody>${rs.map(row).join('')}</tbody></table></div>`:`<p class="note">${t('noRoom')}</p>`;
+ return abar(t('a_room'))+`<div class="kpis">${kpi(t('roomWeek'),wh)}${kpi(t('upcomingR'),up.filter(live).length)}${canMoney()?kpi(t('roomRev'),zl(rev))+kpi(t('s_roomPrice'),`${RS().price} / ${RS().promo}`):''}</div>
+ <section class="panel"><h2>${t('upcomingR')}</h2>${tbl(up)}</section><section class="panel" style="margin-top:16px"><h2>${t('pastR')}</h2>${tbl(past)}</section>`;
+}
+/* teacher cabinet */
+const myKidsT=()=>{const tid=db.teacherId||me.teacherId,ids=new Set(db.lessons.filter(l=>l.teacherId===tid).map(l=>l.kidId).concat(db.enr.filter(e=>group(e.groupId)?.teacherId===tid).map(e=>e.kidId)));return db.kids.filter(k=>ids.has(k.id)&&!k.archived)};
+const myItems=(from,to)=>adminItems(from,to).filter(x=>x.teacherId===(db.teacherId||me.teacherId));
+function tToday(){
+ S.tday??=todayK();const k=S.tday,items=myItems(k,k).filter(live).sort(cmp),tk=todayK();
+ const week=myItems(ymd(monday(new Date())),ymd(addD(monday(new Date()),6))).filter(live).length;
+ const fill=db.lessons.filter(l=>l.teacherId===(db.teacherId||me.teacherId)&&l.status==='booked'&&l.attended==null&&l.date<=tk&&l.date>=ymd(addD(new Date(),-14))&&dtOf(l)<new Date()).sort(cmp).reverse();
+ return abar(cap(fLong(pd(k))),`<button class="btn ghost" data-a="tday:0">${t('today')}</button><button class="ib" data-a="tday:-1" aria-label="‹">${ic('left')}</button><button class="ib" data-a="tday:1" aria-label="›">${ic('right')}</button>`)
+ +`<div class="kpis">${kpi(t('k_today'),myItems(tk,tk).filter(live).length)}${kpi(t('k_week'),week)}${kpi(t('k_students'),myKidsT().length)}${kpi(t('toFill'),fill.length,fill.length?'warn':'')}</div>
+ <div class="two"><section class="panel"><h2>${cap(fLong(pd(k)))}</h2>${items.length?`<div class="list">${items.map(itemHTML).join('')}</div>`:`<p class="empty">${t('noLessons')}</p>`}</section>
+ <section class="panel"><h2>${t('toFill')}</h2><p class="note">${t('toFillD')}</p>${fill.length?`<div class="list">${fill.map(itemHTML).join('')}</div>`:`<p class="note">${t('none')}</p>`}</section></div>`;
+}
+function tStudents(){
+ const tk=todayK(),next=k=>myItems(tk,ymd(addD(new Date(),60))).filter(x=>live(x)&&(x.kidId===k.id||(isGrp(x)&&memberOf(x.groupId,k.id,x.orig.slice(0,7))))).sort(cmp)[0];
+ const ks=myKidsT().sort((a,b)=>a.name.localeCompare(b.name));
+ return abar(t('t_students'))+`<section class="panel"><div class="scroll"><table class="stack"><thead><tr><th>${t('kidName')}</th><th>${t('family')}</th><th>${t('contact')}</th><th>${t('consT')}</th><th>${t('c_next')}</th></tr></thead><tbody>
+ ${ks.map(k=>{const p=parentOf(k),n=next(k),gs=db.enr.filter(e=>e.kidId===k.id&&inM(e,curM())).map(e=>group(e.groupId)?.name).filter(Boolean);return `<tr><td data-l="${t('kidName')}"><span class="kn"><span class="ini" style="--c:${kc(k)}">${esc(ini(k.name))}</span><span><b>${esc(k.name)}</b><small class="note">${t('i_'+k.instrument)}${k.year?' · '+esc(k.year):''}${gs.length?' · '+esc(gs.join(', ')):''}</small></span></span></td><td data-l="${t('family')}">${esc(p.name)}</td><td data-l="${t('contact')}">${p.phone?`<a href="tel:${esc(p.phone.replace(/\s/g,''))}">${esc(p.phone)}</a><br>`:''}${p.email?`<a href="mailto:${esc(p.email)}">${esc(p.email)}</a>`:''}</td><td data-l="${t('consT')}"><span class="bd ${p.photo?'ok':'mute'}">${p.photo?t('photoYes'):t('photoNo')}</span></td><td data-l="${t('c_next')}">${n?`<button class="lnk" data-a="${isGrp(n)?'gs:'+n.id:'les:'+n.id}">${esc(fShort(n.date))}, ${n.start}</button>`:'—'}</td></tr>`}).join('')||`<tr><td colspan="5" class="note">${t('none')}</td></tr>`}
+ </tbody></table></div></section>`;
+}
+function openLessonT(id){
+ const l=lesson(id),k=kid(l.kidId),p=parentOf(k);
+ openSheet(head(esc(k.name)+' · '+t('i_'+l.instrument))+`<form id="fnote" data-id="${id}"><div class="shb"><dl class="kv">
+ <dt>${t('when')}</dt><dd>${esc(fLong(pd(l.date)))}, ${l.start}–${fromMin(toMin(l.start)+l.dur)} ${badge(l)}</dd>
+ <dt>${t('family')}</dt><dd>${esc(p.name)}<br>${p.phone?`<a href="tel:${esc(String(p.phone).replace(/\s/g,''))}">${esc(p.phone)}</a> · `:''}${esc(p.email||'')}</dd>
+ <dt>${t('consT')}</dt><dd><span class="bd ${p.photo?'ok':'mute'}">${p.photo?t('photoYes'):t('photoNo')}</span></dd></dl>
+ ${live(l)?`<fieldset><legend>${t('attended')}</legend><div class="seg att"><label><input type="radio" name="att" value="1"${l.attended===true?' checked':''}><span>✓ ${t('wasHere')}</span></label><label><input type="radio" name="att" value="0"${l.attended===false?' checked':''}><span>${t('wasNot')}</span></label></div></fieldset>
+ <div class="form" style="margin-top:14px"><label>${t('noteL')}<textarea name="note" maxlength="2000" placeholder="${t('noteHint')}">${esc(l.note||'')}</textarea></label></div>`:''}
+ </div><footer class="shf">${live(l)?`<button class="btn pri wide" type="submit">${t('save')}</button>`:`<button type="button" class="btn ghost wide" data-a="close">${t('close')}</button>`}</footer></form>`,true);
+}
+/* teacher logins (admin) */
+const genPass=()=>{const a='abcdefghjkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789',r=crypto.getRandomValues(new Uint32Array(12));return [...r].map(x=>a[x%a.length]).join('').replace(/(.{4})(?=.)/g,'$1-')};
+const adminUrl=()=>LIVE?location.origin+location.pathname.replace(/[^/]*$/,'')+'admin.html':location.origin+location.pathname+'#admin';
+function tLoginRow(x){
+ const u=db.users.find(v=>v.role==='teacher'&&v.teacherId===x.id);
+ return `<div class="tlog">${ic('key',18)}<div><b>${t('teachLogin')}</b>${u?`<small>${esc(u.email)}</small>`:`<small>${t('noLogin')}</small>`}</div>${u?`<button class="btn ghost" data-a="tpass:${u.id}">${t('newPassBtn')}</button>`:`<button class="btn pri" data-a="tlogin:${x.id}">${t('giveLogin')}</button>`}</div>`;
+}
+function openTLogin(tid,uid0){
+ const x=teacher(tid),u=uid0&&user(uid0);
+ openSheet(head(u?t('newPassBtn'):t('giveLogin'))+`<form id="ftlogin" data-tid="${esc(tid||'')}" data-uid="${esc(uid0||'')}"><div class="shb form">
+ <p><b>${esc(u?u.name:x.name)}</b></p>
+ <label>${t('email')}<input name="email" type="email" value="${esc(u?u.email:'')}"${u?' readonly':''} required autocomplete="off"></label>
+ <label>${t('passL')}<span class="pw"><input name="pass" type="text" minlength="8" value="${genPass()}" required autocomplete="off" spellcheck="false"><button type="button" class="btn ghost" data-a="genpass">${t('genPass')}</button></span></label>
+ <p class="note">${t('credsHint')}</p></div><footer class="shf"><button class="btn pri wide" type="submit">${u?t('save'):t('giveLogin')}</button></footer></form>`,true);
+}
+function showCreds(email,pass){
+ const txt=`GRAB A GIT\n${t('loginUrl')}: ${adminUrl()}\n${t('email')}: ${email}\n${t('passL')}: ${pass}`;
+ openSheet(head(t('credsT'))+`<div class="shb"><div class="creds"><dl class="kv"><dt>${t('loginUrl')}</dt><dd>${esc(adminUrl())}</dd><dt>${t('email')}</dt><dd><b>${esc(email)}</b></dd><dt>${t('passL')}</dt><dd><code>${esc(pass)}</code></dd></dl></div><p class="note">${t('credsHint')}</p></div>
+ <footer class="shf"><div class="row"><button class="btn ghost" data-a="close">${t('close')}</button><button class="btn pri" data-a="copycreds">${t('copyCreds')}</button></div></footer>`,true);
+ S.creds=txt;
+}
+
 /* ================= actions ================= */
 const A={
  nav:v=>{S.view=v;track('view',{v});render();window.scrollTo(0,0)},
@@ -1049,7 +1312,7 @@ const A={
  wprev:()=>{S.week=addD(S.week,-7);render()},
  wnext:()=>{S.week=addD(S.week,7);render()},
  wtoday:()=>{S.week=monday(new Date());render()},
- slot:(k,e,el)=>{if(e.target!==el)return;const r=el.getBoundingClientRect(),m=8*60+Math.round((e.clientY-r.top)/48*60/15)*15;openBook({date:k,start:fromMin(Math.min(m,21*60)),teacherId:S.tf!=='all'?S.tf:undefined})},
+ slot:(k,e,el)=>{if(e.target!==el||isTeacher())return;const r=el.getBoundingClientRect(),m=8*60+Math.round((e.clientY-r.top)/48*60/15)*15;openBook({date:k,start:fromMin(Math.min(m,21*60)),teacherId:S.tf!=='all'?S.tf:undefined})},
  day:k=>{S.view='cal';jumpTo(k);render();if(innerWidth<1000)document.querySelector('.dayp')?.scrollIntoView({behavior:'smooth',block:'start'})},
  tf:v=>{S.tf=v;render()},
  les:id=>openLesson(id),
@@ -1061,8 +1324,22 @@ const A={
  bookg:id=>openBook({mode:'group',gid:id}),
  bookfam:pid=>{closeSheet();openBook({parentId:pid})},
  close:()=>closeSheet(),
- bmode:m=>{bk.mode=m;renderBook()},
- kid:id=>{bk.kidId=id;bk.instrument=kid(id).instrument;if(bk.mode==='indiv')fixBook();renderBook()},
+ bmode:m=>{bk.mode=m;if(m==='room'){openRoom(true);return}renderBook()},
+ roomnew:()=>openRoom(false),
+ rhrs:h=>{rm.hours=+h;reRoom()},
+ rday:k=>{rm.date=k;reRoom()},
+ rst:s=>{rm.start=s;reRoom()},
+ rsave:()=>saveRoom(),
+ room:id=>openRoomDetail(id),
+ rcancel:id=>openRoomDetail(id,'cancel'),
+ rdocancel:id=>doCancelRoom(id),
+ rcash:async id=>{const r=db.rooms.find(x=>x.id===id);const c=charges(r.parentId,'9999-12').find(x=>x.key==='room:'+id);if(c)await cashPay(r.parentId,[c]);closeSheet();render()},
+ tday:d=>{S.tday=+d===0?todayK():ymd(addD(pd(S.tday||todayK()),+d));render()},
+ tlogin:id=>openTLogin(id),
+ tpass:uid=>{const u=user(uid);openTLogin(u.teacherId,uid)},
+ genpass:()=>{const i=sh.querySelector('input[name=pass]');if(i)i.value=genPass()},
+ copycreds:async()=>{try{await navigator.clipboard.writeText(S.creds||'');toast(t('copied'))}catch(e){toast(t('copyFail'))}},
+ kid:id=>{bk.kidId=id;bk.instrument=kid(id).instrument;bk.trial=trialOk(id);if(bk.mode==='indiv')fixBook();renderBook()},
  ins:i=>{bk.instrument=i;fixBook();renderBook()},
  tch:id=>{bk.teacherId=id;fixBook();renderBook()},
  dur:d=>{bk.dur=+d;renderBook()},
@@ -1122,21 +1399,24 @@ document.addEventListener('click',e=>{
 document.addEventListener('change',e=>{
  const el=e.target;
  if(el.dataset&&el.dataset.bkid!==undefined&&bk){A.kid(el.value);return}
+ if(el.dataset&&el.dataset.trial!==undefined&&bk){bk.trial=el.checked;renderBook();return}
  const p=el.dataset&&el.dataset.pick;if(!p||!S.pick)return;
  if(p==='rent')S.pick.rent=el.checked;else el.checked?S.pick.keys.add(p):S.pick.keys.delete(p);
  render();
 });
-document.addEventListener('input',e=>{if(e.target.dataset&&e.target.dataset.q!==undefined){S.q=e.target.value;const w=$('#famt');if(w)w.innerHTML=famTable()}});
+document.addEventListener('input',e=>{if(e.target.dataset&&e.target.dataset.rm&&rm){rm[e.target.dataset.rm]=e.target.value;roomTotals();return}if(e.target.dataset&&e.target.dataset.q!==undefined){S.q=e.target.value;const w=$('#famt');if(w)w.innerHTML=famTable()}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!ov.hidden)closeSheet()});
 window.addEventListener('hashchange',()=>{closeSheet();S.err='';render()});
 document.addEventListener('submit',e=>{
  e.preventDefault();const f=e.target,v=Object.fromEntries(new FormData(f));
  const email=(v.email||'').trim().toLowerCase();
+ const ferr=m=>{const x=f.querySelector('.err');if(x)x.textContent=m;else toast(m)};
+ if(f.id==='fauth'&&S.amode==='reg'){if(!v.name?.trim()||!email||!v.pass){ferr(t('errFill'));return}if(!v.rodo){ferr(t('needRodo'));f.querySelector('#a-rodo')?.focus();return}}
  if(f.id==='fnewpass'){(async()=>{const {error}=await sb.auth.updateUser({password:v.pass});if(error){S.err=errText(error);render();return}S.recover=false;S.err='';toast(t('passChanged'));history.replaceState(null,'',location.pathname);await liveBoot()})();return}
  if(LIVE&&(f.id==='fauth'||f.id==='fadm')){
   if(f.id==='fauth'&&S.amode==='reg'){
    if(!v.name?.trim()||!email||!v.pass){S.err=t('errFill');render();return}
-   (async()=>{const {data,error}=await sb.auth.signUp({email,password:v.pass,options:{data:{name:v.name.trim(),phone:(v.phone||'').trim(),lang},emailRedirectTo:location.origin+location.pathname}});
+   (async()=>{const {data,error}=await sb.auth.signUp({email,password:v.pass,options:{data:{name:v.name.trim(),phone:(v.phone||'').trim(),lang,rodo:'1',photo:v.photo?'1':'0'},emailRedirectTo:location.origin+location.pathname}});
     if(error){S.err=errText(error);render();return}
     if(!data.session){S.err='';S.info=t('confirmEmail');S.amode='login';render();return}
     await liveSignInDone()})();
@@ -1149,7 +1429,7 @@ document.addEventListener('submit',e=>{
   if(S.amode==='reg'){
    if(!v.name?.trim()||!email||!v.pass){S.err=t('errFill');render();return}
    if(db.users.some(u=>u.email===email)){S.err=t('errExists');render();return}
-   const u={id:uid(),role:'parent',name:v.name.trim(),phone:(v.phone||'').trim(),email,pass:hash(v.pass),credit:0,created:todayK()};
+   const u={id:uid(),role:'parent',name:v.name.trim(),phone:(v.phone||'').trim(),email,pass:hash(v.pass),credit:0,created:todayK(),rodo:todayK(),photo:!!v.photo};
    db.users.push(u);save();track('signup');login(u);
   }else{
    const u=db.users.find(x=>x.email===email&&x.pass===hash(v.pass||''));
@@ -1163,6 +1443,33 @@ document.addEventListener('submit',e=>{
   if(!u){S.err=t('errBad');render();return}
   if(!isStaffRole(u.role)){S.err=t('notAdmin');render();return}
   login(u);
+ }
+ if(f.id==='fcons'){
+  const rodo=!me.rodo&&!!v.rodo,photo=!!v.photo;if(!me.rodo&&!rodo){toast(t('needRodo'));return}
+  track('consent_saved',{photo});
+  if(LIVE){liveDo(()=>Live.consent(rodo,photo),t('saved'),()=>{});return}
+  if(rodo)me.rodo=todayK();me.photo=photo;save();toast(t('saved'));render();return;
+ }
+ if(f.id==='fnote'){
+  const id=f.dataset.id,att=v.att==null?null:v.att==='1',note=(v.note||'').trim();track('lesson_note',{att});
+  if(LIVE){liveDo(()=>Live.note(id,att,note),t('saved'));return}
+  Object.assign(lesson(id),{attended:att,note});save();closeSheet();toast(t('saved'));render();return;
+ }
+ if(f.id==='fsnote'){
+  const sid=f.dataset.sid,note=(v.note||'').trim();track('group_note');
+  if(LIVE){liveDo(()=>Live.snote(sid,note),t('saved'));return}
+  db.snotes[sid]=note;save();closeSheet();toast(t('saved'));render();return;
+ }
+ if(f.id==='ftlogin'){
+  const tid=f.dataset.tid,uid0=f.dataset.uid,pass=(v.pass||'').trim(),x=teacher(tid);
+  if(pass.length<8){toast(t('e_pass'));return}
+  if(!uid0&&!email){toast(t('errFill'));return}
+  track(uid0?'teacher_password_reset':'teacher_login_created');
+  const em=uid0?user(uid0).email:email;
+  if(LIVE){liveDo(()=>uid0?Live.setPass(uid0,pass):Live.createUser(em,pass,x?.name||em,'teacher',tid),null,()=>showCreds(em,pass));return}
+  if(uid0){user(uid0).pass=hash(pass)}
+  else{if(db.users.some(u=>u.email===em)){toast(t('errExists'));return}db.users.push({id:uid(),role:'teacher',teacherId:tid,name:x?.name||em,email:em,phone:'',pass:hash(pass),created:todayK(),rodo:todayK()})}
+  save();render();showCreds(em,pass);return;
  }
  if(LIVE&&f.id==='fme'){lang=v.lang;store.set('gag.lang',lang);liveDo(()=>Live.updateMe({name:v.name.trim()||me.name,phone:(v.phone||'').trim(),lang:v.lang}),t('saved'),()=>{});return}
  if(f.id==='fme'){me.name=v.name.trim()||me.name;me.phone=(v.phone||'').trim();lang=v.lang;store.set('gag.lang',lang);save();toast(t('saved'));render()}
@@ -1219,16 +1526,17 @@ document.addEventListener('submit',e=>{
   u.role=v.role;save();toast(t('saved'));render();return;
  }
  if(f.id==='fset'&&LIVE){
-  const s={price:{...db.settings.price},rent:Math.max(0,+v.rent||0),cancelH:Math.max(0,+v.cancelH||0),dueDay:Math.min(28,Math.max(1,+v.dueDay||10))};
+  const s={price:{...db.settings.price},rent:Math.max(0,+v.rent||0),cancelH:Math.max(0,+v.cancelH||0),dueDay:Math.min(28,Math.max(1,+v.dueDay||10)),trial:!!v.trial,room:roomSet(v)};
   [30,45,60].forEach(n=>{if(v['p'+n]!=='')s.price[n]=Math.max(0,+v['p'+n])});
   lang=v.lang||lang;store.set('gag.lang',lang);liveDo(()=>Live.saveSettings(s),t('saved'),()=>{});return;
  }
  if(f.id==='fset'){
   const s=db.settings;[30,45,60].forEach(n=>{if(v['p'+n]!=='')s.price[n]=Math.max(0,+v['p'+n])});
-  s.rent=Math.max(0,+v.rent||0);s.cancelH=Math.max(0,+v.cancelH||0);s.dueDay=Math.min(28,Math.max(1,+v.dueDay||10));
+  s.rent=Math.max(0,+v.rent||0);s.cancelH=Math.max(0,+v.cancelH||0);s.dueDay=Math.min(28,Math.max(1,+v.dueDay||10));s.trial=!!v.trial;s.room=roomSet(v);
   lang=v.lang||lang;store.set('gag.lang',lang);save();toast(t('saved'));render();
  }
 });
+function roomSet(v){const o=RS(),op=Math.min(23,Math.max(0,+v.ropen||o.open)),cl=Math.min(24,Math.max(op+1,+v.rclose||o.close));return {price:Math.max(0,+v.rprice||0),promo:Math.max(0,+v.rpromo||0),code:(v.rcode||'').trim(),open:op,close:cl}}
 async function liveSignInDone(){me=await Live.me();track('signup');S.view='cal';await Live.load();render()}
 if(LIVE){render();liveBoot()}else render();
 }

@@ -6,7 +6,7 @@ LOGO_B64 = open(f'{ROOT}/assets/logo.b64').read()
 css = open(f'{ROOT}/src/style.css').read().replace('__LOGO__', LOGO_B64)
 js = open(f'{ROOT}/src/app.js').read()
 
-FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Unbounded:wght@500;600;700;800&display=swap" rel="stylesheet">'
+FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Geologica:wght@400;500;600;700;800&display=swap" rel="stylesheet">'
 SEARCH = 'Aplikacja szkoły muzycznej GRAB A GIT do rezerwacji lekcji: rodzic zakłada konto, dodaje dzieci, zapisuje je na lekcje indywidualne i do grup, przekłada i odwołuje zajęcia, płaci za lekcję lub miesiąc z góry. Głęboka leśna zieleń, logo ręki trzymającej gitarę, karty, kalendarz miesiąca z kropkami.'
 
 def page(mode, title, body_scripts, inline_css=None):
