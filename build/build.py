@@ -1,8 +1,8 @@
 """Builds the deployable site (web/) and the single-file demo (dist/demo.html) from src/."""
 import base64, io, os, shutil
 from PIL import Image
-ROOT = '/home/claude/gag'
-LOGO_B64 = open('/home/claude/logo.b64').read()
+ROOT = '/home/claude/grabagit-booking'
+LOGO_B64 = open(f'{ROOT}/assets/logo.b64').read()
 css = open(f'{ROOT}/src/style.css').read().replace('__LOGO__', LOGO_B64)
 js = open(f'{ROOT}/src/app.js').read()
 
@@ -46,7 +46,7 @@ open(f'{W}/admin.html', 'w').write(page('admin', 'GRAB A GIT · Panel studia', s
 open(f'{W}/404.html', 'w').write('<!DOCTYPE html><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=./"><title>GRAB A GIT</title>')
 open(f'{W}/.nojekyll', 'w').write('')
 # favicon: white mark on forest
-src = Image.open('/mnt/user-data/uploads/47498425-image.png').convert('RGBA')
+src = Image.open(f'{ROOT}/assets/logo-white.png').convert('RGBA')
 icon = Image.new('RGBA', (256, 256), (29, 40, 26, 255))
 m = src.copy(); m.thumbnail((150, 228), Image.LANCZOS)
 icon.alpha_composite(m, ((256 - m.width) // 2, (256 - m.height) // 2))
