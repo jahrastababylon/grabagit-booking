@@ -679,6 +679,7 @@ drop policy if exists groups_admin on public.groups;
 create policy groups_admin on public.groups for all to authenticated using (is_staff()) with check (is_staff());
 
 -- staff see lessons and people without any money fields
+drop function if exists public.staff_lessons(date, date);
 create or replace function public.staff_lessons(p_from date, p_to date)
 returns table (id uuid, kid_id uuid, teacher_id uuid, instrument text, date date, start time, dur int, status text)
 language plpgsql stable security definer set search_path = public as $$
@@ -688,6 +689,7 @@ begin
                from lessons l where l.date between p_from and p_to;
 end $$;
 
+drop function if exists public.staff_people();
 create or replace function public.staff_people()
 returns table (id uuid, role text, name text, phone text, email text, lang text, created_at timestamptz)
 language plpgsql stable security definer set search_path = public as $$

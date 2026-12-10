@@ -27,10 +27,7 @@
 ## Первый запуск (один раз)
 
 1. **База.** Supabase → SQL Editor → New query → вставить `supabase/setup_full.sql` → Run (новый проект).
-   Если база уже есть — запустить по порядку только то, чего не хватает:
-   - `supabase/migrations/20261211000000_staff_news_analytics.sql` (v2: обслуга, новости, аналитика);
-   - `supabase/migrations/20261212000000_trial_teacher_room_consent.sql` (v3: пробный урок, преподаватели, репетиционная, RODO).
-   Оба файла можно запускать повторно.
+   Если база уже есть (v1): запустить `supabase/update_v2_v3.sql` — обслуга, новости, аналитика, пробный урок, преподаватели, репетиционная, RODO. Файл можно запускать повторно, данные не трогает.
 2. **Адреса для входа.** Supabase → Authentication → URL Configuration:
    - Site URL: `https://jahrastababylon.github.io/grabagit-booking/`
    - Redirect URLs: добавить `https://jahrastababylon.github.io/grabagit-booking/**`
