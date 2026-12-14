@@ -24,7 +24,7 @@ for uid, mail in [(ADM, 'adm@x.pl'), (STF, 'staff@x.pl'), (PA, 'pa@x.pl'), (PB, 
     q("insert into auth.users (id,email,raw_user_meta_data) values (%s,%s,'{}')", (uid, mail))
 q("update profiles set role='admin' where id=%s", (ADM,))
 q("select set_role('staff@x.pl','staff')", who=ADM)
-check('admin gives staff role by e-mail', q("select role from profiles where id=%s", (STF,))[0][0] == 'staff')
+check('admin gives staff role by e-mail', q("select role from studio_members where user_id=%s", (STF,))[0][0] == 'staff')
 raises('staff gives roles', "select set_role('pb@x.pl','admin')", who=STF, text='admins only')
 raises('admin removes own admin role', "select set_role('adm@x.pl','parent')", who=ADM, text='own admin')
 raises('unknown e-mail', "select set_role('nobody@x.pl','staff')", who=ADM, text='no account')
@@ -74,7 +74,7 @@ lid = q("select id from lessons where kid_id=%s and paid", (k,))[0][0]
 raises('other parent archives my child', "select archive_kid(%s)", (k,), who=PB, text='not your child')
 r = q("select archive_kid(%s)", (k,), who=PA)[0][0]
 check(f'parent archives own child: {r}', r['cancelled'] == 2)
-check('paid future lesson refunded to balance', q("select credit from profiles where id=%s", (PA,))[0][0] == 100)
+check('paid future lesson refunded to balance', q("select credit from studio_members where user_id=%s", (PA,))[0][0] == 100)
 check('kid kept (history) but archived', q("select archived_at is not null from kids where id=%s", (k,))[0][0])
 check('payment history kept', q("select count(*) from payments where id=%s", (pay,))[0][0] == 1)
 check('parent direct delete of kid row touches 0 rows', q("delete from kids where id=%s returning id", (k2,), who=PA) == [])

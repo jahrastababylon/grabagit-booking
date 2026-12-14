@@ -18,10 +18,10 @@ insert into public.subjects (id, name_pl, name_en, name_uk, kind, sort) values
   ('piano','Pianino','Piano','Фортепіано','music',1), ('violin','Skrzypce','Violin','Скрипка','music',2),
   ('guitar','Gitara','Guitar','Гітара','music',3), ('ukulele','Ukulele','Ukulele','Укулеле','music',4),
   ('drums','Perkusja','Drums','Барабани','music',5), ('vocal','Wokal','Voice','Вокал','music',6)
-on conflict (id) do nothing;
+on conflict do nothing;
 insert into public.subjects (id, name_pl, name_en, name_uk, kind, sort, active) values
   ('drawing','Rysunek i malarstwo','Drawing & painting','Малювання і живопис','art',20,false)
-on conflict (id) do nothing;
+on conflict do nothing;
 alter table public.subjects enable row level security;
 drop policy if exists subjects_read on public.subjects;
 create policy subjects_read on public.subjects for select using (true);
@@ -184,6 +184,7 @@ create policy move_items_read on public.move_items for select to authenticated u
 
 -- ---------------------------------------------------------------- availability
 drop function if exists public.group_sessions_on(date) cascade;
+drop function if exists public.group_sessions_on(date, uuid) cascade;   -- newer studio-aware version, re-created by the multi-studio update
 create function public.group_sessions_on(d date)
 returns table (session_id text, group_id uuid, teacher_id uuid, start time, dur int, room_id uuid)
 language sql stable security definer set search_path = public as $$

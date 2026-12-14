@@ -182,7 +182,7 @@ td{padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
 h3.sec{font-size:22px;margin:34px 0 14px}
 .form{display:grid;gap:12px}
 .form label{display:grid;gap:5px;font-size:14px;font-weight:500}
-input[type=text],input[type=email],input[type=password],input[type=tel],input[type=number],input[type=date],input[type=time],input[type=search],select{width:100%;min-height:46px;font-size:16px;padding:0 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg)}
+input[type=text],input[type=email],input[type=password],input[type=tel],input[type=url],input[type=number],input[type=date],input[type=time],input[type=search],select{width:100%;min-height:46px;font-size:16px;padding:0 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg)}
 input[readonly]{color:var(--mute)}
 input[type=checkbox]{width:18px;height:18px;accent-color:var(--forest)}
 textarea{width:100%;min-height:80px;font-size:16px;line-height:1.4;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg)}
@@ -494,7 +494,7 @@ h1,h2,h3{font-weight:700;letter-spacing:-.025em}
 .ch{border-width:1px}
 .dy{border-width:1px;border-radius:12px}
 .gc{border-width:1px;border-radius:12px}
-input[type=text],input[type=email],input[type=password],input[type=tel],input[type=number],input[type=date],input[type=time],input[type=search],select,textarea{border-radius:10px;background:var(--card)}
+input[type=text],input[type=email],input[type=password],input[type=tel],input[type=url],input[type=number],input[type=date],input[type=time],input[type=search],select,textarea{border-radius:10px;background:var(--card)}
 input[type=checkbox],input[type=radio]{accent-color:var(--forest)}
 @media(max-width:760px){.sh{border-radius:18px 18px 0 0}}
 /* auth + admin login */
@@ -656,6 +656,23 @@ tr.tot td{border-top:2px solid var(--line);font-weight:600}
 .seg.mth input:focus-visible+span{outline:2px solid var(--leaf)}
 @media(max-width:600px){.loch{grid-template-columns:auto minmax(0,1fr)}.loch .btn{grid-column:span 1}.prices dd{font-size:18px}.rgrid{grid-template-columns:1fr}}
 
+/* v7: studio look — logo as an image or the first letter, settings preview */
+.logo.img{background:none;-webkit-mask:none;mask:none;aspect-ratio:auto;width:auto;max-width:180px;object-fit:contain}
+.logo.ini{-webkit-mask:none;mask:none;background:var(--acc);color:#1b1404;aspect-ratio:1;border-radius:24%;display:inline-grid;place-items:center;font-weight:800;line-height:1;font-size:20px}
+.hero .logo.img.mark{max-width:none;opacity:.22}
+.hero .logo.ini.mark{background:none;color:#fff;opacity:.12;font-size:clamp(180px,26vw,420px);border-radius:0;right:-2%;top:-14%}
+.alog .lock .logo.ini,.obh .logo.ini{color:#1b1404}
+.obh .logo.ini{height:58px;font-size:30px}
+.stlogo{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.stprev{display:flex;align-items:center;gap:10px;background:var(--b);color:#fff;border-radius:14px;padding:10px 16px;min-height:68px}
+.stprev .logo{color:#fff}
+.stlogo label.btn{cursor:pointer}
+.kv code{word-break:break-all;font-size:13px}
+input[type=color]{width:100%;height:46px;padding:4px;border-radius:10px;border:1px solid var(--line);background:var(--card);cursor:pointer}
+/* uploaded logos sit on a brand-coloured tile, so a light logo stays visible on light surfaces */
+.logo.img{background:var(--forest);border-radius:22%;padding:5px;box-sizing:border-box;aspect-ratio:1;object-fit:contain}
+.hero .logo.img,.stprev .logo.img{background:none;padding:0;border-radius:0;aspect-ratio:auto}
+
 </style>
 </head>
 <body>
@@ -692,7 +709,11 @@ const DAYS=[1,2,3,4,5,6,0];
    With GAG_CONFIG (config.js) the app talks to Supabase; without it, it runs as a self-contained demo. */
 const CFG=window.GAG_CONFIG||{};
 const LIVE=!!(CFG.supabaseUrl&&CFG.supabaseKey&&window.supabase);
-const sb=LIVE?window.supabase.createClient(CFG.supabaseUrl,CFG.supabaseKey):null;
+const SLUG=(()=>{let q='',last='';try{q=new URLSearchParams(location.search).get('s')||'';last=JSON.parse(localStorage.getItem('gag.studio')||'""')||''}catch(e){}
+ const v=String(q||last||CFG.defaultStudio||'grab').toLowerCase().replace(/[^a-z0-9-]/g,'').slice(0,31)||'grab';
+ if(q)try{localStorage.setItem('gag.studio',JSON.stringify(v))}catch(e){}
+ return v})();
+const sb=LIVE?window.supabase.createClient(CFG.supabaseUrl,CFG.supabaseKey,{global:{headers:{'x-studio':SLUG}}}):null;
 const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 
 /* ================= texts ================= */
@@ -781,7 +802,7 @@ i_piano:'Фортепіано',i_violin:'Скрипка',i_guitar:'Гітара'
 const LANGS=[['pl','PL','Polski'],['en','EN','English'],['uk','UA','Українська']];
 let lang=store.get('gag.lang');if(!LANGS.some(l=>l[0]===lang))lang='pl';
 let db;
-const t=k=>{const v=TX[lang][k]??TX.pl[k]??k;return typeof v==='string'?v.replaceAll('{h}',db.settings.cancelH).replaceAll('{d}',db.settings.dueDay):v};
+const t=k=>{const v=TX[lang][k]??TX.pl[k]??k;return typeof v==='string'?v.replaceAll('{h}',db.settings.cancelH).replaceAll('{d}',db.settings.dueDay).replaceAll('GRAB STUDIO',ST.name).replaceAll('{studio}',ST.name):v};
 const loc=()=>({pl:'pl-PL',en:'en-GB',uk:'uk-UA'})[lang]||'pl-PL';
 const plw=(n,key)=>{const f=t(key),a=n%10,b=n%100;if(lang==='en')return n===1?f[0]:f[1];if(lang==='uk'){if(a===1&&b!==11)return f[0]}else if(n===1)return f[0];if(a>=2&&a<=4&&!(b>=12&&b<=14))return f[1];return f[2]};
 const lw=n=>plw(n,'lw');
@@ -901,7 +922,11 @@ Object.assign(TX.uk,{sub:'Музика і мистецтво · Краків',in
  demoRoom:'Приклад опису — змініть його в панелі студії (Адреси і кабінети): обладнання, розмір, для кого.'});
 TX.pl.grpCancelNote+=' Rodziny dostaną e-mail.';TX.en.grpCancelNote+=' Families get an e-mail.';TX.uk.grpCancelNote+=' Родини отримають лист.';
 const RULES_URL='https://grabagitstudio.pl/';
-const tl=k=>t(k).replace('{a}',`<a href="${RULES_URL}" target="_blank" rel="noopener">`).replace('{/a}','</a>');
+const rulesUrl=()=>ST.rules_url||ST.website||(ST.slug==='grab'?RULES_URL:'#');
+Object.assign(TX.pl,{"joinRodo": "Zaznacz zgodę RODO dla tej szkoły — bez niej szkoła nie może prowadzić zajęć.", "calOf": "Kalendarz {studio}", "noStudioT": "Nie znaleźliśmy tej szkoły", "noStudioS": "Link może być niepełny albo szkoła nie korzysta już z aplikacji. Poproś szkołę o aktualny link.", "noStudioGo": "Otwórz aplikację", "joinT": "Dołącz do {studio}", "joinS": "Masz już konto w aplikacji. Dołącz do tej szkoły tym samym loginem — uczniowie, zapisy, saldo i płatności są osobne w każdej szkole.", "joinBtn": "Dołącz", "myStudios": "Moje szkoły", "goTo": "Otwórz", "st_T": "Studio i wygląd", "st_name": "Nazwa", "st_sub": "Podpis pod nazwą", "st_brandC": "Kolor marki", "st_accC": "Kolor akcentu", "st_logo": "Wgraj logo", "st_logoDel": "Usuń logo", "st_logoHint": "PNG, SVG lub WebP do 1 MB. Logo stoi na kolorze marki, więc najlepiej jasne na przezroczystym tle. Bez logo pokazujemy pierwszą literę nazwy.", "st_logoBig": "Plik jest większy niż 1 MB.", "st_contact": "Kontakt", "st_mail": "E-mail studia (tu trafiają odpowiedzi rodziców)", "st_web": "Strona www", "st_rules": "Link do regulaminu", "st_badUrl": "Linki muszą zaczynać się od https://", "st_links": "Linki do aplikacji", "st_linksHint": "Wyślij rodzinom pierwszy link: po rejestracji trafią prosto do tej szkoły. Drugi jest dla zespołu.", "st_parentL": "Aplikacja dla rodzin", "st_adminL": "Panel studia", "st_copy": "Kopiuj linki", "pf_T": "Platforma: szkoły", "pf_hint": "Widzisz to, bo zarządzasz platformą. Każda szkoła ma osobne dane, zespół, cennik i wygląd.", "pf_off": "wyłączona", "pf_new": "Nowa szkoła", "pf_slug": "Adres w linku", "pf_slugHint": "Małe litery, cyfry i myślnik, 2–31 znaków, np. nova-art.", "pf_admin": "E-mail administratora szkoły", "pf_pass": "Hasło startowe", "pf_passHint": "Potrzebne tylko, gdy ta osoba nie ma jeszcze konta. Co najmniej 8 znaków.", "pf_create": "Utwórz szkołę", "pf_done": "Szkoła utworzona", "pf_exists": "Ten adres jest już zajęty.", "pf_doneNew": "Konto administratora założone. Przekaż dane bezpiecznie i poproś o zmianę hasła po pierwszym logowaniu.", "pf_doneOld": "Ta osoba miała już konto: loguje się swoim hasłem i teraz jest administratorem nowej szkoły."});
+Object.assign(TX.en,{"joinRodo": "Tick the RODO consent for this studio — the studio cannot run classes without it.", "calOf": "{studio} calendar", "noStudioT": "We could not find this studio", "noStudioS": "The link may be incomplete, or the studio no longer uses the app. Ask the studio for the current link.", "noStudioGo": "Open the app", "joinT": "Join {studio}", "joinS": "You already have an account in the app. Join this studio with the same login — students, bookings, balance and payments are separate for each studio.", "joinBtn": "Join", "myStudios": "My studios", "goTo": "Open", "st_T": "Studio and look", "st_name": "Name", "st_sub": "Line under the name", "st_brandC": "Brand colour", "st_accC": "Accent colour", "st_logo": "Upload logo", "st_logoDel": "Remove logo", "st_logoHint": "PNG, SVG or WebP up to 1 MB. The logo sits on the brand colour, so a light logo on a transparent background works best. Without a logo we show the first letter of the name.", "st_logoBig": "The file is larger than 1 MB.", "st_contact": "Contact", "st_mail": "Studio e-mail (parents' replies go here)", "st_web": "Website", "st_rules": "Link to the rules", "st_badUrl": "Links must start with https://", "st_links": "Links to the app", "st_linksHint": "Send families the first link: after signing up they land straight in this studio. The second one is for the team.", "st_parentL": "App for families", "st_adminL": "Studio panel", "st_copy": "Copy links", "pf_T": "Platform: studios", "pf_hint": "You see this because you run the platform. Each studio has its own data, team, prices and look.", "pf_off": "switched off", "pf_new": "New studio", "pf_slug": "Address in the link", "pf_slugHint": "Lowercase letters, digits and hyphens, 2–31 characters, e.g. nova-art.", "pf_admin": "Studio administrator e-mail", "pf_pass": "Starting password", "pf_passHint": "Only needed if this person has no account yet. At least 8 characters.", "pf_create": "Create studio", "pf_done": "Studio created", "pf_exists": "This address is already taken.", "pf_doneNew": "Administrator account created. Share the details safely and ask them to change the password after the first sign-in.", "pf_doneOld": "This person already had an account: they sign in with their own password and now run the new studio."});
+Object.assign(TX.uk,{"joinRodo": "Позначте згоду RODO для цієї школи — без неї школа не може проводити заняття.", "calOf": "Календар {studio}", "noStudioT": "Ми не знайшли цю школу", "noStudioS": "Посилання може бути неповним, або школа більше не користується застосунком. Попросіть у школи актуальне посилання.", "noStudioGo": "Відкрити застосунок", "joinT": "Приєднатися до {studio}", "joinS": "У вас уже є акаунт у застосунку. Приєднайтеся до цієї школи з тим самим логіном — учні, записи, баланс і оплати окремі в кожній школі.", "joinBtn": "Приєднатися", "myStudios": "Мої школи", "goTo": "Відкрити", "st_T": "Студія та вигляд", "st_name": "Назва", "st_sub": "Підпис під назвою", "st_brandC": "Колір бренду", "st_accC": "Колір акценту", "st_logo": "Завантажити логотип", "st_logoDel": "Видалити логотип", "st_logoHint": "PNG, SVG або WebP до 1 МБ. Логотип стоїть на кольорі бренду, тож найкраще світлий на прозорому тлі. Без логотипа показуємо першу літеру назви.", "st_logoBig": "Файл більший за 1 МБ.", "st_contact": "Контакти", "st_mail": "E-mail студії (сюди приходять відповіді батьків)", "st_web": "Сайт", "st_rules": "Посилання на правила", "st_badUrl": "Посилання мають починатися з https://", "st_links": "Посилання на застосунок", "st_linksHint": "Надішліть родинам перше посилання: після реєстрації вони одразу потраплять до цієї школи. Друге — для команди.", "st_parentL": "Застосунок для родин", "st_adminL": "Панель студії", "st_copy": "Копіювати посилання", "pf_T": "Платформа: школи", "pf_hint": "Ви бачите це, бо керуєте платформою. Кожна школа має окремі дані, команду, ціни та вигляд.", "pf_off": "вимкнена", "pf_new": "Нова школа", "pf_slug": "Адреса в посиланні", "pf_slugHint": "Малі літери, цифри та дефіс, 2–31 символ, напр. nova-art.", "pf_admin": "E-mail адміністратора школи", "pf_pass": "Стартовий пароль", "pf_passHint": "Потрібен, лише якщо в цієї людини ще немає акаунта. Щонайменше 8 символів.", "pf_create": "Створити школу", "pf_done": "Школу створено", "pf_exists": "Ця адреса вже зайнята.", "pf_doneNew": "Акаунт адміністратора створено. Передайте дані безпечно й попросіть змінити пароль після першого входу.", "pf_doneOld": "У цієї людини вже був акаунт: вона входить своїм паролем і тепер керує новою школою."});
+const tl=k=>t(k).replace('{a}',`<a href="${esc(rulesUrl())}" target="_blank" rel="noopener">`).replace('{/a}','</a>');
 const KEY='gag.db.v7';
 const DEF={price:{30:70,45:100,60:130},rent:50,cancelH:24,dueDay:10,trial:true,room:{price:50,promo:30,code:'solo',open:9,close:22}};
 const ROOMC='#56607a';
@@ -963,6 +988,7 @@ const save=()=>{if(!LIVE)store.set(KEY,db)};
 save();
 const price=d=>+db.settings.price[d];
 const hm=s=>s?String(s).slice(0,5):s;
+const memberRow=(p,m)=>({...p,role:m?m.role:null,credit:m?m.credit:0,teacher_id:m?m.teacher_id:null,rodo_at:m?m.rodo_at:null,photo_consent:m?m.photo_consent:false});
 const mapUser=u=>({id:u.id,role:u.role,name:u.name,phone:u.phone,email:u.email,credit:u.credit,lang:u.lang,created:String(u.created_at||'').slice(0,10),teacherId:u.teacher_id||null,notifyEmail:u.notify_email!==false,consKnown:'rodo_at' in u,rodo:u.rodo_at?String(u.rodo_at).slice(0,10):null,photo:!!u.photo_consent});
 const mapSet=st=>({price:st.price,rent:st.rent,cancelH:st.cancel_h,dueDay:st.due_day,stub:st.stub_payments,trial:st.trial_enabled!==false,room:{price:st.room_price??DEF.room.price,promo:st.room_promo_price??DEF.room.promo,code:st.room_promo_code??DEF.room.code,open:st.room_open??DEF.room.open,close:st.room_close??DEF.room.close}});
 const mapLes=(l,stf)=>({roomId:l.room_id||null,seriesId:l.series_id||null,cancelNote:l.cancel_note||'',cancelledBy:l.cancelled_by||'',cancelledAt:l.cancelled_at||null,id:l.id,kidId:l.kid_id,teacherId:l.teacher_id,instrument:l.instrument,date:l.date,start:hm(l.start),dur:l.dur,price:l.price||0,status:l.status,paid:stf?true:l.paid,trial:!!l.trial,attended:l.attended??null,note:l.note||''});
@@ -970,8 +996,18 @@ const mapRoom=x=>({roomId:x.room_id||null,people:x.people||1,id:x.id,parentId:x.
 const R=async(fn,args)=>{const {data,error}=await sb.rpc(fn,args);if(error)throw error;return data};
 const T=async q=>{const {data,error}=await q;if(error)throw error;return data};
 const Live={
- async me(){const {data:{session}}=await sb.auth.getSession();if(!session)return null;return mapUser(await T(sb.from('profiles').select('*').eq('id',session.user.id).single()))},
- async load(){await Live.load0();await Live.loadV5()},
+ async me(){const {data:{session}}=await sb.auth.getSession();if(!session)return null;const id=session.user.id;
+  const [p,m]=await Promise.all([T(sb.from('profiles').select('*').eq('id',id).single()),T(sb.from('studio_members').select('*').eq('user_id',id).eq('studio_id',ST.id))]);
+  const u=mapUser(memberRow(p,m[0]));u.member=!!m[0];return u},
+ async studio(){const r=await T(sb.from('studios').select('*').eq('slug',SLUG).maybeSingle());if(!r)return null;ST={...r,subtitle:r.subtitle||'',logo_url:r.logo_url||''};return ST},
+ joinStudio:rodo=>R('join_studio',{p_rodo:!!rodo}),
+ async saveStudio(x){await T(sb.from('studios').update(x).eq('id',ST.id));await Live.studio()},
+ async myStudios(){return T(sb.from('studio_members').select('role,studios(slug,name)').eq('user_id',me.id))},
+ isOwner:()=>R('is_platform_admin',{}),
+ studios:()=>T(sb.from('studios').select('*').order('created_at')),
+ createStudio:x=>R('create_studio',{p_slug:x.slug,p_name:x.name,p_admin_email:x.email,p_password:x.pass||null}),
+ async upload(path,file,type){const {error}=await sb.storage.from('rooms').upload(`${SLUG}/${path}`,file,{contentType:type,upsert:true});if(error)throw error;return sb.storage.from('rooms').getPublicUrl(`${SLUG}/${path}`).data.publicUrl},
+ async load(){await Live.load0();await Live.loadV5();try{db.myStudios=await Live.myStudios()}catch(e){db.myStudios=[]}},
  async load0(){
   const role=me&&me.role,adm=role==='admin',stf=role==='staff',studio=adm||stf,t0=ymd(addD(new Date(),-7)),t1=ymd(addD(new Date(),80)),none=Promise.resolve({data:[]});
   if(role==='teacher')return Live.loadTeacher();
@@ -979,7 +1015,7 @@ const Live={
    stf?sb.rpc('staff_lessons',{p_from:ymd(addD(new Date(),-150)),p_to:ymd(addD(new Date(),200))}):sb.from('lessons').select('*'),
    sb.from('session_overrides').select('*'),sb.from('absences').select('*'),
    stf?none:sb.from('payments').select('*').order('created_at'),stf?none:sb.from('paid_items').select('*'),
-   adm?sb.from('profiles').select('*'):stf?sb.rpc('staff_people'):sb.from('profiles').select('*').eq('id',me.id),
+   adm?sb.from('profiles').select('*'):stf?sb.rpc('staff_people'):sb.from('profiles').select('*').eq('id',me.id),adm?sb.from('studio_members').select('*').eq('studio_id',ST.id):none,
    studio?none:sb.rpc('busy_slots',{p_from:t0,p_to:t1}),studio?none:sb.rpc('group_counts',{p_from:addM(curM(),-1),p_to:addM(curM(),2)}),
    sb.from('news').select('*').order('pinned',{ascending:false}).order('created_at',{ascending:false}).limit(60),
    adm?sb.from('app_events').select('*').gte('created_at',new Date(Date.now()-30*864e5).toISOString()).order('created_at',{ascending:false}).limit(3000):none,
@@ -987,7 +1023,9 @@ const Live={
   // news, events, room bookings, notes (13+) are optional: a missing table must not block the app
   r.slice(13).forEach(x=>{if(x.error){console.warn('optional data unavailable',x.error.message);x.data=[];x.error=null}});
   const bad=r.find(x=>x.error);if(bad)throw bad.error;
-  const [st,te,gr,ki,en,le,ov,ab,pa,pi,pr,bu,co,nw,evs,rb,sn,rbz]=r.map(x=>x.data||[]);
+  const mem=r.splice(11,1)[0];if(mem.error)throw mem.error;
+  const [st,te,gr,ki,en,le,ov,ab,pa,pi,pr0,bu,co,nw,evs,rb,sn,rbz]=r.map(x=>x.data||[]);
+  const byId=new Map(pr0.map(x=>[x.id,x])),pr=adm?(mem.data||[]).filter(m=>byId.has(m.user_id)).map(m=>memberRow(byId.get(m.user_id),m)):stf?pr0:[memberRow(pr0[0]||{id:me.id},{role:me.role,credit:me.credit,teacher_id:me.teacherId,rodo_at:me.rodo,photo_consent:me.photo})];
   db={settings:mapSet(st),rooms:rb.map(mapRoom),snotes:Object.fromEntries(sn.map(n=>[n.session_id,n.note])),roomBusy:rbz.map(x=>({roomId:x.room_id,date:x.date,start:hm(x.start),dur:x.dur||x.hours*60})),
    teachers:te.filter(x=>x.active).map(x=>({id:x.id,name:x.name,instr:x.instr||[],color:x.color,hours:x.hours||{},bio:x.bio||'',locHours:x.loc_hours||{}})),
    groups:gr.map(g=>({id:g.id,name:g.name,instrument:g.instrument,teacherId:g.teacher_id,dur:g.dur,cap:g.cap,billing:g.billing,price:g.price,days:g.days||[],active:g.active,roomId:g.room_id||null})),
@@ -1067,13 +1105,13 @@ const Live={
  cancelRoom:id=>R('cancel_room',{p_id:id}),
  createUser:(email,pass,name,role,tid)=>R('admin_create_user',{p_email:email,p_password:pass,p_name:name,p_role:role,p_teacher:tid}),
  setPass:(uid,pass)=>R('admin_set_password',{p_user:uid,p_password:pass}),
- consent:(rodo,photo)=>T(sb.from('profiles').update(Object.assign({photo_consent:photo},rodo?{rodo_at:new Date().toISOString()}:{})).eq('id',me.id)),
+ consent:(rodo,photo)=>T(sb.from('studio_members').update(Object.assign({photo_consent:photo},rodo?{rodo_at:new Date().toISOString()}:{})).eq('user_id',me.id).eq('studio_id',ST.id)),
  cancel:(id,note,scope)=>R('cancel_lesson',{p_id:id,...(note?{p_note:note}:{}),...(scope&&scope!=='one'?{p_scope:scope}:{})}),
  join:(g,kid,m)=>R('join_group',{p_group:g,p_kid:kid,p_month:m}),
  leave:e=>R('leave_group',{p_enr:e}),
  absence:(sid,kid,on)=>on?T(sb.from('absences').insert({session_id:sid,kid_id:kid})):T(sb.from('absences').delete().eq('session_id',sid).eq('kid_id',kid)),
  async pay(keys,rent){
-  if(CFG.stripe){const {data,error}=await sb.functions.invoke('create-checkout',{body:{keys,rent,return_url:location.origin+location.pathname}});if(error)throw error;if(data.error)throw new Error(data.error);return data}
+  if(CFG.stripe){const {data,error}=await sb.functions.invoke('create-checkout',{body:{keys,rent,return_url:location.origin+location.pathname+'?s='+SLUG}});if(error)throw error;if(data.error)throw new Error(data.error);return data}
   return R('pay_stub',{p_keys:keys,p_rent:rent});
  },
  invoice:id=>R('request_invoice',{p_payment:id}),
@@ -1085,7 +1123,7 @@ const Live={
  moveSession:(sid,date,start)=>T(sb.from('session_overrides').upsert({session_id:sid,date,start,cancelled:false})),
  cancelSession:sid=>R('cancel_session',{p_session:sid}),
  restoreSession:sid=>T(sb.from('session_overrides').update({cancelled:false}).eq('session_id',sid)),
- saveSettings:s=>T(sb.from('settings').update({price:s.price,rent:s.rent,cancel_h:s.cancelH,due_day:s.dueDay,trial_enabled:s.trial,room_price:s.room.price,room_promo_price:s.room.promo,room_promo_code:s.room.code,room_open:s.room.open,room_close:s.room.close}).eq('id',1)),
+ saveSettings:s=>T(sb.from('settings').update({price:s.price,rent:s.rent,cancel_h:s.cancelH,due_day:s.dueDay,trial_enabled:s.trial,room_price:s.room.price,room_promo_price:s.room.promo,room_promo_code:s.room.code,room_open:s.room.open,room_close:s.room.close}).eq('studio_id',ST.id)),
  updateMe:x=>T(sb.from('profiles').update({name:x.name,phone:x.phone,lang:x.lang}).eq('id',me.id)),
  archiveKid:id=>R('archive_kid',{p_kid:id}),
  setRole:(email,role)=>R('set_role',{p_email:email,p_role:role}),
@@ -1093,7 +1131,7 @@ const Live={
  delNews:id=>T(sb.from('news').delete().eq('id',id)),
  saveKid:(id,k)=>{const row={name:k.name,birth_year:k.year||null,instrument:k.instrument,color:k.color};return id==='new'?T(sb.from('kids').insert({...row,parent_id:me.id})):T(sb.from('kids').update(row).eq('id',id))}
 };
-const ERRS=[['slot taken','e_slot'],['group is full','full'],['already in group','inGroup'],['too late to move','lateNote'],['already paid','e_paid'],['Invalid login','errBad'],['already registered','errExists'],['Password should','e_pass'],['Email not confirmed','confirmEmail'],['rate limit','e_rate'],['Failed to fetch','offline'],['trial only','e_trial'],['no free room','e_noroom'],['room taken','e_slot'],['another address','e_addr'],['amount is lower','e_amount'],['request is closed','mvClosed'],['only the studio','e_studio'],['switched off','e_trialOff'],['opening hours','e_open']];
+const ERRS=[['slug taken','pf_exists'],['bad slug','pf_slugHint'],['studio not found','noStudioT'],['platform admins only','notAdmin'],['slot taken','e_slot'],['group is full','full'],['already in group','inGroup'],['too late to move','lateNote'],['already paid','e_paid'],['Invalid login','errBad'],['already registered','errExists'],['Password should','e_pass'],['Email not confirmed','confirmEmail'],['rate limit','e_rate'],['Failed to fetch','offline'],['trial only','e_trial'],['no free room','e_noroom'],['room taken','e_slot'],['another address','e_addr'],['amount is lower','e_amount'],['request is closed','mvClosed'],['only the studio','e_studio'],['switched off','e_trialOff'],['opening hours','e_open']];
 const errText=e=>{const m=String(e?.message||e||'');const hit=ERRS.find(([k])=>m.includes(k));return hit?t(hit[1]):t('e_generic')+(m?': '+m.slice(0,120):'')};
 async function liveDo(fn,msg,after){
  try{const r=await fn();await Live.load();if(after)after(r);else closeSheet();if(msg)toast(typeof msg==='function'?msg(r):msg);render();return r}
@@ -1104,22 +1142,25 @@ async function liveBoot(){
  const qs=new URLSearchParams(location.search);
  try{
   const th=qs.get('token_hash'),ty=qs.get('type');
-  if(th&&ty){const {error}=await sb.auth.verifyOtp({token_hash:th,type:ty});history.replaceState(null,'',location.pathname);
+  if(th&&ty){const {error}=await sb.auth.verifyOtp({token_hash:th,type:ty});history.replaceState(null,'',keepUrl());
    if(error)S.err=errText(error);else if(ty==='recovery')S.recover=true;else{S.welcome=true;track('email_confirmed')}}
+  if(!await Live.studio()){S.nostudio=true;S.booting=false;render();return}
   me=await Live.me();
-  if(me&&isAdminRoute()!==isStaffRole(me.role)){S.err=t(isAdminRoute()?'notAdmin':'isAdmin');await sb.auth.signOut();me=null}
-  if(me){if(LANGS.some(l=>l[0]===me.lang))lang=me.lang;await Live.load()}
+  if(me&&me.member&&isAdminRoute()!==isStaffRole(me.role)){S.err=t(isAdminRoute()?'notAdmin':'isAdmin');await sb.auth.signOut();me=null}
+  if(me&&!me.member&&isAdminRoute()){S.err=t('notAdmin');await sb.auth.signOut();me=null}
+  if(me){if(LANGS.some(l=>l[0]===me.lang))lang=me.lang;if(me.member)await Live.load()}
  }catch(e){console.error(e);S.err=errText(e);me=null}
  S.booting=false;render();
  if(S.welcome&&me)toast(t('emailOk'));
- if(qs.get('paid')==='1'){toast(t('paidOk'));history.replaceState(null,'',location.pathname)}
+ if(qs.get('paid')==='1'){toast(t('paidOk'));history.replaceState(null,'',keepUrl())}
 }
 async function liveSignIn(email,pass){
  S.err='';S.info='';
  const {error}=await sb.auth.signInWithPassword({email,password:pass});
  if(error){S.err=errText(error);render();return}
  me=await Live.me();
- if(isAdminRoute()!==isStaffRole(me.role)){S.err=t(isAdminRoute()?'notAdmin':'isAdmin');await sb.auth.signOut();me=null;render();return}
+ if(isAdminRoute()?!(me.member&&isStaffRole(me.role)):(me.member&&isStaffRole(me.role))){S.err=t(isAdminRoute()?'notAdmin':'isAdmin');await sb.auth.signOut();me=null;render();return}
+ if(!me.member){render();return}
  if(LANGS.some(l=>l[0]===me.lang))lang=me.lang;track('login',{role:me.role});S.view='cal';S.aview='a_dash';S.sel=todayK();
  try{await Live.load()}catch(e){toast(errText(e))}
  render();
@@ -1248,7 +1289,20 @@ const ini=n=>String(n).split(/\s+/).map(w=>w[0]||'').join('').slice(0,2).toUpper
 const chip=(a,v,label,on,c)=>`<button type="button" class="ch${on?' on':''}" data-a="${a}:${v}"${c?` style="--c:${c}"`:''}>${c?'<i></i>':''}${label}</button>`;
 const langBtns=()=>`<div class="langs">${LANGS.map(([c,s,n])=>`<button class="${lang===c?'on':''}" data-a="lang:${c}" aria-label="${n}">${s}</button>`).join('')}</div>`;
 const langOpts=()=>LANGS.map(([c,,n])=>`<option value="${c}"${lang===c?' selected':''}>${n}</option>`).join('');
-const lockup=(sub,h)=>`<div class="lock"><span class="logo" style="height:${h||40}px"></span><div class="wm">GRAB STUDIO${sub?`<small>${sub}</small>`:''}</div></div>`;
+const DEF_STUDIO={slug:'grab',name:'GRAB STUDIO',subtitle:'Muzyka i plastyka · Kraków',logo_url:'',brand:'#1e2f23',accent:'#f2ab26',email:'grabagitstudio@gmail.com',phone:'+48 667 932 476',website:'https://grabagitstudio.pl/',rules_url:'https://grabagitstudio.pl/'};
+let ST={...DEF_STUDIO,...(LIVE?(SLUG==='grab'?{}:{slug:SLUG,name:'',subtitle:'',email:'',phone:'',website:'',rules_url:''}):(db.studio||{}))};
+const HEX=/^#[0-9a-f]{6}$/i;
+function applyStudio(){
+ const r=document.documentElement.style,b=HEX.test(ST.brand)?ST.brand:'#1e2f23',a=HEX.test(ST.accent)?ST.accent:'#f2ab26';
+ r.setProperty('--forest',b);r.setProperty('--forest2',`color-mix(in srgb,${b} 84%,#fff)`);r.setProperty('--brand',`light-dark(${b},#eceee9)`);r.setProperty('--acc',a);
+ const m=document.querySelector('meta[name=theme-color]');if(m)m.content=b;
+}
+const grabMark=()=>ST.slug==='grab'&&/^grab/i.test(ST.name||'');   // the built-in GRAB mark only for GRAB itself
+const logoEl=(h,cls)=>{const st=h?` style="height:${h}px${ST.logo_url||grabMark()?'':`;font-size:${Math.round(h*.52)}px`}"`:'';
+ return ST.logo_url?`<img class="logo img${cls?' '+cls:''}" src="${esc(ST.logo_url)}" alt=""${st}>`:grabMark()?`<span class="logo${cls?' '+cls:''}" aria-hidden="true"${st}></span>`:`<span class="logo ini${cls?' '+cls:''}" aria-hidden="true"${st}>${esc((ST.name||'').trim().charAt(0).toUpperCase())}</span>`};
+const lockup=(sub,h)=>`<div class="lock">${logoEl(h||40)}<div class="wm">${esc(ST.name)}${sub?`<small>${sub}</small>`:''}</div></div>`;
+const studioLink=admin=>{const base=location.origin+location.pathname.replace(/[^/]*$/,'');return LIVE?base+(admin?'admin.html':'')+'?s='+ST.slug:location.origin+location.pathname+(admin?'#admin':'')};
+const keepUrl=()=>location.pathname+(new URLSearchParams(location.search).get('s')?'?s='+SLUG:'');
 const schedTxt=g=>g.days.slice().sort((a,b)=>((a.dow+6)%7)-((b.dow+6)%7)).map(d=>wdS(d.dow)).join(', ')+' · '+(g.days[0]?.start||'')+' · '+g.dur+' '+t('min');
 const priceTxt=g=>`${zl(g.price)} <small>${g.billing==='month'?t('perMonth'):t('perSes')}</small>`;
 
@@ -1256,16 +1310,18 @@ const priceTxt=g=>`${zl(g.price)} <small>${g.billing==='month'?t('perMonth'):t('
 const root=$('#root'),ov=$('#ov'),sh=$('#sh');
 function render(){
  document.documentElement.lang=lang;syncMe();
- if(S.booting){root.innerHTML=`<div class="alog"><div class="lock"><span class="logo" style="height:64px"></span><div class="wm">GRAB STUDIO<small>${t('loading')}</small></div></div></div>`;return}
+ applyStudio();
+ if(S.booting){root.innerHTML=`<div class="alog">${lockup(t('loading'),64)}</div>`;return}
+ if(S.nostudio){renderNoStudio();return}
  if(S.recover){renderRecover();return}
- document.title=isAdminRoute()?'GRAB STUDIO · '+t('adm'):'Kalendarz GRAB STUDIO';
- if(isAdminRoute()){me?renderAdmin():renderAdminLogin()}else{me?renderParent():renderAuth()}
+ document.title=isAdminRoute()?ST.name+' · '+t('adm'):t('calOf').replace('{studio}',ST.name);
+ if(isAdminRoute()){me?renderAdmin():renderAdminLogin()}else{me?(me.member===false?renderJoin():renderParent()):renderAuth()}
 }
 
 /* ================= PARENT APP ================= */
 function renderAuth(){
  const reg=S.amode==='reg';
- root.innerHTML=`<div class="auth"><section class="hero"><span class="logo mark" aria-hidden="true"></span><div class="wm">GRAB<br>A GIT</div>
+ root.innerHTML=`<div class="auth"><section class="hero">${logoEl(0,'mark')}<div class="wm">${esc(ST.name).replace(' ','<br>')}</div>
  <div class="copy"><h1>${t('heroT')}</h1><p>${t('heroS')}</p><ul><li>${ic('cal')} ${t('f1')}</li><li>${ic('grp')} ${t('f2')}</li><li>${ic('pay')} ${t('f3')}</li>${db.settings.trial!==false?`<li>${ic('gift')} ${t('f4')}</li>`:''}</ul></div></section>
  <section class="aw"><div class="af">${langBtns()}
  <div class="seg"><button class="${reg?'':'on'}" data-a="amode:login">${t('login')}</button><button class="${reg?'on':''}" data-a="amode:reg">${t('reg')}</button></div>
@@ -1290,7 +1346,7 @@ function onboard(step){
  if(!S.obShown){S.obShown=true;track('onboarding_shown',{step})}
  const tr=db.settings.trial!==false&&myKids()[0]&&trialOk(myKids()[0].id);
  const st=[['ob_s1','ob_s1d','kidedit:new','addKid'],['ob_s2',tr?'trialD':'ob_s2d','book',tr?'ob_trial':'book'],['ob_s3','ob_s3d','nav:pay','nav_pay']];
- return `<section class="panel ob"><div class="obh"><span class="logo"></span><div><h2>${t('ob_title')}</h2><p class="note">${t('ob_text')}</p></div></div>
+ return `<section class="panel ob"><div class="obh">${logoEl(0)}<div><h2>${t('ob_title')}</h2><p class="note">${t('ob_text')}</p></div></div>
  <ol class="obs">${st.map((x,i)=>`<li class="${i<step?'done':i===step?'cur':''}"><span class="obn">${i<step?ic('check',18):i+1}</span><div><b>${t(x[0])}</b><small>${t(x[1])}</small></div>${i===step?`<button class="btn ${i===0?'hot':'pri'}" data-a="${x[2]}">${i===0?ic('plus'):''} ${t(x[3])}</button>`:''}</li>`).join('')}</ol></section>`;
 }
 function newsStrip(){
@@ -1547,7 +1603,7 @@ function vProf(){
  <button class="btn ghost wide" data-a="kidedit:new" style="margin-top:12px">${ic('plus')} ${t('addKid')}</button></section>
  <section class="panel"><h2>${t('consT')}</h2>${consForm()}</section>
  <section class="panel"><h2>${t('notifT')}</h2><label class="cons"><input type="checkbox" data-notify${me.notifyEmail!==false?' checked':''}><span>${t('notifEmail')}<small class="note" style="color:var(--mute);font-weight:400">${t('notifHint')}</small></span></label></section>
- <section class="panel"><h2>GRAB STUDIO</h2><p style="margin:0 0 10px">${LOCS().map(L=>esc(L.address)).join('<br>')||'ul. Friedleina 3/1a, 30-009 Kraków'}<br>grabagitstudio@gmail.com · +48 667 932 476</p><h3 style="font-size:15px;margin:14px 0 8px">${t('rules')}</h3><ul class="rules"><li>${t('r1')}</li><li>${t('r2')}</li><li>${t('r3')}</li><li>${t('r4')}</li></ul></section></div></div>`;
+ ${myStudios()}<section class="panel"><h2>${esc(ST.name)}</h2><p style="margin:0 0 10px">${LOCS().map(L=>esc(L.address)).join('<br>')}${LOCS().length?'<br>':''}${[ST.email,ST.phone].filter(Boolean).map(esc).join(' · ')}${ST.website?`<br><a href="${esc(ST.website)}" target="_blank" rel="noopener">${esc(ST.website.replace(/^https?:\/\//,'').replace(/\/$/,''))}</a>`:''}</p><h3 style="font-size:15px;margin:14px 0 8px">${t('rules')}</h3><ul class="rules"><li>${t('r1')}</li><li>${t('r2')}</li><li>${t('r3')}</li><li>${t('r4')}</li></ul></section></div></div>`;
 }
 function openKid(id){
  const k=id==='new'?{id:'new',name:'',year:'',instrument:'piano',color:myKids().length%KC.length}:kid(id);
@@ -1570,6 +1626,64 @@ function archiveKid(id){
  db.lessons.filter(l=>l.kidId===id&&l.status==='booked'&&dtOf(l)>now).forEach(l=>{if(isStudio()||(dtOf(l)-now)/36e5>=db.settings.cancelH){l.status='cancelled';if(l.paid){const p=parentOf(k);p.credit=(p.credit||0)+l.price;l.paid=false}cancelled++}});
  db.enr=db.enr.filter(e=>!(e.kidId===id&&e.from>cur));db.enr.filter(e=>e.kidId===id&&(!e.to||e.to>cur)).forEach(e=>e.to=cur);
  k.archived=true;save();closeSheet();toast(msg({cancelled}));render();
+}
+
+function renderNoStudio(){
+ root.innerHTML=`<div class="alog"><div class="af">${langBtns()}<h1 style="font-size:22px">${t('noStudioT')}</h1><p class="note">${t('noStudioS')}</p><a class="btn ghost wide" href="${esc(location.pathname)}?s=${esc(CFG.defaultStudio||'grab')}">${t('noStudioGo')}</a></div></div>`;
+}
+function renderJoin(){
+ root.innerHTML=`<div class="alog"><div class="af">${langBtns()}${lockup(esc(ST.subtitle||''),52)}<h1 style="font-size:22px">${t('joinT')}</h1><p class="note">${t('joinS')}</p>
+ <form id="fjoin" class="form"><p class="note" style="margin:0">${esc(me.email)}</p><label class="cons"><input type="checkbox" name="rodo"><span>${tl('rodoL')}</span></label><p class="err">${esc(S.err)}</p><button class="btn pri wide" type="submit">${t('joinBtn')}</button></form>
+ <button class="lnk" data-a="logout">${t('logout')}</button></div></div>`;
+}
+function myStudios(){
+ const l=(db.myStudios||[]).filter(x=>x.studios);if(l.length<2)return '';
+ return `<section class="panel"><h2>${t('myStudios')}</h2><ul class="al">${l.map(x=>`<li><span>${esc(x.studios.name)}<small>${t('role_'+x.role)}</small></span>${x.studios.slug===ST.slug?`<b>✓</b>`:`<a class="btn ghost" href="${esc(location.pathname)}?s=${esc(x.studios.slug)}">${t('goTo')}</a>`}</li>`).join('')}</ul></section>`;
+}
+function studioPanel(){
+ const c=x=>HEX.test(x)?x:'#000000';
+ return `<form id="fstudio" class="sgrid"><section class="panel form"><h2>${t('st_T')}</h2>
+ <label>${t('st_name')}<input name="name" type="text" maxlength="60" required value="${esc(ST.name)}"></label>
+ <label>${t('st_sub')}<input name="subtitle" type="text" maxlength="80" value="${esc(ST.subtitle||'')}"></label>
+ <div class="row2"><label>${t('st_brandC')}<input name="brand" type="color" value="${c(ST.brand)}"></label><label>${t('st_accC')}<input name="accent" type="color" value="${c(ST.accent)}"></label></div>
+ <div class="stlogo"><div class="stprev" style="--b:${c(ST.brand)}">${logoEl(48)}<b>${esc(ST.name)}</b></div>
+ <label class="btn ghost">${t('st_logo')}<input type="file" accept="image/png,image/svg+xml,image/webp,image/jpeg" data-logo hidden></label>${ST.logo_url?`<button type="button" class="lnk" data-a="logodel">${t('st_logoDel')}</button>`:''}</div>
+ <p class="note">${t('st_logoHint')}</p></section>
+ <section class="panel form"><h2>${t('st_contact')}</h2>
+ <label>${t('st_mail')}<input name="email" type="email" value="${esc(ST.email||'')}"></label>
+ <label>${t('phone')}<input name="phone" type="tel" value="${esc(ST.phone||'')}"></label>
+ <label>${t('st_web')}<input name="website" type="url" placeholder="https://" value="${esc(ST.website||'')}"></label>
+ <label>${t('st_rules')}<input name="rules_url" type="url" placeholder="https://" value="${esc(ST.rules_url||'')}"></label>
+ <button class="btn pri" type="submit">${t('save')}</button></section>
+ <section class="panel"><h2>${t('st_links')}</h2><p class="note" style="margin-top:0">${t('st_linksHint')}</p>
+ <dl class="kv"><dt>${t('st_parentL')}</dt><dd><code>${esc(studioLink(false))}</code></dd><dt>${t('st_adminL')}</dt><dd><code>${esc(studioLink(true))}</code></dd></dl>
+ <button type="button" class="btn ghost" data-a="copylinks">${t('st_copy')}</button></section></form>`;
+}
+function platformPanel(){
+ if(!S.owner)return '';
+ const l=S.studios||[];
+ return `<div class="sgrid" style="margin-top:16px"><section class="panel"><h2>${t('pf_T')}</h2><p class="note" style="margin-top:0">${t('pf_hint')}</p>
+ <ul class="al">${l.map(x=>`<li><span>${esc(x.name)}<small>?s=${esc(x.slug)}${x.active?'':' · '+t('pf_off')}</small></span><a class="btn ghost" href="${esc(location.pathname)}?s=${esc(x.slug)}">${t('goTo')}</a></li>`).join('')}</ul></section>
+ <form id="fnewstudio" class="panel form"><h2>${t('pf_new')}</h2>
+ <label>${t('st_name')}<input name="name" type="text" maxlength="60" required></label>
+ <label>${t('pf_slug')}<input name="slug" type="text" pattern="[a-z0-9][a-z0-9\\-]{1,30}" required placeholder="nova-art"><small class="note">${t('pf_slugHint')}</small></label>
+ <label>${t('pf_admin')}<input name="email" type="email" required></label>
+ <label>${t('pf_pass')}<input name="pass" type="text" minlength="8" autocomplete="off"><small class="note">${t('pf_passHint')}</small></label>
+ <p class="err"></p><button class="btn pri" type="submit">${t('pf_create')}</button></form></div>`;
+}
+async function saveStudio(x){
+ x.name=String(x.name||'').trim()||ST.name;
+ if(LIVE)return liveDo(()=>Live.saveStudio(x),t('saved'),()=>{});
+ ST={...ST,...x};db.studio=ST;save();toast(t('saved'));render();
+}
+async function uploadLogo(file){
+ if(!file)return;if(file.size>1024*1024){toast(t('st_logoBig'));return}
+ try{
+  let url;
+  if(LIVE){toast(t('uploading'));const ext=({'image/svg+xml':'svg','image/webp':'webp','image/jpeg':'jpg'})[file.type]||'png';url=await Live.upload(`logo-${Date.now()}.${ext}`,file,file.type||'image/png')}
+  else url=await new Promise(ok=>{const r=new FileReader();r.onload=()=>ok(r.result);r.readAsDataURL(file)});
+  await saveStudio({logo_url:url});
+ }catch(e){toast(errText(e))}
 }
 
 /* ================= BACK OFFICE (#admin) ================= */
@@ -1803,7 +1917,7 @@ function openLessonT(id){
 }
 /* teacher logins (admin) */
 const genPass=()=>{const a='abcdefghjkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789',r=crypto.getRandomValues(new Uint32Array(12));return [...r].map(x=>a[x%a.length]).join('').replace(/(.{4})(?=.)/g,'$1-')};
-const adminUrl=()=>LIVE?location.origin+location.pathname.replace(/[^/]*$/,'')+'admin.html':location.origin+location.pathname+'#admin';
+const adminUrl=()=>studioLink(true);
 function tLoginRow(x){
  const u=db.users.find(v=>v.role==='teacher'&&v.teacherId===x.id);
  return `<div class="tlog">${ic('key',18)}<div><b>${t('teachLogin')}</b>${u?`<small>${esc(u.email)}</small>`:`<small>${t('noLogin')}</small>`}</div>${u?`<button class="btn ghost" data-a="tpass:${u.id}">${t('newPassBtn')}</button>`:`<button class="btn pri" data-a="tlogin:${x.id}">${t('giveLogin')}</button>`}</div>`;
@@ -1817,7 +1931,7 @@ function openTLogin(tid,uid0){
  <p class="note">${t('credsHint')}</p></div><footer class="shf"><button class="btn pri wide" type="submit">${u?t('save'):t('giveLogin')}</button></footer></form>`,true);
 }
 function showCreds(email,pass){
- const txt=`GRAB STUDIO\n${t('loginUrl')}: ${adminUrl()}\n${t('email')}: ${email}\n${t('passL')}: ${pass}`;
+ const txt=`${ST.name}\n${t('loginUrl')}: ${adminUrl()}\n${t('email')}: ${email}\n${t('passL')}: ${pass}`;
  openSheet(head(t('credsT'))+`<div class="shb"><div class="creds"><dl class="kv"><dt>${t('loginUrl')}</dt><dd>${esc(adminUrl())}</dd><dt>${t('email')}</dt><dd><b>${esc(email)}</b></dd><dt>${t('passL')}</dt><dd><code>${esc(pass)}</code></dd></dl></div><p class="note">${t('credsHint')}</p></div>
  <footer class="shf"><div class="row"><button class="btn ghost" data-a="close">${t('close')}</button><button class="btn pri" data-a="copycreds">${t('copyCreds')}</button></div></footer>`,true);
  S.creds=txt;
@@ -2270,7 +2384,7 @@ function shrink(file){return new Promise((ok,no)=>{const img=new Image(),u=URL.c
 async function addPhotos(files){
  for(const f of [...files].slice(0,6)){
   try{const b=await shrink(f);
-   if(LIVE){toast(t('uploading'));const path=`${Date.now()}-${Math.random().toString(36).slice(2,8)}.jpg`;const {error}=await sb.storage.from('rooms').upload(path,b,{contentType:'image/jpeg'});if(error)throw error;S.photos.push(sb.storage.from('rooms').getPublicUrl(path).data.publicUrl)}
+   if(LIVE){toast(t('uploading'));S.photos.push(await Live.upload(`${Date.now()}-${Math.random().toString(36).slice(2,8)}.jpg`,b,'image/jpeg'))}
    else{const s=Math.min(1,640/1400);S.photos.push(await new Promise(ok=>{const r=new FileReader();r.onload=()=>ok(r.result);r.readAsDataURL(b)}))}
   }catch(e){toast(errText(e))}
  }
@@ -2284,7 +2398,7 @@ function subjPanel(){
 function openSubjForm(id){
  const s=id==='new'?{id:'',name_pl:'',name_en:'',name_uk:'',kind:'art',active:true,sort:subjects().length+1}:subjects().find(x=>x.id===id);
  openSheet(head(id==='new'?t('addSubj'):esc(s.name_pl))+`<form id="fsubj" data-id="${esc(id)}"><div class="shb form">
- ${id==='new'?`<label>${t('subjId')}<input name="id" type="text" pattern="[a-z0-9_-]{2,30}" required placeholder="ceramika" spellcheck="false"></label>`:''}
+ ${id==='new'?`<label>${t('subjId')}<input name="id" type="text" pattern="[a-z0-9_\\-]{2,30}" required placeholder="ceramika" spellcheck="false"></label>`:''}
  <label>${t('namePl')}<input name="name_pl" type="text" value="${esc(s.name_pl)}" required></label>
  <label>${t('nameEn')}<input name="name_en" type="text" value="${esc(s.name_en||'')}"></label>
  <label>${t('nameUk')}<input name="name_uk" type="text" value="${esc(s.name_uk||'')}"></label>
@@ -2396,7 +2510,7 @@ function renderParent(){
  const nb=v=>`<button class="nv${S.view===v?' on':''}" data-a="nav:${v}">${ic(v)} ${t('nav_'+v)}</button>`;
  const tb=v=>`<button class="tb${S.view===v?' on':''}" data-a="nav:${v}">${ic(v,22)}<span>${t('nav_'+v)}</span></button>`;
  root.innerHTML=`<div class="app">
- <aside class="side">${lockup(t('sub'))}${nav.map(nb).join('')}
+ <aside class="side">${lockup(esc(ST.subtitle||''))}${nav.map(nb).join('')}
  <button class="btn hot" data-a="book" style="margin-top:14px">${ic('plus')} ${t('book')}</button>
  <div class="who"><b>${esc(me.name)}</b>${esc(me.email)}</div></aside>
  <div><header class="top">${lockup('',34)}<button class="av" data-a="nav:prof" aria-label="${t('nav_prof')}">${esc(ini(me.name))}</button></header>
@@ -2439,7 +2553,8 @@ function openGroupForm(id){
 /* ---------- settings (studio rules, subjects, Google) ---------- */
 function aSet(){
  const s=db.settings;
- return abar(t('a_set'))+`<form id="fset" class="sgrid"><section class="panel form"><h2>${t('s_prices')}</h2>
+ if(LIVE&&S.owner===undefined){S.owner=false;Live.isOwner().then(async o=>{S.owner=!!o;if(o)S.studios=await Live.studios();if(S.aview==='a_set')render()}).catch(()=>{})}
+ return abar(t('a_set'))+studioPanel()+`<form id="fset" class="sgrid" style="margin-top:16px"><section class="panel form"><h2>${t('s_prices')}</h2>
  ${[30,45,60].map(n=>`<label>${t('s_lesson').replace('{n}',n)}<input name="p${n}" type="number" min="0" value="${s.price[n]}"></label>`).join('')}
  <label>${t('s_rent')}<input name="rent" type="number" min="0" value="${s.rent}"></label><p class="note">${t('s_pricesNote')}</p></section>
  <section class="panel form"><h2>${t('s_rules')}</h2><label>${t('s_cancel')}<input name="cancelH" type="number" min="0" max="168" value="${s.cancelH}"></label><label>${t('s_due')}<input name="dueDay" type="number" min="1" max="28" value="${s.dueDay}"></label>
@@ -2451,7 +2566,7 @@ function aSet(){
  <div class="sgrid" style="margin-top:16px">${subjPanel()}
  <section class="panel"><h2>Google Calendar</h2><p class="note" style="margin-top:0">${t('gcalSet')}</p>${LIVE?`<button class="btn ghost" data-a="gsync" style="margin-bottom:10px">${ic('swap')} ${t('gsync')}</button>`:''}<ul class="al">${[...db.teachers.map(x=>['teacher',x.id,x.name]),...(db.spaces||[]).filter(r=>r.active!==false).map(r=>['room',r.id,r.name+' · '+(locOf(r.locationId)?.name||'')])].map(([e,id,n])=>`<li><span>${esc(n)}<small>${e==='room'?t('roomL'):t('teacher')}</small></span><b>${db.gcal&&db.gcal[e+':'+id]?'✓':'—'}</b></li>`).join('')}</ul></section>
  <section class="panel"><h2>${t('team')}</h2>${db.users.filter(u=>isStaffRole(u.role)).map(u=>`<div class="mem"><span><b>${esc(u.name||u.email)}</b><small>${esc(u.email)}</small></span><span class="tag">${t('role_'+u.role)}</span></div>`).join('')}
- <form id="frole" class="form" style="margin-top:14px"><label>${t('email')}<input name="email" type="email" required></label><label>${t('role')}<select name="role"><option value="staff">${t('role_staff')}</option><option value="admin">${t('role_admin')}</option><option value="parent">${t('role_parent')}</option></select></label><button class="btn pri" type="submit">${t('setRole')}</button><p class="note">${t('teamHint')}</p></form></section></div>`;
+ <form id="frole" class="form" style="margin-top:14px"><label>${t('email')}<input name="email" type="email" required></label><label>${t('role')}<select name="role"><option value="staff">${t('role_staff')}</option><option value="admin">${t('role_admin')}</option><option value="parent">${t('role_parent')}</option></select></label><button class="btn pri" type="submit">${t('setRole')}</button><p class="note">${t('teamHint')}</p></form></section></div>`+platformPanel();
 }
 function roomSet(v){const o=RS(),op=Math.min(23,Math.max(0,+v.ropen||o.open)),cl=Math.min(24,Math.max(op+1,+v.rclose||o.close));return {...o,open:op,close:cl}}
 
@@ -2597,8 +2712,10 @@ const A={
  lang:l=>{lang=l;store.set('gag.lang',l);render()},
  amode:m=>{S.amode=m;S.err='';render()},
  demo:e=>login(db.users.find(u=>u.email===e)),
- forgot:async()=>{const em=($('#a-email')||$('#ad-email'))?.value?.trim();if(!em){S.err=t('errFill');render();return}const {error}=await sb.auth.resetPasswordForEmail(em,{redirectTo:location.origin+location.pathname});S.err=error?errText(error):'';S.info=error?'':t('resetSent');render()},
- logout:async()=>{if(LIVE){await sb.auth.signOut();me=null;S.amode='login';S.err='';S.info='';render();return}store.set(isAdminRoute()?'gag.admin':'gag.session',null);S.amode='login';S.err='';render()}
+ forgot:async()=>{const em=($('#a-email')||$('#ad-email'))?.value?.trim();if(!em){S.err=t('errFill');render();return}const {error}=await sb.auth.resetPasswordForEmail(em,{redirectTo:location.origin+keepUrl()});S.err=error?errText(error):'';S.info=error?'':t('resetSent');render()},
+ copylinks:async()=>{try{await navigator.clipboard.writeText(`${ST.name}\n${t('st_parentL')}: ${studioLink(false)}\n${t('st_adminL')}: ${studioLink(true)}`);toast(t('copied'))}catch(e){toast(t('copyFail'))}},
+ logodel:()=>saveStudio({logo_url:''}),
+ logout:async()=>{if(LIVE){await sb.auth.signOut();me=null;S.owner=undefined;S.amode='login';S.err='';S.info='';render();return}store.set(isAdminRoute()?'gag.admin':'gag.session',null);S.amode='login';S.err='';render()}
 };
 document.addEventListener('click',e=>{
  if(e.target===ov){closeSheet();return}
@@ -2616,6 +2733,7 @@ document.addEventListener('change',e=>{
  if(el.dataset&&el.dataset.rp!==undefined){S.rp=el.value;openRecPay(el.value);return}
  if(el.dataset&&el.dataset.amt!==undefined){rpSum(false);return}
  if(el.dataset&&el.dataset.photo!==undefined){addPhotos(el.files);el.value='';return}
+ if(el.dataset&&el.dataset.logo!==undefined){uploadLogo(el.files[0]);el.value='';return}
  const p=el.dataset&&el.dataset.pick;if(!p||!S.pick)return;
  if(p==='rent')S.pick.rent=el.checked;else el.checked?S.pick.keys.add(p):S.pick.keys.delete(p);
  render();
@@ -2628,11 +2746,11 @@ document.addEventListener('submit',e=>{
  const email=(v.email||'').trim().toLowerCase();
  const ferr=m=>{const x=f.querySelector('.err');if(x)x.textContent=m;else toast(m)};
  if(f.id==='fauth'&&S.amode==='reg'){if(!v.name?.trim()||!email||!v.pass){ferr(t('errFill'));return}if(!v.rodo){ferr(t('needRodo'));f.querySelector('#a-rodo')?.focus();return}}
- if(f.id==='fnewpass'){(async()=>{const {error}=await sb.auth.updateUser({password:v.pass});if(error){S.err=errText(error);render();return}S.recover=false;S.err='';toast(t('passChanged'));history.replaceState(null,'',location.pathname);await liveBoot()})();return}
+ if(f.id==='fnewpass'){(async()=>{const {error}=await sb.auth.updateUser({password:v.pass});if(error){S.err=errText(error);render();return}S.recover=false;S.err='';toast(t('passChanged'));history.replaceState(null,'',keepUrl());await liveBoot()})();return}
  if(LIVE&&(f.id==='fauth'||f.id==='fadm')){
   if(f.id==='fauth'&&S.amode==='reg'){
    if(!v.name?.trim()||!email||!v.pass){S.err=t('errFill');render();return}
-   (async()=>{const {data,error}=await sb.auth.signUp({email,password:v.pass,options:{data:{name:v.name.trim(),phone:(v.phone||'').trim(),lang,rodo:'1',photo:v.photo?'1':'0'},emailRedirectTo:location.origin+location.pathname}});
+   (async()=>{const {data,error}=await sb.auth.signUp({email,password:v.pass,options:{data:{name:v.name.trim(),phone:(v.phone||'').trim(),lang,rodo:'1',photo:v.photo?'1':'0',studio:SLUG,studio_name:ST.name},emailRedirectTo:location.origin+location.pathname+'?s='+SLUG}});
     if(error){S.err=errText(error);render();return}
     if(!data.session){S.err='';S.info=t('confirmEmail');S.amode='login';render();return}
     await liveSignInDone()})();
@@ -2764,6 +2882,14 @@ document.addEventListener('submit',e=>{
   if(u.id===me.id&&v.role!=='admin'){toast(t('ownRole'));return}
   u.role=v.role;save();toast(t('saved'));render();return;
  }
+ if(f.id==='fstudio'){const ok=u=>!u||/^https?:\/\//.test(u);if(!ok(v.website)||!ok(v.rules_url)){toast(t('st_badUrl'));return}
+  saveStudio({name:v.name,subtitle:(v.subtitle||'').trim(),brand:v.brand,accent:v.accent,email:(v.email||'').trim(),phone:(v.phone||'').trim(),website:(v.website||'').trim(),rules_url:(v.rules_url||'').trim()});return}
+ if(f.id==='fjoin'){if(!v.rodo){ferr(t('joinRodo'));return}(async()=>{try{await Live.joinStudio(true);track('studio_joined');me=await Live.me();if(!me.member)throw new Error('studio not found');await Live.load();render()}catch(x){ferr(errText(x))}})();return}
+ if(f.id==='fnewstudio'){const slug=(v.slug||'').trim().toLowerCase();
+  (async()=>{try{const r=await Live.createStudio({slug,name:v.name.trim(),email,pass:v.pass});S.studios=await Live.studios();
+   S.creds=`${v.name.trim()}\n${t('st_adminL')}: ${location.origin+location.pathname.replace(/[^/]*$/,'')}admin.html?s=${slug}\n${t('st_parentL')}: ${location.origin+location.pathname.replace(/[^/]*$/,'')}?s=${slug}\n${t('email')}: ${email}${r.created_account?`\n${t('passL')}: ${v.pass}`:''}`;
+   track('studio_created');render();openSheet(head(t('pf_done'))+`<div class="shb"><pre class="creds" style="white-space:pre-wrap">${esc(S.creds)}</pre><p class="note">${r.created_account?t('pf_doneNew'):t('pf_doneOld')}</p></div><footer class="shf"><div class="row"><button class="btn ghost" data-a="close">${t('close')}</button><button class="btn pri" data-a="copycreds">${t('copyCreds')}</button></div></footer>`,true)}
+  catch(x){ferr(errText(x))}})();return}
  if(f.id==='fset'&&LIVE){
   const s={price:{...db.settings.price},rent:Math.max(0,+v.rent||0),cancelH:Math.max(0,+v.cancelH||0),dueDay:Math.min(28,Math.max(1,+v.dueDay||10)),trial:!!v.trial,room:roomSet(v)};
   [30,45,60].forEach(n=>{if(v['p'+n]!=='')s.price[n]=Math.max(0,+v['p'+n])});
@@ -2775,7 +2901,7 @@ document.addEventListener('submit',e=>{
   lang=v.lang||lang;store.set('gag.lang',lang);save();toast(t('saved'));render();
  }
 });
-async function liveSignInDone(){me=await Live.me();track('signup');S.view='cal';await Live.load();render()}
+async function liveSignInDone(){me=await Live.me();track('signup');S.view='cal';if(me.member)await Live.load();render()}
 if(LIVE){render();liveBoot()}else{upgradeV5();save();render()}
 }
 

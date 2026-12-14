@@ -460,7 +460,7 @@ function subjPanel(){
 function openSubjForm(id){
  const s=id==='new'?{id:'',name_pl:'',name_en:'',name_uk:'',kind:'art',active:true,sort:subjects().length+1}:subjects().find(x=>x.id===id);
  openSheet(head(id==='new'?t('addSubj'):esc(s.name_pl))+`<form id="fsubj" data-id="${esc(id)}"><div class="shb form">
- ${id==='new'?`<label>${t('subjId')}<input name="id" type="text" pattern="[a-z0-9_-]{2,30}" required placeholder="ceramika" spellcheck="false"></label>`:''}
+ ${id==='new'?`<label>${t('subjId')}<input name="id" type="text" pattern="[a-z0-9_\\-]{2,30}" required placeholder="ceramika" spellcheck="false"></label>`:''}
  <label>${t('namePl')}<input name="name_pl" type="text" value="${esc(s.name_pl)}" required></label>
  <label>${t('nameEn')}<input name="name_en" type="text" value="${esc(s.name_en||'')}"></label>
  <label>${t('nameUk')}<input name="name_uk" type="text" value="${esc(s.name_uk||'')}"></label>

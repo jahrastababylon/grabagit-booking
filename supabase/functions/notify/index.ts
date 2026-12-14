@@ -1,4 +1,4 @@
-// GRAB STUDIO · e-mails to families
+// Studio platform · e-mails to families (each e-mail carries the branding of the studio it is about)
 // Sends what the database put in the `notifications` outbox: the studio cancelled a lesson or a group class,
 // or proposed a new time that the family has to confirm. One e-mail per family per run, Polish + English.
 //
@@ -6,9 +6,9 @@
 //   RESEND_API_KEY                                  – resend.com (domain grabagitstudio.pl verified there)
 //   SMTP_HOST, SMTP_PORT (465), SMTP_USER, SMTP_PASS – any mailbox with SMTP, e.g. Gmail with an app password
 // and:
-//   MAIL_FROM    – e.g. "GRAB STUDIO <grabagitstudio@gmail.com>"
-//   REPLY_TO     – optional, where parents' replies go, e.g. grabagitstudio@gmail.com
-//   SITE_URL     – the families' app, e.g. https://jahrastababylon.github.io/grabagit-booking/
+//   MAIL_FROM    – sender address, e.g. "GRAB STUDIO <powiadomienia@grabagitstudio.pl>"; the name shown is replaced by each studio's name
+//   REPLY_TO     – optional fallback for replies; by default replies go to the studio's own e-mail (Studio tab)
+//   SITE_URL     – the families' app, e.g. https://jahrastababylon.github.io/grabagit-booking/ (?s=<studio> is added)
 //   CRON_SECRET  – the same random string pg_cron sends in x-cron-secret
 // Deploy with JWT verification switched off (the function checks the caller itself).
 // Plain JavaScript in a .ts file on purpose: the same file runs in Deno and in the Node test.
@@ -17,7 +17,11 @@ const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '
 const day = (d, loc) => new Intl.DateTimeFormat(loc, { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' }).format(new Date(d + 'T12:00:00Z'));
 const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 
-export function buildEmail(name, rows, site) {
+const hex = (c, d) => /^#[0-9a-fA-F]{6}$/.test(c || '') ? c : d;
+export function studioLink(site, st) { return st && st.slug ? `${site}${site.includes('?') ? '&' : '?'}s=${encodeURIComponent(st.slug)}` : site; }
+export function buildEmail(name, rows, site, st = {}) {
+  const brand = st.name || 'GRAB STUDIO', bg = hex(st.brand, '#1e2f23'), ac = hex(st.accent, '#f2ab26');
+  const logo = st.logo || (st.slug && st.slug !== 'grab' ? '' : `${site}email-logo.png`), link = studioLink(site, st);
   const cancels = rows.filter((r) => r.kind !== 'move_proposed' && r.details);
   const moves = rows.filter((r) => r.kind === 'move_proposed' && r.details && r.details.status === 'pending');
   if (!cancels.length && !moves.length) return null;
@@ -36,12 +40,12 @@ export function buildEmail(name, rows, site) {
     mvEn.push(`<li>${esc(d.kid)} · ${esc(d.subject_en)}: ${esc(cap(day(f.old_date, 'en-GB')))} ${esc(f.old_start)} → <b>${esc(cap(day(f.new_date, 'en-GB')))} ${esc(f.new_start)}</b></li>`);
     txt.push(`- Nowy termin do potwierdzenia: ${d.kid} · ${d.subject}: ${f.old_date} ${f.old_start} → ${f.new_date} ${f.new_start}`);
   }
-  const subject = moves.length && cancels.length ? 'GRAB STUDIO: zmiany w zajęciach' : moves.length ? 'GRAB STUDIO: prosimy o potwierdzenie nowego terminu' : 'GRAB STUDIO: zajęcia odwołane przez studio';
-  const btn = (label) => `<p style="margin:22px 0"><a href="${esc(site)}" style="background:#f2ab26;color:#1b1404;text-decoration:none;font-weight:700;padding:12px 20px;border-radius:10px;display:inline-block">${label}</a></p>`;
+  const subject = `${brand}: ` + (moves.length && cancels.length ? 'zmiany w zajęciach' : moves.length ? 'prosimy o potwierdzenie nowego terminu' : 'zajęcia odwołane przez studio');
+  const btn = (label) => `<p style="margin:22px 0"><a href="${esc(link)}" style="background:${ac};color:#1b1404;text-decoration:none;font-weight:700;padding:12px 20px;border-radius:10px;display:inline-block">${label}</a></p>`;
   const html = `<!DOCTYPE html><html><body style="margin:0;background:#f2f3f0;font-family:Arial,Helvetica,sans-serif;color:#141a15">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td align="center" style="padding:24px 12px">
 <table role="presentation" width="100%" style="max-width:560px;background:#fff;border-radius:14px;overflow:hidden">
-<tr><td style="background:#1e2f23;padding:20px 24px"><img src="${esc(site)}email-logo.png" alt="" height="36" style="vertical-align:middle"> <span style="color:#fff;font-weight:800;font-size:18px;vertical-align:middle;margin-left:8px">GRAB STUDIO</span></td></tr>
+<tr><td style="background:${bg};padding:20px 24px">${logo ? `<img src="${esc(logo)}" alt="" height="36" style="vertical-align:middle"> ` : ''}<span style="color:#fff;font-weight:800;font-size:18px;vertical-align:middle;margin-left:8px">${esc(brand)}</span></td></tr>
 <tr><td style="padding:24px;font-size:15px;line-height:1.55">
 <p>Dzień dobry,</p>
 ${cancels.length ? `<p>Studio odwołało ${cancels.length === 1 ? 'zajęcia' : 'następujące zajęcia'}:</p><ul style="padding-left:18px">${pl.join('')}</ul><p>Jeśli zajęcia były opłacone, kwota wróciła na saldo w aplikacji.</p>` : ''}
@@ -50,17 +54,23 @@ ${btn(mv.length ? 'Potwierdź w aplikacji' : 'Otwórz aplikację')}
 <hr style="border:0;border-top:1px solid #e2e5df;margin:20px 0">
 <p style="color:#5e675e;font-size:13px">${cancels.length ? `The studio cancelled: </p><ul style="color:#5e675e;font-size:13px;padding-left:18px">${en.join('')}</ul>` : '</p>'}
 ${mvEn.length ? `<p style="color:#5e675e;font-size:13px">The studio suggests a new time — please confirm or decline in the app:</p><ul style="color:#5e675e;font-size:13px;padding-left:18px">${mvEn.join('')}</ul>` : ''}
-<p style="color:#8a918a;font-size:12px">GRAB STUDIO · grabagitstudio@gmail.com · +48 667 932 476<br>Powiadomienia e-mail wyłączysz w aplikacji: Profil → Powiadomienia.</p>
+<p style="color:#8a918a;font-size:12px">${[brand, st.email, st.phone].filter(Boolean).map(esc).join(' · ')}<br>Powiadomienia e-mail wyłączysz w aplikacji: Profil → Powiadomienia.</p>
 </td></tr></table></td></tr></table></body></html>`;
-  const text = `Dzień dobry,\n\n${txt.join('\n')}\n\n${site}\n\nGRAB STUDIO`;
+  const text = `Dzień dobry,\n\n${txt.join('\n')}\n\n${link}\n\n${brand}`;
   return { subject, html, text };
 }
 
-async function sendMail(env, to, mail, fetchImpl) {
+export function sender(env, st) {
+  const from = env.MAIL_FROM || env.SMTP_USER || '', addr = (from.match(/<([^>]+)>/) || [null, from])[1].trim();
+  const name = String((st && st.name) || '').replace(/["<>\r\n]/g, '').trim();
+  return { from: name && addr ? `${name} <${addr}>` : from, replyTo: (st && st.email) || env.REPLY_TO || '' };
+}
+async function sendMail(env, to, mail, fetchImpl, st) {
+  const who = sender(env, st);
   if (env.RESEND_API_KEY) {
     const r = await fetchImpl('https://api.resend.com/emails', { method: 'POST',
       headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ from: env.MAIL_FROM, to: [to], subject: mail.subject, html: mail.html, text: mail.text, ...(env.REPLY_TO ? { reply_to: env.REPLY_TO } : {}) }) });
+      body: JSON.stringify({ from: who.from, to: [to], subject: mail.subject, html: mail.html, text: mail.text, ...(who.replyTo ? { reply_to: who.replyTo } : {}) }) });
     if (!r.ok) { const j = await r.json().catch(() => ({})); throw new Error('Resend: ' + (j.message || r.status)); }
     return;
   }
@@ -68,7 +78,7 @@ async function sendMail(env, to, mail, fetchImpl) {
     const { SMTPClient } = await import('https://deno.land/x/denomailer@1.6.0/mod.ts');
     const c = new SMTPClient({ connection: { hostname: env.SMTP_HOST, port: +(env.SMTP_PORT || 465), tls: true,
       auth: { username: env.SMTP_USER, password: env.SMTP_PASS } } });
-    try { await c.send({ from: env.MAIL_FROM || env.SMTP_USER, to, subject: mail.subject, content: mail.text, html: mail.html, ...(env.REPLY_TO ? { replyTo: env.REPLY_TO } : {}) }); }
+    try { await c.send({ from: who.from, to, subject: mail.subject, content: mail.text, html: mail.html, ...(who.replyTo ? { replyTo: who.replyTo } : {}) }); }
     finally { await c.close(); }
     return;
   }
@@ -88,12 +98,12 @@ export async function sendAll(env, fetchImpl = fetch) {
   const site = env.SITE_URL || 'https://jahrastababylon.github.io/grabagit-booking/';
   const rows = await rest('notify_pending', { p_limit: 200 });
   const byUser = new Map();
-  for (const r of rows) { if (!byUser.has(r.user_id)) byUser.set(r.user_id, []); byUser.get(r.user_id).push(r); }
+  for (const r of rows) { const k = r.user_id + '|' + ((r.studio && r.studio.slug) || ''); if (!byUser.has(k)) byUser.set(k, []); byUser.get(k).push(r); }   // one e-mail per family per studio
   const report = { families: byUser.size, sent: 0, skipped: 0, failed: 0, errors: [] };
   for (const list of byUser.values()) {
-    const ids = list.map((r) => r.id), mail = buildEmail(list[0].name, list, site);
+    const ids = list.map((r) => r.id), st = list[0].studio || {}, mail = buildEmail(list[0].name, list, site, st);
     if (!mail) { await rest('notify_mark', { p_ids: ids }); report.skipped++; continue; }   // e.g. proposal already answered
-    try { await sendMail(env, list[0].email, mail, fetchImpl); await rest('notify_mark', { p_ids: ids }); report.sent++; }
+    try { await sendMail(env, list[0].email, mail, fetchImpl, st); await rest('notify_mark', { p_ids: ids }); report.sent++; }
     catch (e) { const m = String(e && e.message || e).slice(0, 300); await rest('notify_mark', { p_ids: ids, p_error: m }); report.failed++; report.errors.push(m); }
   }
   return report;
@@ -106,13 +116,13 @@ async function allowed(req, env, fetchImpl = fetch) {
   const u = await fetchImpl(`${env.SUPABASE_URL}/auth/v1/user`, { headers: { apikey: env.SUPABASE_SERVICE_ROLE_KEY, Authorization: auth } });
   if (!u.ok) return false;
   const { id } = await u.json();
-  const p = await fetchImpl(`${env.SUPABASE_URL}/rest/v1/profiles?select=role&id=eq.${encodeURIComponent(id)}`,
-    { headers: { apikey: env.SUPABASE_SERVICE_ROLE_KEY, Authorization: `Bearer ${env.SUPABASE_SERVICE_ROLE_KEY}` } });
-  const rows = p.ok ? await p.json() : [];
-  return !!rows[0] && (rows[0].role === 'admin' || rows[0].role === 'staff');
+  const q = (path) => fetchImpl(`${env.SUPABASE_URL}/rest/v1/${path}`, { headers: { apikey: env.SUPABASE_SERVICE_ROLE_KEY, Authorization: `Bearer ${env.SUPABASE_SERVICE_ROLE_KEY}` } }).then((r) => r.ok ? r.json() : []);
+  const uid = encodeURIComponent(id);
+  if ((await q(`platform_admins?select=user_id&user_id=eq.${uid}`)).length) return true;
+  return (await q(`studio_members?select=role&user_id=eq.${uid}&role=in.(admin,staff)`)).length > 0;
 }
 
-const cors = { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type, x-cron-secret' };
+const cors = { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type, x-cron-secret, x-studio' };
 if (typeof Deno !== 'undefined') {
   Deno.serve(async (req) => {
     if (req.method === 'OPTIONS') return new Response('ok', { headers: cors });

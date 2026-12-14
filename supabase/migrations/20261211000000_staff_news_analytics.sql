@@ -266,6 +266,7 @@ revoke execute on function public.finalize_checkout(uuid, text, text) from publi
 revoke execute on function public.charge_price(text, uuid) from public, anon, authenticated;
 grant execute on function public.finalize_checkout(uuid, text, text) to service_role;
 
-insert into public.news (title, body, pinned) values
- ('Witamy w nowym kalendarzu lekcji!', 'Tu zapiszesz dziecko na lekcje i do grup, przełożysz lub odwołasz zajęcia i zapłacisz online. Zacznij od dodania ucznia w Profilu.', true);
+insert into public.news (title, body, pinned)
+select 'Witamy w nowym kalendarzu lekcji!', 'Tu zapiszesz dziecko na lekcje i do grup, przełożysz lub odwołasz zajęcia i zapłacisz online. Zacznij od dodania ucznia w Profilu.', true
+where not exists (select 1 from public.news where title = 'Witamy w nowym kalendarzu lekcji!');
 commit;

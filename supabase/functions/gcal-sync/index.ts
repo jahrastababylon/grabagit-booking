@@ -129,13 +129,13 @@ async function allowed(req, env, fetchImpl = fetch) {
   const u = await fetchImpl(`${env.SUPABASE_URL}/auth/v1/user`, { headers: { apikey: env.SUPABASE_SERVICE_ROLE_KEY, Authorization: auth } });
   if (!u.ok) return false;
   const { id } = await u.json();
-  const p = await fetchImpl(`${env.SUPABASE_URL}/rest/v1/profiles?select=role&id=eq.${encodeURIComponent(id)}`,
-    { headers: { apikey: env.SUPABASE_SERVICE_ROLE_KEY, Authorization: `Bearer ${env.SUPABASE_SERVICE_ROLE_KEY}` } });
-  const rows = p.ok ? await p.json() : [];
-  return rows[0] && rows[0].role === 'admin';
+  const q = (path) => fetchImpl(`${env.SUPABASE_URL}/rest/v1/${path}`, { headers: { apikey: env.SUPABASE_SERVICE_ROLE_KEY, Authorization: `Bearer ${env.SUPABASE_SERVICE_ROLE_KEY}` } }).then((r) => r.ok ? r.json() : []);
+  const uid = encodeURIComponent(id);
+  if ((await q(`platform_admins?select=user_id&user_id=eq.${uid}`)).length) return true;
+  return (await q(`studio_members?select=role&user_id=eq.${uid}&role=in.(admin)`)).length > 0;
 }
 
-const cors = { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type, x-cron-secret' };
+const cors = { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type, x-cron-secret, x-studio' };
 
 if (typeof Deno !== 'undefined') {
   Deno.serve(async (req) => {

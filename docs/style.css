@@ -171,7 +171,7 @@ td{padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
 h3.sec{font-size:22px;margin:34px 0 14px}
 .form{display:grid;gap:12px}
 .form label{display:grid;gap:5px;font-size:14px;font-weight:500}
-input[type=text],input[type=email],input[type=password],input[type=tel],input[type=number],input[type=date],input[type=time],input[type=search],select{width:100%;min-height:46px;font-size:16px;padding:0 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg)}
+input[type=text],input[type=email],input[type=password],input[type=tel],input[type=url],input[type=number],input[type=date],input[type=time],input[type=search],select{width:100%;min-height:46px;font-size:16px;padding:0 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg)}
 input[readonly]{color:var(--mute)}
 input[type=checkbox]{width:18px;height:18px;accent-color:var(--forest)}
 textarea{width:100%;min-height:80px;font-size:16px;line-height:1.4;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg)}
@@ -483,7 +483,7 @@ h1,h2,h3{font-weight:700;letter-spacing:-.025em}
 .ch{border-width:1px}
 .dy{border-width:1px;border-radius:12px}
 .gc{border-width:1px;border-radius:12px}
-input[type=text],input[type=email],input[type=password],input[type=tel],input[type=number],input[type=date],input[type=time],input[type=search],select,textarea{border-radius:10px;background:var(--card)}
+input[type=text],input[type=email],input[type=password],input[type=tel],input[type=url],input[type=number],input[type=date],input[type=time],input[type=search],select,textarea{border-radius:10px;background:var(--card)}
 input[type=checkbox],input[type=radio]{accent-color:var(--forest)}
 @media(max-width:760px){.sh{border-radius:18px 18px 0 0}}
 /* auth + admin login */
@@ -644,3 +644,20 @@ tr.tot td{border-top:2px solid var(--line);font-weight:600}
 .seg.mth input:checked+span{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
 .seg.mth input:focus-visible+span{outline:2px solid var(--leaf)}
 @media(max-width:600px){.loch{grid-template-columns:auto minmax(0,1fr)}.loch .btn{grid-column:span 1}.prices dd{font-size:18px}.rgrid{grid-template-columns:1fr}}
+
+/* v7: studio look — logo as an image or the first letter, settings preview */
+.logo.img{background:none;-webkit-mask:none;mask:none;aspect-ratio:auto;width:auto;max-width:180px;object-fit:contain}
+.logo.ini{-webkit-mask:none;mask:none;background:var(--acc);color:#1b1404;aspect-ratio:1;border-radius:24%;display:inline-grid;place-items:center;font-weight:800;line-height:1;font-size:20px}
+.hero .logo.img.mark{max-width:none;opacity:.22}
+.hero .logo.ini.mark{background:none;color:#fff;opacity:.12;font-size:clamp(180px,26vw,420px);border-radius:0;right:-2%;top:-14%}
+.alog .lock .logo.ini,.obh .logo.ini{color:#1b1404}
+.obh .logo.ini{height:58px;font-size:30px}
+.stlogo{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.stprev{display:flex;align-items:center;gap:10px;background:var(--b);color:#fff;border-radius:14px;padding:10px 16px;min-height:68px}
+.stprev .logo{color:#fff}
+.stlogo label.btn{cursor:pointer}
+.kv code{word-break:break-all;font-size:13px}
+input[type=color]{width:100%;height:46px;padding:4px;border-radius:10px;border:1px solid var(--line);background:var(--card);cursor:pointer}
+/* uploaded logos sit on a brand-coloured tile, so a light logo stays visible on light surfaces */
+.logo.img{background:var(--forest);border-radius:22%;padding:5px;box-sizing:border-box;aspect-ratio:1;object-fit:contain}
+.hero .logo.img,.stprev .logo.img{background:none;padding:0;border-radius:0;aspect-ratio:auto}

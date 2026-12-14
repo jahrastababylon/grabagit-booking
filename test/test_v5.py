@@ -173,12 +173,12 @@ print('\npayments recorded in the panel')
 lid = one("select id from lessons where kid_id=%s and status='booked' and not paid order by date limit 1", (kA,))
 pr = one("select price from lessons where id=%s", (lid,))
 pid = one("select record_payment(%s,%s,'transfer',%s,'Przelew 12.12')", (PA, [f'les:{lid}'], pr + 50), who=ADM)
-check('transfer recorded, lesson paid, extra goes to balance', one("select paid from lessons where id=%s", (lid,)) and one("select credit from profiles where id=%s", (PA,)) == 50
+check('transfer recorded, lesson paid, extra goes to balance', one("select paid from lessons where id=%s", (lid,)) and one("select credit from studio_members where user_id=%s", (PA,)) == 50
       and one("select method||'|'||note from payments where id=%s", (pid,)) == 'transfer|Przelew 12.12')
 raises('amount lower than items', "select record_payment(%s,%s,'cash',1)", (PA, [f'room:{b2}']), who=ADM, text='lower')
 raises('staff records a payment', "select record_payment(%s,'{}','cash',100)", (PA,), who=ST, text='admins only')
 q("select record_payment(%s,'{}','card',100,'Doładowanie')", (PA,), who=ADM)
-check('top-up without items adds to balance', one("select credit from profiles where id=%s", (PA,)) == 150)
+check('top-up without items adds to balance', one("select credit from studio_members where user_id=%s", (PA,)) == 150)
 check('old cash button still works', one("select cash_payment(%s,%s)", (PA, [f'room:{b2}']), who=ADM) is not None)
 
 print(f'\n{ok} passed, {bad} failed'); sys.exit(1 if bad else 0)

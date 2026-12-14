@@ -6,7 +6,7 @@ import { createClient } from 'npm:@supabase/supabase-js@2';
 
 const cors = {
   'Access-Control-Allow-Origin': '*',
-  'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
+  'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type, x-studio',
   'Access-Control-Allow-Methods': 'POST, OPTIONS',
 };
 const json = (body: unknown, status = 200) =>
@@ -22,7 +22,7 @@ Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: cors });
   try {
     const { keys = [], rent = false, return_url = '' } = await req.json();
-    const asUser = createClient(URL_, ANON, { global: { headers: { Authorization: req.headers.get('Authorization') ?? '' } } });
+    const asUser = createClient(URL_, ANON, { global: { headers: { Authorization: req.headers.get('Authorization') ?? '', 'x-studio': req.headers.get('x-studio') ?? '' } } });
     const { data: { user } } = await asUser.auth.getUser();
     if (!user) return json({ error: 'sign in first' }, 401);
 
@@ -36,6 +36,8 @@ Deno.serve(async (req) => {
       return json({ paid: true });
     }
 
+    const { data: st } = await admin.from('checkouts').select('studios(name)').eq('id', co.id).single();
+    const studioName = (st as any)?.studios?.name ?? 'GRAB STUDIO';
     const base = SITES.find((s) => String(return_url).startsWith(s)) ? String(return_url) : (SITES[0] ?? '');
     const session = await stripe.checkout.sessions.create({
       mode: 'payment',
@@ -49,11 +51,11 @@ Deno.serve(async (req) => {
         price_data: {
           currency: 'pln',
           unit_amount: co.total * 100,
-          product_data: { name: `GRAB A GIT · zajęcia (${co.keys.length + (co.rent ? 1 : 0)} poz.)` },
+          product_data: { name: `${studioName} · zajęcia (${co.keys.length + (co.rent ? 1 : 0)} poz.)` },
         },
       }],
-      success_url: `${base}?paid=1`,
-      cancel_url: `${base}?paid=0`,
+      success_url: `${base}${base.includes('?') ? '&' : '?'}paid=1`,
+      cancel_url: `${base}${base.includes('?') ? '&' : '?'}paid=0`,
     });
     await admin.from('checkouts').update({ stripe_session: session.id }).eq('id', co.id);
     return json({ url: session.url });

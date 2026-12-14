@@ -71,6 +71,7 @@ create trigger move_items_notify after insert on public.move_items
   for each row execute function public.notify_move();
 
 -- what the sender needs: recipient + readable details, resolved at send time
+drop function if exists public.notify_pending(int);
 create or replace function public.notify_pending(p_limit int default 200)
 returns table (id uuid, user_id uuid, email text, name text, lang text, kind text, created_at timestamptz, details jsonb)
 language sql stable security definer set search_path = public as $$
