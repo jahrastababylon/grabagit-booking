@@ -7,6 +7,7 @@
 //   SMTP_HOST, SMTP_PORT (465), SMTP_USER, SMTP_PASS – any mailbox with SMTP, e.g. Gmail with an app password
 // and:
 //   MAIL_FROM    – e.g. "GRAB STUDIO <grabagitstudio@gmail.com>"
+//   REPLY_TO     – optional, where parents' replies go, e.g. grabagitstudio@gmail.com
 //   SITE_URL     – the families' app, e.g. https://jahrastababylon.github.io/grabagit-booking/
 //   CRON_SECRET  – the same random string pg_cron sends in x-cron-secret
 // Deploy with JWT verification switched off (the function checks the caller itself).
@@ -59,7 +60,7 @@ async function sendMail(env, to, mail, fetchImpl) {
   if (env.RESEND_API_KEY) {
     const r = await fetchImpl('https://api.resend.com/emails', { method: 'POST',
       headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ from: env.MAIL_FROM, to: [to], subject: mail.subject, html: mail.html, text: mail.text }) });
+      body: JSON.stringify({ from: env.MAIL_FROM, to: [to], subject: mail.subject, html: mail.html, text: mail.text, ...(env.REPLY_TO ? { reply_to: env.REPLY_TO } : {}) }) });
     if (!r.ok) { const j = await r.json().catch(() => ({})); throw new Error('Resend: ' + (j.message || r.status)); }
     return;
   }
@@ -67,7 +68,7 @@ async function sendMail(env, to, mail, fetchImpl) {
     const { SMTPClient } = await import('https://deno.land/x/denomailer@1.6.0/mod.ts');
     const c = new SMTPClient({ connection: { hostname: env.SMTP_HOST, port: +(env.SMTP_PORT || 465), tls: true,
       auth: { username: env.SMTP_USER, password: env.SMTP_PASS } } });
-    try { await c.send({ from: env.MAIL_FROM || env.SMTP_USER, to, subject: mail.subject, content: mail.text, html: mail.html }); }
+    try { await c.send({ from: env.MAIL_FROM || env.SMTP_USER, to, subject: mail.subject, content: mail.text, html: mail.html, ...(env.REPLY_TO ? { replyTo: env.REPLY_TO } : {}) }); }
     finally { await c.close(); }
     return;
   }

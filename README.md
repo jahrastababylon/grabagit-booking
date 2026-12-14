@@ -111,7 +111,7 @@
 
 Настройка (один раз), выбрать ОДИН способ отправки:
 - **Gmail студии** (проще): в аккаунте grabagitstudio@gmail.com включить двухэтапную проверку → myaccount.google.com/apppasswords → создать «пароль приложения». Secrets функции: `SMTP_HOST=smtp.gmail.com`, `SMTP_PORT=465`, `SMTP_USER=grabagitstudio@gmail.com`, `SMTP_PASS=<пароль приложения>`, `MAIL_FROM=GRAB STUDIO <grabagitstudio@gmail.com>`. Лимит Gmail — около 500 писем в день.
-- **Resend** (лучше доходит, нужен доступ к DNS домена grabagitstudio.pl): resend.com → Domains → добавить домен и записи DNS → API Keys. Secrets: `RESEND_API_KEY`, `MAIL_FROM=GRAB STUDIO <powiadomienia@grabagitstudio.pl>`.
+- **Resend** (лучше доходит, нужен доступ к DNS домена grabagitstudio.pl): resend.com → Domains → добавить домен и записи DNS → API Keys. Secrets: `RESEND_API_KEY`, `MAIL_FROM=GRAB STUDIO <powiadomienia@grabagitstudio.pl>`, `REPLY_TO=grabagitstudio@gmail.com` (куда придут ответы родителей). Тот же ключ подходит для писем входа: Authentication → Emails → SMTP Settings → host `smtp.resend.com`, port `465`, user `resend`, password = API-ключ.
 
 Плюс `SITE_URL=https://jahrastababylon.github.io/grabagit-booking/` и тот же `CRON_SECRET`, что для Google. Функция: Supabase → Edge Functions → новая функция `notify` → вставить `supabase/functions/notify/index.ts` → выключить *Verify JWT*. Расписание (SQL Editor, нужны расширения `pg_cron` и `pg_net`):
 ```sql
