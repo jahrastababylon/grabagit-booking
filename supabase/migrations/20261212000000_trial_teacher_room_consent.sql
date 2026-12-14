@@ -229,6 +229,7 @@ drop policy if exists room_admin on public.room_bookings;
 create policy room_admin on public.room_bookings for update to authenticated using (is_admin()) with check (is_admin());
 grant select, update on public.room_bookings to authenticated;
 
+drop function if exists public.room_busy(date, date);
 create or replace function public.room_busy(p_from date, p_to date)
 returns table (id uuid, date date, start time, hours int)
 language sql stable security definer set search_path = public as $$

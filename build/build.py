@@ -7,7 +7,7 @@ css = open(f'{ROOT}/src/style.css').read().replace('__LOGO__', LOGO_B64)
 js = open(f'{ROOT}/src/app.js').read()
 
 FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Geologica:wght@400;500;600;700;800&display=swap" rel="stylesheet">'
-SEARCH = 'Aplikacja szkoły muzycznej GRAB A GIT do rezerwacji lekcji: rodzic zakłada konto, dodaje dzieci, zapisuje je na lekcje indywidualne i do grup, przekłada i odwołuje zajęcia, płaci za lekcję lub miesiąc z góry. Głęboka leśna zieleń, logo ręki trzymającej gitarę, karty, kalendarz miesiąca z kropkami.'
+SEARCH = 'Aplikacja studia muzyki i plastyki GRAB STUDIO do rezerwacji lekcji: rodzic zakłada konto, dodaje dzieci, zapisuje je na lekcje indywidualne i do grup, przekłada i odwołuje zajęcia, płaci za lekcję lub miesiąc z góry. Głęboka leśna zieleń, logo ręki trzymającej gitarę, karty, kalendarz miesiąca z kropkami.'
 
 def page(mode, title, body_scripts, inline_css=None):
     style = f'<style>\n{inline_css}\n</style>' if inline_css else '<link rel="stylesheet" href="style.css">'
@@ -41,9 +41,9 @@ shutil.copy('/home/claude/node_modules/@supabase/supabase-js/dist/umd/supabase.j
 if not os.path.exists(f'{W}/config.js'):
     open(f'{W}/config.js', 'w').write(open(f'{ROOT}/src/config.js').read())
 scripts = lambda mode: f'<script>window.GAG_MODE="{mode}"</script>\n<script src="config.js"></script>\n<script src="vendor/supabase.js"></script>\n<script src="app.js"></script>'
-open(f'{W}/index.html', 'w').write(page('parent', 'GRAB A GIT · Kalendarz lekcji', scripts('parent')))
-open(f'{W}/admin.html', 'w').write(page('admin', 'GRAB A GIT · Panel studia', scripts('admin')))
-open(f'{W}/404.html', 'w').write('<!DOCTYPE html><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=./"><title>GRAB A GIT</title>')
+open(f'{W}/index.html', 'w').write(page('parent', 'GRAB STUDIO · Kalendarz lekcji', scripts('parent')))
+open(f'{W}/admin.html', 'w').write(page('admin', 'GRAB STUDIO · Panel studia', scripts('admin')))
+open(f'{W}/404.html', 'w').write('<!DOCTYPE html><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=./"><title>GRAB STUDIO</title>')
 open(f'{W}/.nojekyll', 'w').write('')
 # favicon: white mark on forest
 src = Image.open(f'{ROOT}/assets/logo-white.png').convert('RGBA')
@@ -56,5 +56,5 @@ shutil.copy(f'{ROOT}/assets/email-logo.png', f'{W}/email-logo.png')
 
 # ---- single-file demo (no backend, #admin for the panel) ----
 os.makedirs(f'{ROOT}/dist', exist_ok=True)
-open(f'{ROOT}/dist/demo.html', 'w').write(page('', 'Kalendarz GRAB A GIT', f'<script>\n{js}\n</script>', inline_css=css))
+open(f'{ROOT}/dist/demo.html', 'w').write(page('', 'Kalendarz GRAB STUDIO', f'<script>\n{js}\n</script>', inline_css=css))
 print('built web/ and dist/demo.html')

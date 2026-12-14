@@ -501,6 +501,7 @@ drop policy if exists room_admin on public.room_bookings;
 create policy room_admin on public.room_bookings for update to authenticated using (is_admin()) with check (is_admin());
 grant select, update on public.room_bookings to authenticated;
 
+drop function if exists public.room_busy(date, date);
 create or replace function public.room_busy(p_from date, p_to date)
 returns table (id uuid, date date, start time, hours int)
 language sql stable security definer set search_path = public as $$
@@ -696,5 +697,677 @@ begin
 end $$;
 revoke execute on function public.teacher_data(date, date) from public, anon;
 grant execute on function public.teacher_data(date, date) to authenticated;
+
+commit;
+
+-- GRAB STUDIO · v5
+-- addresses & rooms, subjects (music + art), lesson series with "this / this and following",
+-- move requests that the other side confirms, rooms per lesson, teacher hours per address,
+-- teacher pay %, payments recorded by the studio, paper consents per student, Google Calendar blocks.
+begin;
+
+create or replace function public.mins(t time) returns int language sql immutable as $$
+  select (extract(hour from t) * 60 + extract(minute from t))::int $$;
+
+-- ---------------------------------------------------------------- subjects
+create table if not exists public.subjects (
+  id text primary key check (id ~ '^[a-z0-9_-]{2,30}$'),
+  name_pl text not null, name_en text not null default '', name_uk text not null default '',
+  kind text not null default 'music' check (kind in ('music','art','other')),
+  sort int not null default 0, active boolean not null default true
+);
+insert into public.subjects (id, name_pl, name_en, name_uk, kind, sort) values
+  ('piano','Pianino','Piano','Фортепіано','music',1), ('violin','Skrzypce','Violin','Скрипка','music',2),
+  ('guitar','Gitara','Guitar','Гітара','music',3), ('ukulele','Ukulele','Ukulele','Укулеле','music',4),
+  ('drums','Perkusja','Drums','Барабани','music',5), ('vocal','Wokal','Voice','Вокал','music',6)
+on conflict (id) do nothing;
+insert into public.subjects (id, name_pl, name_en, name_uk, kind, sort, active) values
+  ('drawing','Rysunek i malarstwo','Drawing & painting','Малювання і живопис','art',20,false)
+on conflict (id) do nothing;
+alter table public.subjects enable row level security;
+drop policy if exists subjects_read on public.subjects;
+create policy subjects_read on public.subjects for select using (true);
+drop policy if exists subjects_admin on public.subjects;
+create policy subjects_admin on public.subjects for all to authenticated using (is_admin()) with check (is_admin());
+
+-- ---------------------------------------------------------------- addresses & rooms
+create table if not exists public.locations (
+  id uuid primary key default gen_random_uuid(),
+  name text not null, address text not null default '',
+  sort int not null default 0, active boolean not null default true
+);
+create table if not exists public.rooms (
+  id uuid primary key default gen_random_uuid(),
+  location_id uuid not null references public.locations(id),
+  name text not null,
+  color text not null default '#56607a',
+  description text not null default '',
+  photos text[] not null default '{}',
+  rehearsal boolean not null default false,       -- can be rented as a rehearsal room
+  price_small int not null default 30 check (price_small >= 0),   -- per hour, 1–2 people
+  price_group int not null default 50 check (price_group >= 0),   -- per hour, band / 3+ people
+  capacity int not null default 6 check (capacity > 0),
+  sort int not null default 0, active boolean not null default true
+);
+insert into public.locations (id, name, address, sort) values
+  ('a0000000-0000-4000-8000-000000000001','Friedleina','ul. Friedleina 3/1a, 30-009 Kraków',1),
+  ('a0000000-0000-4000-8000-000000000002','Św. Gertrudy','ul. Św. Gertrudy 19/9, Kraków',2)
+on conflict (id) do nothing;
+insert into public.rooms (id, location_id, name, color, rehearsal, sort) values
+  ('b1000000-0000-4000-8000-000000000001','a0000000-0000-4000-8000-000000000001','Sala 1','#2e7d5b',false,1),
+  ('b1000000-0000-4000-8000-000000000002','a0000000-0000-4000-8000-000000000001','Sala prób','#c2552d',true,2),
+  ('b1000000-0000-4000-8000-000000000003','a0000000-0000-4000-8000-000000000002','Sala 1','#3a62b8',false,1)
+on conflict (id) do nothing;
+alter table public.locations enable row level security;
+alter table public.rooms enable row level security;
+drop policy if exists locations_read on public.locations;
+create policy locations_read on public.locations for select using (true);
+drop policy if exists locations_admin on public.locations;
+create policy locations_admin on public.locations for all to authenticated using (is_admin()) with check (is_admin());
+drop policy if exists rooms_read on public.rooms;
+create policy rooms_read on public.rooms for select using (true);
+drop policy if exists rooms_admin on public.rooms;
+create policy rooms_admin on public.rooms for all to authenticated using (is_admin()) with check (is_admin());
+
+-- photos of rooms: public bucket, only admins upload (skipped where Storage is absent)
+do $do$ begin
+  if exists (select 1 from information_schema.tables where table_schema = 'storage' and table_name = 'buckets') then
+    insert into storage.buckets (id, name, public) values ('rooms', 'rooms', true) on conflict (id) do nothing;
+    drop policy if exists "rooms photos insert" on storage.objects;
+    create policy "rooms photos insert" on storage.objects for insert to authenticated with check (bucket_id = 'rooms' and public.is_admin());
+    drop policy if exists "rooms photos update" on storage.objects;
+    create policy "rooms photos update" on storage.objects for update to authenticated using (bucket_id = 'rooms' and public.is_admin());
+    drop policy if exists "rooms photos delete" on storage.objects;
+    create policy "rooms photos delete" on storage.objects for delete to authenticated using (bucket_id = 'rooms' and public.is_admin());
+  end if;
+end $do$;
+
+-- ---------------------------------------------------------------- teachers: hours per address, pay
+alter table public.teachers add column if not exists loc_hours jsonb not null default '{}';   -- {"<location id>": {"1":[14,20]}}
+update public.teachers set loc_hours = jsonb_build_object('a0000000-0000-4000-8000-000000000001', hours)
+ where loc_hours = '{}'::jsonb and hours <> '{}'::jsonb;
+
+create table if not exists public.teacher_pay (
+  teacher_id uuid primary key references public.teachers(id) on delete cascade,
+  pay_indiv numeric(5,2) not null default 0 check (pay_indiv between 0 and 100),
+  pay_group numeric(5,2) not null default 0 check (pay_group between 0 and 100)
+);
+alter table public.teacher_pay enable row level security;
+drop policy if exists teacher_pay_admin on public.teacher_pay;
+create policy teacher_pay_admin on public.teacher_pay for all to authenticated using (is_admin()) with check (is_admin());
+
+-- Google calendar ids per room / teacher (admin only)
+create table if not exists public.gcal_calendars (
+  entity text not null check (entity in ('room','teacher')),
+  entity_id uuid not null,
+  calendar_id text not null,
+  primary key (entity, entity_id)
+);
+alter table public.gcal_calendars enable row level security;
+drop policy if exists gcal_calendars_admin on public.gcal_calendars;
+create policy gcal_calendars_admin on public.gcal_calendars for all to authenticated using (is_admin()) with check (is_admin());
+
+-- busy time that comes from Google Calendar
+create table if not exists public.gcal_blocks (
+  id uuid primary key default gen_random_uuid(),
+  calendar_id text not null,
+  event_id text not null,
+  room_id uuid references public.rooms(id) on delete cascade,
+  teacher_id uuid references public.teachers(id) on delete cascade,
+  starts_at timestamptz not null,
+  ends_at timestamptz not null,
+  title text not null default '',
+  unique (calendar_id, event_id)
+);
+alter table public.gcal_blocks enable row level security;
+drop policy if exists gcal_blocks_read on public.gcal_blocks;
+create policy gcal_blocks_read on public.gcal_blocks for select to authenticated
+  using (is_staff() or (my_teacher() is not null and teacher_id = my_teacher()));
+
+-- ---------------------------------------------------------------- lessons, groups, room bookings
+alter table public.lessons add column if not exists room_id uuid references public.rooms(id);
+alter table public.lessons add column if not exists series_id uuid;
+create index if not exists lessons_series on public.lessons (series_id, date);
+create index if not exists lessons_room on public.lessons (room_id, date);
+alter table public.groups add column if not exists room_id uuid references public.rooms(id);
+alter table public.room_bookings add column if not exists room_id uuid references public.rooms(id);
+alter table public.room_bookings add column if not exists people int not null default 1;
+update public.room_bookings set room_id = 'b1000000-0000-4000-8000-000000000002' where room_id is null;
+
+-- paper documents per student — only the admin ticks them
+alter table public.kids add column if not exists doc_regulamin boolean not null default false;
+alter table public.kids add column if not exists doc_image boolean not null default false;
+create or replace function public.protect_kid_docs() returns trigger language plpgsql security definer set search_path = public as $$
+begin
+  if auth.uid() is not null and not is_admin() then
+    if tg_op = 'INSERT' then new.doc_regulamin := false; new.doc_image := false;
+    else new.doc_regulamin := old.doc_regulamin; new.doc_image := old.doc_image; end if;
+  end if;
+  return new;
+end $$;
+drop trigger if exists kids_protect_docs on public.kids;
+create trigger kids_protect_docs before insert or update on public.kids for each row execute function public.protect_kid_docs();
+
+-- payments recorded by hand: more methods + a note
+alter table public.payments drop constraint if exists payments_method_check;
+alter table public.payments add constraint payments_method_check check (method in ('stripe','stripe_test','cash','transfer','card','other'));
+alter table public.payments add column if not exists note text not null default '';
+
+-- ---------------------------------------------------------------- move requests
+create table if not exists public.move_requests (
+  id uuid primary key default gen_random_uuid(),
+  lesson_id uuid not null references public.lessons(id) on delete cascade,
+  scope text not null check (scope in ('one','following')),
+  by_role text not null check (by_role in ('parent','studio')),
+  requested_by uuid default auth.uid(),
+  note text not null default '',
+  status text not null default 'pending' check (status in ('pending','accepted','declined','withdrawn','void')),
+  created_at timestamptz not null default now(),
+  decided_by uuid, decided_at timestamptz, answer text not null default ''
+);
+create table if not exists public.move_items (
+  request_id uuid not null references public.move_requests(id) on delete cascade,
+  lesson_id uuid not null references public.lessons(id) on delete cascade,
+  old_date date not null, old_start time not null, old_room uuid, old_teacher uuid not null,
+  new_date date not null, new_start time not null, new_room uuid, new_teacher uuid not null,
+  primary key (request_id, lesson_id)
+);
+create index if not exists move_items_date on public.move_items (new_date);
+alter table public.move_requests enable row level security;
+alter table public.move_items enable row level security;
+create or replace function public.can_see_lesson(p_lesson uuid) returns boolean language sql stable security definer set search_path = public as $$
+  select exists (select 1 from lessons l where l.id = p_lesson
+    and (owns_kid(l.kid_id) or is_staff() or (my_teacher() is not null and l.teacher_id = my_teacher()))) $$;
+drop policy if exists move_requests_read on public.move_requests;
+create policy move_requests_read on public.move_requests for select to authenticated using (can_see_lesson(lesson_id));
+drop policy if exists move_items_read on public.move_items;
+create policy move_items_read on public.move_items for select to authenticated using (can_see_lesson(lesson_id)
+  or (my_teacher() is not null and new_teacher = my_teacher()));
+
+-- ---------------------------------------------------------------- availability
+drop function if exists public.group_sessions_on(date) cascade;
+create function public.group_sessions_on(d date)
+returns table (session_id text, group_id uuid, teacher_id uuid, start time, dur int, room_id uuid)
+language sql stable security definer set search_path = public as $$
+  select g.id::text || '@' || to_char(d,'YYYY-MM-DD'), g.id, g.teacher_id,
+         coalesce(o.start, (x->>'start')::time), g.dur, g.room_id
+  from groups g
+  cross join lateral jsonb_array_elements(g.days) x
+  left join session_overrides o on o.session_id = g.id::text || '@' || to_char(d,'YYYY-MM-DD')
+  where g.active and (x->>'dow')::int = extract(dow from d)::int
+    and not coalesce(o.cancelled, false) and coalesce(o.date, d) = d
+  union all
+  select o.session_id, g.id, g.teacher_id, o.start, g.dur, g.room_id
+  from session_overrides o
+  join groups g on g.id::text = split_part(o.session_id, '@', 1)
+  where g.active and o.date = d and not o.cancelled
+    and split_part(o.session_id, '@', 2) <> to_char(d,'YYYY-MM-DD');
+$$;
+
+-- which address the teacher works at for this time (null = not working)
+create or replace function public.teacher_loc(p_teacher uuid, d date, s int, e int)
+returns uuid language sql stable security definer set search_path = public as $$
+  select x.key::uuid from teachers t
+  cross join lateral jsonb_each(t.loc_hours) x
+  join locations lo on lo.id::text = x.key and lo.active
+  where t.id = p_teacher and t.active
+    and jsonb_typeof(x.value -> extract(dow from d)::int::text) = 'array'
+    and s >= ((x.value -> extract(dow from d)::int::text) ->> 0)::numeric * 60
+    and e <= ((x.value -> extract(dow from d)::int::text) ->> 1)::numeric * 60
+  order by lo.sort limit 1 $$;
+
+create or replace function public.blocked(p_room uuid, p_teacher uuid, d date, p_start time, p_dur int)
+returns boolean language sql stable security definer set search_path = public as $$
+  select exists (select 1 from gcal_blocks b
+    where ((p_room is not null and b.room_id = p_room) or (p_teacher is not null and b.teacher_id = p_teacher))
+      and b.starts_at < ((d + p_start) + make_interval(mins => p_dur)) at time zone 'Europe/Warsaw'
+      and b.ends_at > (d + p_start) at time zone 'Europe/Warsaw') $$;
+
+-- teacher + student free (p_ex: lessons that are being moved together)
+create or replace function public.slot_ok(p_teacher uuid, p_kid uuid, d date, p_start time, p_dur int, p_ex uuid[] default '{}')
+returns boolean language plpgsql stable security definer set search_path = public as $$
+declare s int := mins(p_start); e int := s + p_dur;
+begin
+  if teacher_loc(p_teacher, d, s, e) is null then return false; end if;
+  if exists (select 1 from lessons l where l.date = d and l.status <> 'cancelled' and not (l.id = any(p_ex))
+             and (l.teacher_id = p_teacher or l.kid_id = p_kid)
+             and s < mins(l.start) + l.dur and mins(l.start) < e) then return false; end if;
+  if exists (select 1 from group_sessions_on(d) gs
+             where (gs.teacher_id = p_teacher
+                    or exists (select 1 from enrollments en where en.group_id = gs.group_id and en.kid_id = p_kid
+                               and en.from_month <= month_of(d) and (en.to_month is null or en.to_month >= month_of(d)) and en.since <= d))
+               and s < mins(gs.start) + gs.dur and mins(gs.start) < e) then return false; end if;
+  if exists (select 1 from move_items mi join move_requests mr on mr.id = mi.request_id and mr.status = 'pending'
+             join lessons l on l.id = mi.lesson_id
+             where mi.new_date = d and not (mi.lesson_id = any(p_ex)) and (mi.new_teacher = p_teacher or l.kid_id = p_kid)
+               and s < mins(mi.new_start) + l.dur and mins(mi.new_start) < e) then return false; end if;
+  if blocked(null, p_teacher, d, p_start, p_dur) then return false; end if;
+  return true;
+end $$;
+create or replace function public.slot_free(p_teacher uuid, p_kid uuid, d date, p_start time, p_dur int, p_exclude uuid default null)
+returns boolean language sql stable security definer set search_path = public as $$
+  select slot_ok(p_teacher, p_kid, d, p_start, p_dur, case when p_exclude is null then '{}'::uuid[] else array[p_exclude] end) $$;
+
+create or replace function public.room_ok(p_room uuid, d date, p_start time, p_dur int, p_ex uuid[] default '{}', p_ex_booking uuid default null)
+returns boolean language plpgsql stable security definer set search_path = public as $$
+declare s int := mins(p_start); e int := s + p_dur;
+begin
+  if p_room is null then return true; end if;
+  if not exists (select 1 from rooms where id = p_room and active) then return false; end if;
+  if exists (select 1 from lessons l where l.room_id = p_room and l.date = d and l.status <> 'cancelled' and not (l.id = any(p_ex))
+             and s < mins(l.start) + l.dur and mins(l.start) < e) then return false; end if;
+  if exists (select 1 from group_sessions_on(d) gs where gs.room_id = p_room
+             and s < mins(gs.start) + gs.dur and mins(gs.start) < e) then return false; end if;
+  if exists (select 1 from room_bookings r where r.room_id = p_room and r.date = d and r.status <> 'cancelled'
+             and r.id is distinct from p_ex_booking and s < mins(r.start) + r.hours * 60 and mins(r.start) < e) then return false; end if;
+  if exists (select 1 from move_items mi join move_requests mr on mr.id = mi.request_id and mr.status = 'pending'
+             join lessons l on l.id = mi.lesson_id
+             where mi.new_room = p_room and mi.new_date = d and not (mi.lesson_id = any(p_ex))
+               and s < mins(mi.new_start) + l.dur and mins(mi.new_start) < e) then return false; end if;
+  if blocked(p_room, null, d, p_start, p_dur) then return false; end if;
+  return true;
+end $$;
+
+-- first free room at the address (lesson rooms before rehearsal rooms); null when the address has no rooms
+create or replace function public.pick_room(p_loc uuid, d date, p_start time, p_dur int, p_ex uuid[] default '{}')
+returns uuid language plpgsql stable security definer set search_path = public as $$
+declare r uuid;
+begin
+  if not exists (select 1 from rooms where location_id = p_loc and active) then return null; end if;
+  select id into r from rooms where location_id = p_loc and active and room_ok(id, d, p_start, p_dur, p_ex)
+   order by rehearsal, sort, name limit 1;
+  if r is null then raise exception 'no free room'; end if;
+  return r;
+end $$;
+
+-- give existing future lessons a room where one is free
+do $do$ declare l record; r uuid; loc uuid;
+begin
+  for l in select * from lessons where room_id is null and status <> 'cancelled' and date >= current_date order by date, start loop
+    loc := teacher_loc(l.teacher_id, l.date, mins(l.start), mins(l.start) + l.dur);
+    if loc is null then loc := 'a0000000-0000-4000-8000-000000000001'; end if;
+    select id into r from rooms where location_id = loc and active and not rehearsal and room_ok(id, l.date, l.start, l.dur, array[l.id])
+     order by sort limit 1;
+    if r is not null then update lessons set room_id = r where id = l.id; end if;
+  end loop;
+end $do$;
+
+-- ---------------------------------------------------------------- booking
+drop function if exists public.book_lessons(uuid, uuid, text, int, time, date[]);
+drop function if exists public.book_lessons(uuid, uuid, text, int, time, date[], boolean);
+drop function if exists public.book_lessons(uuid, uuid, text, int, time, date[], boolean, uuid);
+create function public.book_lessons(p_kid uuid, p_teacher uuid, p_instrument text, p_dur int, p_start time, p_dates date[],
+                                    p_trial boolean default false, p_room uuid default null)
+returns json language plpgsql security definer set search_path = public as $$
+declare d date; made int := 0; skipped int := 0; v_price int; adm boolean := is_staff(); trial_left boolean := false;
+        sid uuid := gen_random_uuid(); loc uuid; room uuid; s int := mins(p_start);
+begin
+  if not (adm or owns_kid(p_kid)) then raise exception 'not your child'; end if;
+  if not exists (select 1 from teachers where id = p_teacher and active and p_instrument = any(instr)) then
+    raise exception 'teacher does not teach this instrument'; end if;
+  if p_room is not null and not adm then raise exception 'only the studio picks rooms'; end if;
+  select (price ->> p_dur::text)::int into v_price from settings where id = 1;
+  if v_price is null then raise exception 'no price for % min', p_dur; end if;
+  if array_length(p_dates, 1) > 40 then raise exception 'too many dates'; end if;
+  if p_trial then
+    if not (select trial_enabled from settings where id = 1) then raise exception 'trial lessons are switched off'; end if;
+    if exists (select 1 from lessons where kid_id = p_kid and status <> 'cancelled') then raise exception 'trial only for a new student'; end if;
+    trial_left := true;
+  end if;
+  perform pg_advisory_xact_lock(7001);
+  foreach d in array p_dates loop
+    room := null; loc := teacher_loc(p_teacher, d, s, s + p_dur);
+    if loc is not null and not slot_ok(p_teacher, p_kid, d, p_start, p_dur) then loc := null; end if;
+    if loc is not null then
+      if p_room is not null then
+        if exists (select 1 from rooms where id = p_room and location_id = loc) and room_ok(p_room, d, p_start, p_dur) then room := p_room; else loc := null; end if;
+      else
+        begin room := pick_room(loc, d, p_start, p_dur); exception when others then loc := null; end;
+      end if;
+    end if;
+    if loc is null or (not adm and (d + p_start) < local_now() + interval '1 hour') or (adm and (d + p_start) < local_now()) then
+      skipped := skipped + 1;
+    else
+      insert into lessons (kid_id, teacher_id, instrument, date, start, dur, price, trial, paid, room_id, series_id)
+      values (p_kid, p_teacher, p_instrument, d, p_start, p_dur,
+              case when trial_left then 0 else v_price end, trial_left, trial_left, room, sid);
+      trial_left := false; made := made + 1;
+    end if;
+  end loop;
+  return json_build_object('made', made, 'skipped', skipped, 'series', sid);
+end $$;
+
+-- direct moves are gone: every change of time goes through a request the other side confirms
+drop function if exists public.move_lesson(uuid, date, time, uuid);
+
+create or replace function public.void_requests(p_lessons uuid[]) returns void language sql security definer set search_path = public as $$
+  update move_requests set status = 'void', decided_at = now()
+   where status = 'pending' and id in (select request_id from move_items where lesson_id = any(p_lessons)) $$;
+
+create or replace function public.request_move(p_lesson uuid, p_scope text, p_date date, p_start time,
+       p_room uuid default null, p_teacher uuid default null, p_note text default null, p_now boolean default false)
+returns json language plpgsql security definer set search_path = public as $$
+declare l lessons; x lessons; adm boolean := is_staff(); ch int; delta int; ids uuid[]; rid uuid; nd date; nt uuid; nr uuid; loc uuid;
+        n int := 0; direct boolean;
+begin
+  select * into l from lessons where id = p_lesson for update;
+  if l is null or not (adm or owns_kid(l.kid_id)) then raise exception 'not found'; end if;
+  if l.status <> 'booked' then raise exception 'lesson is not active'; end if;
+  if p_scope not in ('one','following') then raise exception 'bad scope'; end if;
+  if (p_room is not null or p_now) and not adm then raise exception 'studio only'; end if;
+  if p_now and not is_admin() then raise exception 'admins only'; end if;
+  select cancel_h into ch from settings where id = 1;
+  if not adm and (l.date + l.start) < local_now() + make_interval(hours => ch) then raise exception 'too late to move'; end if;
+  nt := coalesce(p_teacher, l.teacher_id);
+  if not exists (select 1 from teachers where id = nt and active and l.instrument = any(instr)) then raise exception 'wrong teacher'; end if;
+  delta := p_date - l.date;
+  select array_agg(id order by date) into ids from lessons
+   where status = 'booked' and (id = l.id or (p_scope = 'following' and l.series_id is not null and series_id = l.series_id and date >= l.date));
+  perform pg_advisory_xact_lock(7001);
+  perform void_requests(ids);
+  -- only the room changes, same address, studio side: no confirmation needed
+  direct := p_now or (adm and delta = 0 and p_start = l.start and nt = l.teacher_id);
+  if not direct then
+    insert into move_requests (lesson_id, scope, by_role, note) values (l.id, p_scope, case when adm then 'studio' else 'parent' end, left(btrim(coalesce(p_note,'')), 500))
+    returning id into rid;
+  end if;
+  for x in select * from lessons where id = any(ids) order by date loop
+    nd := x.date + delta;
+    if (nd + p_start) < local_now() + (case when adm then interval '0' else interval '1 hour' end) then raise exception 'new time is in the past: %', nd; end if;
+    if not slot_ok(nt, x.kid_id, nd, p_start, x.dur, ids) then raise exception 'slot taken: %', nd; end if;
+    loc := teacher_loc(nt, nd, mins(p_start), mins(p_start) + x.dur);
+    if p_room is not null then
+      if not exists (select 1 from rooms where id = p_room and location_id = loc) then raise exception 'room is at another address: %', nd; end if;
+      if not room_ok(p_room, nd, p_start, x.dur, ids) then raise exception 'room taken: %', nd; end if;
+      nr := p_room;
+    elsif x.room_id is not null and exists (select 1 from rooms where id = x.room_id and location_id = loc) and room_ok(x.room_id, nd, p_start, x.dur, ids) then
+      nr := x.room_id;
+    else
+      begin nr := pick_room(loc, nd, p_start, x.dur, ids); exception when others then raise exception 'no free room: %', nd; end;
+    end if;
+    if direct then
+      update lessons set date = nd, start = p_start, room_id = nr, teacher_id = nt where id = x.id;
+    else
+      insert into move_items (request_id, lesson_id, old_date, old_start, old_room, old_teacher, new_date, new_start, new_room, new_teacher)
+      values (rid, x.id, x.date, x.start, x.room_id, x.teacher_id, nd, p_start, nr, nt);
+    end if;
+    n := n + 1;
+  end loop;
+  return json_build_object('request', rid, 'applied', direct, 'count', n);
+end $$;
+
+create or replace function public.decide_move(p_request uuid, p_accept boolean, p_answer text default null)
+returns text language plpgsql security definer set search_path = public as $$
+declare r move_requests; l lessons; it move_items; ids uuid[]; mine boolean; can boolean;
+begin
+  select * into r from move_requests where id = p_request for update;
+  if r is null or not can_see_lesson(r.lesson_id) then raise exception 'not found'; end if;
+  if r.status <> 'pending' then raise exception 'request is closed'; end if;
+  select * into l from lessons where id = r.lesson_id;
+  mine := r.requested_by = auth.uid();
+  can := case when r.by_role = 'parent' then is_staff() or (my_teacher() is not null and (l.teacher_id = my_teacher()
+                    or exists (select 1 from move_items where request_id = r.id and new_teacher = my_teacher())))
+              else owns_kid(l.kid_id) end;
+  if not p_accept then
+    if not (can or mine) then raise exception 'not allowed'; end if;
+    update move_requests set status = case when mine and not can then 'withdrawn' else 'declined' end,
+           decided_by = auth.uid(), decided_at = now(), answer = left(btrim(coalesce(p_answer,'')), 500) where id = r.id;
+    return 'declined';
+  end if;
+  if not can then raise exception 'not allowed'; end if;
+  perform pg_advisory_xact_lock(7001);
+  select array_agg(lesson_id) into ids from move_items where request_id = r.id;
+  update move_requests set status = 'void' where id = r.id;   -- release the hold while re-checking
+  for it in select * from move_items where request_id = r.id loop
+    select * into l from lessons where id = it.lesson_id;
+    if l.status <> 'booked' then continue; end if;
+    if (it.new_date + it.new_start) < local_now() then raise exception 'new time is in the past: %', it.new_date; end if;
+    if not slot_ok(it.new_teacher, l.kid_id, it.new_date, it.new_start, l.dur, ids)
+       or not room_ok(it.new_room, it.new_date, it.new_start, l.dur, ids) then raise exception 'slot taken: %', it.new_date; end if;
+    update lessons set date = it.new_date, start = it.new_start, room_id = it.new_room, teacher_id = it.new_teacher where id = it.lesson_id;
+  end loop;
+  update move_requests set status = 'accepted', decided_by = auth.uid(), decided_at = now(),
+         answer = left(btrim(coalesce(p_answer,'')), 500) where id = r.id;
+  return 'accepted';
+end $$;
+
+-- cancel one lesson or this and the following ones of the series
+drop function if exists public.cancel_lesson(uuid);
+drop function if exists public.cancel_lesson(uuid, text);
+drop function if exists public.cancel_lesson(uuid, text, text);
+create function public.cancel_lesson(p_id uuid, p_note text default null, p_scope text default 'one')
+returns text language plpgsql security definer set search_path = public as $$
+declare l lessons; x lessons; adm boolean := is_staff(); ch int; pid uuid; res text := 'cancelled'; ids uuid[];
+        msg text := left(btrim(coalesce(p_note, '')), 500);
+begin
+  select * into l from lessons where id = p_id for update;
+  if l is null or not (adm or owns_kid(l.kid_id)) then raise exception 'not found'; end if;
+  if l.status <> 'booked' then raise exception 'lesson is not active'; end if;
+  select cancel_h into ch from settings where id = 1;
+  select parent_id into pid from kids where id = l.kid_id;
+  select array_agg(id) into ids from lessons
+   where status = 'booked' and (id = l.id or (coalesce(p_scope,'one') = 'following' and l.series_id is not null and series_id = l.series_id and date >= l.date));
+  perform void_requests(ids);
+  for x in select * from lessons where id = any(ids) order by date for update loop
+    if adm or (x.date + x.start) >= local_now() + make_interval(hours => ch) then
+      update lessons set status = 'cancelled', paid = false where id = x.id;
+      if x.paid and x.price > 0 then
+        perform set_config('gag.internal', '1', true);
+        update profiles set credit = credit + x.price where id = pid;
+      end if;
+    else
+      update lessons set status = 'late' where id = x.id;   -- still payable, per studio rules
+      if x.id = l.id then res := 'late'; end if;
+    end if;
+    update lessons set cancel_note = msg, cancelled_by = case when adm then 'studio' else 'parent' end, cancelled_at = now() where id = x.id;
+  end loop;
+  return res;
+end $$;
+
+-- ---------------------------------------------------------------- rehearsal rooms
+drop function if exists public.book_room(date, time, int, text, text);
+create or replace function public.book_room(p_room uuid, p_date date, p_start time, p_hours int, p_people int, p_band text)
+returns uuid language plpgsql security definer set search_path = public as $$
+declare st settings; rm rooms; s int := mins(p_start); e int; nid uuid;
+begin
+  if auth.uid() is null then raise exception 'sign in first'; end if;
+  select * into st from settings where id = 1;
+  select * into rm from rooms where id = p_room and active and rehearsal;
+  if rm is null then raise exception 'room not available'; end if;
+  if p_hours not between 1 and 4 then raise exception 'bad length'; end if;
+  if coalesce(p_people, 0) < 1 or p_people > rm.capacity then raise exception 'too many people'; end if;
+  e := s + p_hours * 60;
+  if s < st.room_open * 60 or e > st.room_close * 60 then raise exception 'outside opening hours'; end if;
+  if (p_date + p_start) < local_now() then raise exception 'time is in the past'; end if;
+  perform pg_advisory_xact_lock(7001);
+  if not room_ok(p_room, p_date, p_start, p_hours * 60) then raise exception 'slot taken'; end if;
+  insert into room_bookings (user_id, date, start, hours, price, promo, band, room_id, people)
+  values (auth.uid(), p_date, p_start, p_hours, p_hours * case when p_people <= 2 then rm.price_small else rm.price_group end,
+          false, left(coalesce(p_band, ''), 80), p_room, p_people)
+  returning id into nid;
+  return nid;
+end $$;
+
+drop function if exists public.room_busy(date, date);
+create function public.room_busy(p_from date, p_to date)
+returns table (room_id uuid, date date, start time, dur int)
+language sql stable security definer set search_path = public as $$
+  select x.room_id, x.date, x.start, x.dur from (
+    select r.room_id, r.date, r.start, r.hours * 60 as dur from room_bookings r where r.status <> 'cancelled' and r.date between p_from and p_to
+    union all select l.room_id, l.date, l.start, l.dur from lessons l where l.room_id is not null and l.status <> 'cancelled' and l.date between p_from and p_to
+    union all select gs.room_id, d::date, gs.start, gs.dur from generate_series(p_from, p_to, interval '1 day') d
+      cross join lateral group_sessions_on(d::date) gs where gs.room_id is not null
+    union all select mi.new_room, mi.new_date, mi.new_start, l.dur from move_items mi join move_requests mr on mr.id = mi.request_id and mr.status = 'pending'
+      join lessons l on l.id = mi.lesson_id where mi.new_room is not null and mi.new_date between p_from and p_to
+    union all select b.room_id, (b.starts_at at time zone 'Europe/Warsaw')::date, (b.starts_at at time zone 'Europe/Warsaw')::time,
+      greatest(1, least(1440, (extract(epoch from b.ends_at - b.starts_at) / 60)::int))
+      from gcal_blocks b where b.room_id is not null and (b.starts_at at time zone 'Europe/Warsaw')::date between p_from and p_to
+  ) x where auth.uid() is not null;
+$$;
+
+-- teacher, student-side busy times: lessons, pending moves and Google blocks (no names)
+drop function if exists public.busy_slots(date, date);
+create function public.busy_slots(p_from date, p_to date)
+returns table (id uuid, teacher_id uuid, date date, start time, dur int, room_id uuid)
+language sql stable security definer set search_path = public as $$
+  select x.* from (
+    select l.id, l.teacher_id, l.date, l.start, l.dur, l.room_id from lessons l where l.status <> 'cancelled' and l.date between p_from and p_to
+    union all select mi.lesson_id, mi.new_teacher, mi.new_date, mi.new_start, l.dur, mi.new_room from move_items mi
+      join move_requests mr on mr.id = mi.request_id and mr.status = 'pending' join lessons l on l.id = mi.lesson_id
+      where mi.new_date between p_from and p_to
+    union all select null::uuid, b.teacher_id, (b.starts_at at time zone 'Europe/Warsaw')::date, (b.starts_at at time zone 'Europe/Warsaw')::time,
+      greatest(1, least(1440, (extract(epoch from b.ends_at - b.starts_at) / 60)::int)), null::uuid
+      from gcal_blocks b where b.teacher_id is not null and (b.starts_at at time zone 'Europe/Warsaw')::date between p_from and p_to
+  ) x where auth.uid() is not null;
+$$;
+
+-- ---------------------------------------------------------------- payments recorded in the panel
+create or replace function public.record_payment(p_parent uuid, p_keys text[], p_method text, p_amount int default null,
+                                                 p_note text default null, p_date date default null)
+returns uuid language plpgsql security definer set search_path = public as $$
+declare k text; sub int := 0; pay_id uuid; amt int;
+begin
+  if not is_admin() then raise exception 'admins only'; end if;
+  if p_method not in ('cash','transfer','card','other') then raise exception 'bad method'; end if;
+  if not exists (select 1 from profiles where id = p_parent) then raise exception 'not found'; end if;
+  foreach k in array coalesce(p_keys, '{}') loop sub := sub + charge_price(k, p_parent); end loop;
+  amt := coalesce(p_amount, sub);
+  if amt < sub then raise exception 'amount is lower than the selected items'; end if;
+  if amt <= 0 then raise exception 'nothing to record'; end if;
+  insert into payments (parent_id, items, total, method, note, date)
+  values (p_parent, coalesce(p_keys, '{}'), amt, p_method, left(btrim(coalesce(p_note,'')), 300), coalesce(p_date, current_date))
+  returning id into pay_id;
+  perform mark_items_paid(coalesce(p_keys, '{}'), p_parent, pay_id);
+  if amt > sub then
+    perform set_config('gag.internal', '1', true);
+    update profiles set credit = credit + (amt - sub) where id = p_parent;   -- the rest goes to the family balance
+  end if;
+  return pay_id;
+end $$;
+create or replace function public.cash_payment(p_parent uuid, p_keys text[])
+returns uuid language sql security definer set search_path = public as $$ select record_payment(p_parent, p_keys, 'cash') $$;
+
+-- ---------------------------------------------------------------- views for staff / teacher
+drop function if exists public.staff_lessons(date, date);
+create function public.staff_lessons(p_from date, p_to date)
+returns table (id uuid, kid_id uuid, teacher_id uuid, instrument text, date date, start time, dur int, status text, trial boolean, attended boolean, note text,
+               cancel_note text, cancelled_by text, cancelled_at timestamptz, room_id uuid, series_id uuid)
+language plpgsql stable security definer set search_path = public as $$
+begin
+  if not is_staff() then raise exception 'studio staff only'; end if;
+  return query select l.id, l.kid_id, l.teacher_id, l.instrument, l.date, l.start, l.dur, l.status, l.trial, l.attended, l.note,
+                      l.cancel_note, l.cancelled_by, l.cancelled_at, l.room_id, l.series_id
+               from lessons l where l.date between p_from and p_to;
+end $$;
+
+create or replace function public.teacher_data(p_from date, p_to date)
+returns json language plpgsql stable security definer set search_path = public as $$
+declare tid uuid := my_teacher();
+begin
+  if tid is null then raise exception 'teachers only'; end if;
+  return json_build_object(
+    'teacher_id', tid,
+    'lessons', coalesce((select json_agg(json_build_object('id',l.id,'kid_id',l.kid_id,'teacher_id',l.teacher_id,'instrument',l.instrument,'date',l.date,'start',l.start,'dur',l.dur,'status',l.status,'attended',l.attended,'note',l.note,'trial',l.trial,'cancel_note',l.cancel_note,'cancelled_by',l.cancelled_by,'cancelled_at',l.cancelled_at,'room_id',l.room_id,'series_id',l.series_id))
+                         from lessons l where l.teacher_id = tid and l.date between p_from and p_to), '[]'),
+    'enrollments', coalesce((select json_agg(json_build_object('id',e.id,'group_id',e.group_id,'kid_id',e.kid_id,'from_month',e.from_month,'since',e.since,'to_month',e.to_month))
+                         from enrollments e join groups g on g.id = e.group_id where g.teacher_id = tid), '[]'),
+    'kids', coalesce((select json_agg(distinct jsonb_build_object('id',k.id,'parent_id',k.parent_id,'name',k.name,'birth_year',k.birth_year,'instrument',k.instrument,'color',k.color,'doc_image',k.doc_image,'doc_regulamin',k.doc_regulamin))
+                         from kids k where k.id in (select kid_id from lessons where teacher_id = tid
+                                                   union select e.kid_id from enrollments e join groups g on g.id = e.group_id where g.teacher_id = tid)), '[]'),
+    'parents', coalesce((select json_agg(distinct jsonb_build_object('id',p.id,'name',p.name,'phone',p.phone,'email',p.email,'photo_consent',p.photo_consent))
+                         from profiles p where p.id in (select parent_id from kids where id in (select kid_id from lessons where teacher_id = tid
+                                                   union select e.kid_id from enrollments e join groups g on g.id = e.group_id where g.teacher_id = tid))), '[]'),
+    'absences', coalesce((select json_agg(json_build_object('session_id',a.session_id,'kid_id',a.kid_id))
+                         from absences a join groups g on g.id::text = split_part(a.session_id,'@',1) where g.teacher_id = tid), '[]'),
+    'notes', coalesce((select json_agg(json_build_object('session_id',n.session_id,'note',n.note))
+                         from session_notes n join groups g on g.id::text = split_part(n.session_id,'@',1) where g.teacher_id = tid), '[]'));
+end $$;
+
+-- ---------------------------------------------------------------- Google Calendar sync (called by the gcal-sync edge function)
+-- what each linked calendar should contain
+create or replace function public.gcal_desired(p_from date, p_to date)
+returns table (calendar_id text, key text, starts_at timestamptz, ends_at timestamptz, summary text, description text, location text)
+language sql stable security definer set search_path = public as $$
+  with items as (
+    select 'les:' || l.id as key, l.room_id, l.teacher_id, l.date, l.start, l.dur,
+           k.name || ' · ' || coalesce(s.name_pl, l.instrument) as summary,
+           'GRAB STUDIO · ' || t.name || coalesce(' · ' || r.name, '') || case when l.trial then ' · lekcja próbna' else '' end as description,
+           lo.address
+    from lessons l join kids k on k.id = l.kid_id join teachers t on t.id = l.teacher_id
+    left join subjects s on s.id = l.instrument left join rooms r on r.id = l.room_id left join locations lo on lo.id = r.location_id
+    where l.status <> 'cancelled' and l.date between p_from and p_to
+    union all
+    select 'ses:' || gs.session_id, gs.room_id, gs.teacher_id, d::date, gs.start, gs.dur, g.name || ' (grupa)',
+           'GRAB STUDIO · ' || t.name || coalesce(' · ' || r.name, ''), lo.address
+    from generate_series(p_from, p_to, interval '1 day') d cross join lateral group_sessions_on(d::date) gs
+    join groups g on g.id = gs.group_id join teachers t on t.id = gs.teacher_id
+    left join rooms r on r.id = gs.room_id left join locations lo on lo.id = r.location_id
+    union all
+    select 'room:' || b.id, b.room_id, null, b.date, b.start, b.hours * 60, 'Próba' || coalesce(nullif(' · ' || b.band, ' · '), ''),
+           'GRAB STUDIO · ' || coalesce(r.name, '') || ' · ' || b.people || ' os.', lo.address
+    from room_bookings b left join rooms r on r.id = b.room_id left join locations lo on lo.id = r.location_id
+    where b.status <> 'cancelled' and b.date between p_from and p_to
+  )
+  select c.calendar_id, i.key, (i.date + i.start) at time zone 'Europe/Warsaw', ((i.date + i.start) + make_interval(mins => i.dur)) at time zone 'Europe/Warsaw',
+         i.summary, i.description, coalesce(i.address, '')
+  from items i join gcal_calendars c on (c.entity = 'room' and c.entity_id = i.room_id) or (c.entity = 'teacher' and c.entity_id = i.teacher_id);
+$$;
+
+create or replace function public.gcal_calendar_list()
+returns table (calendar_id text, entity text, entity_id uuid) language sql stable security definer set search_path = public as $$
+  select calendar_id, entity, entity_id from gcal_calendars $$;
+
+-- replace Google-side busy time for one calendar inside the synced window
+create or replace function public.gcal_set_blocks(p_calendar text, p_from timestamptz, p_to timestamptz, p_blocks jsonb)
+returns int language plpgsql security definer set search_path = public as $$
+declare c gcal_calendars; n int;
+begin
+  select * into c from gcal_calendars where calendar_id = p_calendar limit 1;
+  if c is null then raise exception 'unknown calendar'; end if;
+  delete from gcal_blocks where calendar_id = p_calendar and starts_at < p_to and ends_at > p_from;
+  insert into gcal_blocks (calendar_id, event_id, room_id, teacher_id, starts_at, ends_at, title)
+  select p_calendar, b->>'id', case when c.entity = 'room' then c.entity_id end, case when c.entity = 'teacher' then c.entity_id end,
+         (b->>'start')::timestamptz, (b->>'end')::timestamptz, left(coalesce(b->>'title',''), 200)
+  from jsonb_array_elements(coalesce(p_blocks, '[]')) b
+  on conflict (calendar_id, event_id) do update set starts_at = excluded.starts_at, ends_at = excluded.ends_at, title = excluded.title;
+  get diagnostics n = row_count;
+  return n;
+end $$;
+
+-- ---------------------------------------------------------------- grants
+grant select on public.subjects, public.locations, public.rooms to anon, authenticated;
+grant insert, update, delete on public.subjects, public.locations, public.rooms to authenticated;
+grant select, insert, update, delete on public.teacher_pay, public.gcal_calendars to authenticated;
+grant select on public.gcal_blocks, public.move_requests, public.move_items to authenticated;
+grant all on public.subjects, public.locations, public.rooms, public.teacher_pay, public.gcal_calendars, public.gcal_blocks,
+             public.move_requests, public.move_items to service_role;
+revoke execute on function public.gcal_desired(date, date) from public, anon, authenticated;
+revoke execute on function public.gcal_calendar_list() from public, anon, authenticated;
+revoke execute on function public.gcal_set_blocks(text, timestamptz, timestamptz, jsonb) from public, anon, authenticated;
+grant execute on function public.gcal_desired(date, date) to service_role;
+grant execute on function public.gcal_calendar_list() to service_role;
+grant execute on function public.gcal_set_blocks(text, timestamptz, timestamptz, jsonb) to service_role;
+revoke execute on function public.void_requests(uuid[]) from public, anon, authenticated;
+revoke execute on function public.pick_room(uuid, date, time, int, uuid[]) from public, anon;
+revoke execute on function public.record_payment(uuid, text[], text, int, text, date) from public, anon;
+grant execute on function public.record_payment(uuid, text[], text, int, text, date) to authenticated;
+revoke execute on function public.cancel_lesson(uuid, text, text) from public, anon;
+grant execute on function public.cancel_lesson(uuid, text, text) to authenticated;
+revoke execute on function public.book_lessons(uuid, uuid, text, int, time, date[], boolean, uuid) from public, anon;
+grant execute on function public.book_lessons(uuid, uuid, text, int, time, date[], boolean, uuid) to authenticated;
+revoke execute on function public.request_move(uuid, text, date, time, uuid, uuid, text, boolean) from public, anon;
+grant execute on function public.request_move(uuid, text, date, time, uuid, uuid, text, boolean) to authenticated;
+revoke execute on function public.decide_move(uuid, boolean, text) from public, anon;
+grant execute on function public.decide_move(uuid, boolean, text) to authenticated;
+revoke execute on function public.book_room(uuid, date, time, int, int, text) from public, anon;
+grant execute on function public.book_room(uuid, date, time, int, int, text) to authenticated;
+revoke execute on function public.staff_lessons(date, date) from public, anon;
+grant execute on function public.staff_lessons(date, date) to authenticated;
+revoke execute on function public.teacher_data(date, date) from public, anon;
+grant execute on function public.teacher_data(date, date) to authenticated;
+revoke execute on function public.busy_slots(date, date) from public, anon;
+grant execute on function public.busy_slots(date, date) to authenticated;
+revoke execute on function public.room_busy(date, date) from public, anon;
+grant execute on function public.room_busy(date, date) to authenticated;
 
 commit;

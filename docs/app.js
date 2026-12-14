@@ -58,7 +58,7 @@ p_total:'Wpłaty',p_card:'Kartą',p_cash:'Gotówką',p_out:'Zaległości (bież�
 hours:'Godziny pracy',instrs:'Instrumenty',bio:'Opis dla rodziców',addTeacher:'Dodaj nauczyciela',tName:'Imię i nazwisko',
 newGroup:'Nowa grupa',gName:'Nazwa grupy',capN:'Liczba miejsc',billing:'Rozliczenie',billMonth:'Abonament miesięczny',billLesson:'Za każde zajęcia (np. w parze)',gPrice:'Cena, zł',schedule:'Terminy w tygodniu',members:'Uczestnicy',addMember:'Dodaj',noMembers:'Brak uczestników.',active:'Aktywna (widoczna dla rodziców)',moveS:'Przenieś zajęcia',cancelS:'Odwołaj zajęcia',restoreS:'Przywróć zajęcia',newDate:'Nowa data',newTime:'Nowa godzina',movedS:'Zajęcia przeniesione',movedFrom:'przeniesione z',gPriceNote:'Ceny grup są przykładowe; ustawia je studio. Zajęcia w parze: 50 zł / osoba (cennik studia).',grpCancelNote:'Odwołanie zajęć grupowych: w zajęciach płatnych za spotkanie opłata wraca na saldo rodzin; w abonamencie ustal termin zastępczy przyciskiem Przenieś.',memberSince:'od',memberTo:'do',
 s_prices:'Cennik lekcji indywidualnych',s_rules:'Zasady',s_cancel:'Bezpłatne odwołanie (godzin przed lekcją)',s_due:'Termin opłaty miesięcznej (dzień miesiąca)',s_rent:'Wypożyczenie instrumentu, zł / mies.',s_lesson:'Lekcja {n} min, zł',s_pricesNote:'Nowe ceny dotyczą nowych rezerwacji. Ceny grup ustawiasz w zakładce Grupy.',s_demo:'Dane demo',s_reset:'Przywróć dane demo',s_resetQ:'Usunąć wszystkie zmiany w tej przeglądarce i wczytać dane demo?',yes:'Tak, przywróć',no:'Nie',
-i_piano:'Pianino',i_violin:'Skrzypce',i_guitar:'Gitara',i_ukulele:'Ukulele',i_drums:'Perkusja',i_vocal:'Wokal',loading:'Ładowanie…',forgot:'Nie pamiętasz hasła?',resetSent:'Wysłaliśmy link do zmiany hasła na Twój e-mail.',newPass:'Ustaw nowe hasło',setPass:'Zapisz hasło',passChanged:'Hasło zmienione',confirmEmail:'Sprawdź skrzynkę: wysłaliśmy link potwierdzający konto. Po kliknięciu zaloguj się tutaj.',goPay:'Przejdź do płatności',stripeLive:'Zapłacisz na bezpiecznej stronie Stripe: karta, BLIK lub Przelewy24.',e_slot:'Ten termin jest już zajęty. Wybierz inny.',e_paid:'Ta pozycja jest już opłacona.',e_pass:'Hasło musi mieć co najmniej 8 znaków.',e_rate:'Za dużo prób. Spróbuj za chwilę.',offline:'Brak połączenia z serwerem.',e_generic:'Coś poszło nie tak',ob_title:'Witaj w GRAB A GIT!',ob_text:'Trzy kroki i gotowe. Zajmie to minutę.',ob_s1:'Dodaj ucznia',ob_s1d:'Dziecko albo Ty sam: imię, rok urodzenia i instrument.',ob_s2:'Zapisz na zajęcia',ob_s2d:'Lekcja indywidualna u wybranego nauczyciela albo grupa z abonamentem.',ob_s3:'Opłać online',ob_s3d:'Za lekcję lub za cały miesiąc z góry. Wszystko widać w zakładce Płatności.',addDay:'Dodaj kolejny dzień w tygodniu',termsHint:'Wybrane terminy zapiszemy razem. Powtarzanie dotyczy każdego z nich.',kidDel:'Usuń ucznia',kidDelQ:'Uczeń zniknie z konta. Przyszłe lekcje odwołamy: ponad {h} h wcześniej bezpłatnie, a opłacone wrócą na saldo; lekcje za mniej niż {h} h zostają. Udział w grupach kończy się z końcem miesiąca. Historia płatności zostaje.',kidDelLessons:'Zaplanowane lekcje',kidRemoved:'Uczeń usunięty',newsAll:'Wszystkie aktualności',newsNew:'Nowa wiadomość',noNews:'Brak aktualności.',a_news:'Aktualności',a_stats:'Analityka',newsTitle:'Tytuł',newsBody:'Treść',pinned:'Przypnij na górze',published:'Opublikowana (widoczna dla rodziców)',draft:'szkic',delete:'Usuń',delQ:'Usunąć tę wiadomość? Tego nie da się cofnąć.',team:'Zespół',teamHint:'Osoba musi najpierw założyć konto w aplikacji. Obsługa widzi kalendarz, grupy, rodziny i aktualności, ale nie widzi cen, płatności ani sald.',role:'Rola',role_parent:'Rodzic',role_staff:'Obsługa',role_admin:'Administrator',setRole:'Nadaj rolę',admDemoStaff:'Wejdź jako obsługa (demo)',emailOk:'Konto potwierdzone. Witamy!',noAccount:'Nie ma konta z tym adresem.',ownRole:'Nie możesz odebrać sobie roli administratora.',s_note:'Dane z ostatnich 30 dni.',s_active:'Aktywni użytkownicy (7 dni)',s_events:'Zdarzenia (7 dni)',s_errors:'Błędy (7 dni)',s_payments:'Płatności (30 dni)',s_funnel:'Lejek rodziców',f_acc:'Konto',f_kid:'Dodany uczeń',f_book:'Zapis na zajęcia',f_pay:'Płatność',s_daily:'Aktywność dzienna',s_dailyNote:'Zielone: wszystkie zdarzenia, pomarańczowe: błędy.',s_byEvent:'Zdarzenia',s_event:'Zdarzenie',last7:'7 dni',last30:'30 dni',s_recentErr:'Błędy aplikacji',s_noErr:'Brak błędów.',s_recent:'Ostatnie zdarzenia',lw:['lekcja','lekcje','lekcji'],zw:['zajęcia','zajęcia','zajęć'],pw:['pozycja','pozycje','pozycji'],sw:['miejsce','miejsca','miejsc']},
+i_piano:'Pianino',i_violin:'Skrzypce',i_guitar:'Gitara',i_ukulele:'Ukulele',i_drums:'Perkusja',i_vocal:'Wokal',loading:'Ładowanie…',forgot:'Nie pamiętasz hasła?',resetSent:'Wysłaliśmy link do zmiany hasła na Twój e-mail.',newPass:'Ustaw nowe hasło',setPass:'Zapisz hasło',passChanged:'Hasło zmienione',confirmEmail:'Sprawdź skrzynkę: wysłaliśmy link potwierdzający konto. Po kliknięciu zaloguj się tutaj.',goPay:'Przejdź do płatności',stripeLive:'Zapłacisz na bezpiecznej stronie Stripe: karta, BLIK lub Przelewy24.',e_slot:'Ten termin jest już zajęty. Wybierz inny.',e_paid:'Ta pozycja jest już opłacona.',e_pass:'Hasło musi mieć co najmniej 8 znaków.',e_rate:'Za dużo prób. Spróbuj za chwilę.',offline:'Brak połączenia z serwerem.',e_generic:'Coś poszło nie tak',ob_title:'Witaj w GRAB STUDIO!',ob_text:'Trzy kroki i gotowe. Zajmie to minutę.',ob_s1:'Dodaj ucznia',ob_s1d:'Dziecko albo Ty sam: imię, rok urodzenia i instrument.',ob_s2:'Zapisz na zajęcia',ob_s2d:'Lekcja indywidualna u wybranego nauczyciela albo grupa z abonamentem.',ob_s3:'Opłać online',ob_s3d:'Za lekcję lub za cały miesiąc z góry. Wszystko widać w zakładce Płatności.',addDay:'Dodaj kolejny dzień w tygodniu',termsHint:'Wybrane terminy zapiszemy razem. Powtarzanie dotyczy każdego z nich.',kidDel:'Usuń ucznia',kidDelQ:'Uczeń zniknie z konta. Przyszłe lekcje odwołamy: ponad {h} h wcześniej bezpłatnie, a opłacone wrócą na saldo; lekcje za mniej niż {h} h zostają. Udział w grupach kończy się z końcem miesiąca. Historia płatności zostaje.',kidDelLessons:'Zaplanowane lekcje',kidRemoved:'Uczeń usunięty',newsAll:'Wszystkie aktualności',newsNew:'Nowa wiadomość',noNews:'Brak aktualności.',a_news:'Aktualności',a_stats:'Analityka',newsTitle:'Tytuł',newsBody:'Treść',pinned:'Przypnij na górze',published:'Opublikowana (widoczna dla rodziców)',draft:'szkic',delete:'Usuń',delQ:'Usunąć tę wiadomość? Tego nie da się cofnąć.',team:'Zespół',teamHint:'Osoba musi najpierw założyć konto w aplikacji. Obsługa widzi kalendarz, grupy, rodziny i aktualności, ale nie widzi cen, płatności ani sald.',role:'Rola',role_parent:'Rodzic',role_staff:'Obsługa',role_admin:'Administrator',setRole:'Nadaj rolę',admDemoStaff:'Wejdź jako obsługa (demo)',emailOk:'Konto potwierdzone. Witamy!',noAccount:'Nie ma konta z tym adresem.',ownRole:'Nie możesz odebrać sobie roli administratora.',s_note:'Dane z ostatnich 30 dni.',s_active:'Aktywni użytkownicy (7 dni)',s_events:'Zdarzenia (7 dni)',s_errors:'Błędy (7 dni)',s_payments:'Płatności (30 dni)',s_funnel:'Lejek rodziców',f_acc:'Konto',f_kid:'Dodany uczeń',f_book:'Zapis na zajęcia',f_pay:'Płatność',s_daily:'Aktywność dzienna',s_dailyNote:'Zielone: wszystkie zdarzenia, pomarańczowe: błędy.',s_byEvent:'Zdarzenia',s_event:'Zdarzenie',last7:'7 dni',last30:'30 dni',s_recentErr:'Błędy aplikacji',s_noErr:'Brak błędów.',s_recent:'Ostatnie zdarzenia',lw:['lekcja','lekcje','lekcji'],zw:['zajęcia','zajęcia','zajęć'],pw:['pozycja','pozycje','pozycji'],sw:['miejsce','miejsca','miejsc']},
 en:{heroT:'Lesson calendar',heroS:'Book your child into lessons and groups, move or cancel classes, pay per lesson or for the whole month.',f1:'All your children\'s classes in one calendar',f2:'Individual lessons and group classes',f3:'Pay online per lesson or a month ahead',sub:'Music school · Kraków',
 login:'Sign in',reg:'New account',email:'E-mail',pass:'Password',name:'Full name',phone:'Phone',doLogin:'Sign in',doReg:'Create account',demo:'Or try the demo:',demoP:'Enter as a parent (demo)',demoNote:'Prototype: accounts and bookings are saved only in this browser. Families, lessons and group prices in the demo are examples.',errFill:'Please fill in all fields.',errExists:'An account with this e-mail already exists.',errBad:'Wrong e-mail or password.',isAdmin:'This is an administrator account. The studio panel has its own address.',notAdmin:'This account has no access to the studio panel.',
 adm:'Studio panel',admT:'Sign in to the panel',admDemo:'Enter as administrator (demo)',admNote:'For the studio owner and teachers only.',
@@ -85,7 +85,7 @@ p_total:'Received',p_card:'By card',p_cash:'In cash',p_out:'Outstanding (current
 hours:'Working hours',instrs:'Instruments',bio:'Description for parents',addTeacher:'Add teacher',tName:'Full name',
 newGroup:'New group',gName:'Group name',capN:'Places',billing:'Billing',billMonth:'Monthly membership',billLesson:'Per class (e.g. pairs)',gPrice:'Price, zł',schedule:'Days of the week',members:'Members',addMember:'Add',noMembers:'No members.',active:'Active (visible to parents)',moveS:'Move class',cancelS:'Cancel class',restoreS:'Restore class',newDate:'New date',newTime:'New time',movedS:'Class moved',movedFrom:'moved from',gPriceNote:'Group prices are examples; the studio sets them. Pair lessons: 50 zł per person (studio price list).',grpCancelNote:'Cancelling a group class: for per-class billing the fee goes back to family balances; for memberships set a make-up time with Move.',memberSince:'from',memberTo:'until',
 s_prices:'Individual lesson prices',s_rules:'Rules',s_cancel:'Free cancellation (hours before lesson)',s_due:'Monthly payment due (day of month)',s_rent:'Instrument rental, zł / month',s_lesson:'Lesson {n} min, zł',s_pricesNote:'New prices apply to new bookings. Group prices are set in the Groups tab.',s_demo:'Demo data',s_reset:'Reset demo data',s_resetQ:'Delete all changes in this browser and load the demo data again?',yes:'Yes, reset',no:'No',
-i_piano:'Piano',i_violin:'Violin',i_guitar:'Guitar',i_ukulele:'Ukulele',i_drums:'Drums',i_vocal:'Voice',loading:'Loading…',forgot:'Forgot your password?',resetSent:'We sent a password reset link to your e-mail.',newPass:'Set a new password',setPass:'Save password',passChanged:'Password changed',confirmEmail:'Check your inbox: we sent a link to confirm your account. After clicking it, sign in here.',goPay:'Go to payment',stripeLive:'You pay on Stripe\'s secure page: card, BLIK or Przelewy24.',e_slot:'This time is already taken. Pick another one.',e_paid:'This item is already paid.',e_pass:'The password needs at least 8 characters.',e_rate:'Too many attempts. Try again in a moment.',offline:'No connection to the server.',e_generic:'Something went wrong',ob_title:'Welcome to GRAB A GIT!',ob_text:'Three steps and you are set. It takes a minute.',ob_s1:'Add a student',ob_s1d:'Your child or yourself: name, year of birth and instrument.',ob_s2:'Book a class',ob_s2d:'An individual lesson with the teacher you choose, or a group with a membership.',ob_s3:'Pay online',ob_s3d:'Per lesson or a whole month ahead. Everything is in Payments.',addDay:'Add another day of the week',termsHint:'We book the selected times together. Repeat applies to each of them.',kidDel:'Remove student',kidDelQ:'The student disappears from your account. Future lessons are cancelled: more than {h} h ahead for free, and paid ones go back to your balance; lessons less than {h} h away stay. Group membership ends at the end of the month. Payment history is kept.',kidDelLessons:'Booked lessons',kidRemoved:'Student removed',newsAll:'All news',newsNew:'New post',noNews:'No news yet.',a_news:'News',a_stats:'Analytics',newsTitle:'Title',newsBody:'Text',pinned:'Pin to top',published:'Published (visible to parents)',draft:'draft',delete:'Delete',delQ:'Delete this post? This cannot be undone.',team:'Team',teamHint:'The person needs an account in the app first. Staff see the calendar, groups, families and news, but no prices, payments or balances.',role:'Role',role_parent:'Parent',role_staff:'Staff',role_admin:'Administrator',setRole:'Give role',admDemoStaff:'Enter as staff (demo)',emailOk:'Account confirmed. Welcome!',noAccount:'No account with this e-mail.',ownRole:'You cannot remove your own administrator role.',s_note:'Data from the last 30 days.',s_active:'Active users (7 days)',s_events:'Events (7 days)',s_errors:'Errors (7 days)',s_payments:'Payments (30 days)',s_funnel:'Parent funnel',f_acc:'Account',f_kid:'Student added',f_book:'Booked a class',f_pay:'Paid',s_daily:'Daily activity',s_dailyNote:'Green: all events, orange: errors.',s_byEvent:'Events',s_event:'Event',last7:'7 days',last30:'30 days',s_recentErr:'App errors',s_noErr:'No errors.',s_recent:'Latest events',lw:['lesson','lessons','lessons'],zw:['class','classes','classes'],pw:['item','items','items'],sw:['place','places','places']},
+i_piano:'Piano',i_violin:'Violin',i_guitar:'Guitar',i_ukulele:'Ukulele',i_drums:'Drums',i_vocal:'Voice',loading:'Loading…',forgot:'Forgot your password?',resetSent:'We sent a password reset link to your e-mail.',newPass:'Set a new password',setPass:'Save password',passChanged:'Password changed',confirmEmail:'Check your inbox: we sent a link to confirm your account. After clicking it, sign in here.',goPay:'Go to payment',stripeLive:'You pay on Stripe\'s secure page: card, BLIK or Przelewy24.',e_slot:'This time is already taken. Pick another one.',e_paid:'This item is already paid.',e_pass:'The password needs at least 8 characters.',e_rate:'Too many attempts. Try again in a moment.',offline:'No connection to the server.',e_generic:'Something went wrong',ob_title:'Welcome to GRAB STUDIO!',ob_text:'Three steps and you are set. It takes a minute.',ob_s1:'Add a student',ob_s1d:'Your child or yourself: name, year of birth and instrument.',ob_s2:'Book a class',ob_s2d:'An individual lesson with the teacher you choose, or a group with a membership.',ob_s3:'Pay online',ob_s3d:'Per lesson or a whole month ahead. Everything is in Payments.',addDay:'Add another day of the week',termsHint:'We book the selected times together. Repeat applies to each of them.',kidDel:'Remove student',kidDelQ:'The student disappears from your account. Future lessons are cancelled: more than {h} h ahead for free, and paid ones go back to your balance; lessons less than {h} h away stay. Group membership ends at the end of the month. Payment history is kept.',kidDelLessons:'Booked lessons',kidRemoved:'Student removed',newsAll:'All news',newsNew:'New post',noNews:'No news yet.',a_news:'News',a_stats:'Analytics',newsTitle:'Title',newsBody:'Text',pinned:'Pin to top',published:'Published (visible to parents)',draft:'draft',delete:'Delete',delQ:'Delete this post? This cannot be undone.',team:'Team',teamHint:'The person needs an account in the app first. Staff see the calendar, groups, families and news, but no prices, payments or balances.',role:'Role',role_parent:'Parent',role_staff:'Staff',role_admin:'Administrator',setRole:'Give role',admDemoStaff:'Enter as staff (demo)',emailOk:'Account confirmed. Welcome!',noAccount:'No account with this e-mail.',ownRole:'You cannot remove your own administrator role.',s_note:'Data from the last 30 days.',s_active:'Active users (7 days)',s_events:'Events (7 days)',s_errors:'Errors (7 days)',s_payments:'Payments (30 days)',s_funnel:'Parent funnel',f_acc:'Account',f_kid:'Student added',f_book:'Booked a class',f_pay:'Paid',s_daily:'Daily activity',s_dailyNote:'Green: all events, orange: errors.',s_byEvent:'Events',s_event:'Event',last7:'7 days',last30:'30 days',s_recentErr:'App errors',s_noErr:'No errors.',s_recent:'Latest events',lw:['lesson','lessons','lessons'],zw:['class','classes','classes'],pw:['item','items','items'],sw:['place','places','places']},
 uk:{heroT:'Календар уроків',heroS:'Записуйте дитину на уроки та до груп, переносьте й скасовуйте заняття, платіть за урок або за весь місяць.',f1:'Усі заняття дітей в одному календарі',f2:'Індивідуальні уроки та групові заняття',f3:'Оплата онлайн за урок або за місяць наперед',sub:'Музична школа · Краків',
 login:'Вхід',reg:'Новий акаунт',email:'E-mail',pass:'Пароль',name:'Ім\'я та прізвище',phone:'Телефон',doLogin:'Увійти',doReg:'Створити акаунт',demo:'Або відкрийте демо:',demoP:'Увійти як батьки (демо)',demoNote:'Прототип: акаунти й записи зберігаються лише в цьому браузері. Сім\'ї, уроки й ціни груп у демо — приклади.',errFill:'Заповніть усі поля.',errExists:'Акаунт з цією адресою вже існує.',errBad:'Неправильний e-mail або пароль.',isAdmin:'Це акаунт адміністратора. Панель студії має окрему адресу.',notAdmin:'Цей акаунт не має доступу до панелі студії.',
 adm:'Панель студії',admT:'Вхід до панелі',admDemo:'Увійти як адміністратор (демо)',admNote:'Лише для власниці та викладачів студії.',
@@ -112,7 +112,7 @@ p_total:'Надходження',p_card:'Карткою',p_cash:'Готівко�
 hours:'Години роботи',instrs:'Інструменти',bio:'Опис для батьків',addTeacher:'Додати викладача',tName:'Ім\'я та прізвище',
 newGroup:'Нова група',gName:'Назва групи',capN:'Кількість місць',billing:'Оплата',billMonth:'Місячний абонемент',billLesson:'За кожне заняття (напр. у парі)',gPrice:'Ціна, zł',schedule:'Дні тижня',members:'Учасники',addMember:'Додати',noMembers:'Учасників немає.',active:'Активна (видима батькам)',moveS:'Перенести заняття',cancelS:'Скасувати заняття',restoreS:'Відновити заняття',newDate:'Нова дата',newTime:'Новий час',movedS:'Заняття перенесено',movedFrom:'перенесено з',gPriceNote:'Ціни груп — приклади, їх встановлює студія. Заняття в парі: 50 zł з особи (прайс студії).',grpCancelNote:'Скасування групового заняття: при оплаті за заняття гроші повертаються на баланс сімей; для абонемента призначте заміну кнопкою «Перенести».',memberSince:'з',memberTo:'до',
 s_prices:'Ціни індивідуальних уроків',s_rules:'Правила',s_cancel:'Безкоштовне скасування (за скільки годин)',s_due:'Термін місячної оплати (число місяця)',s_rent:'Оренда інструмента, zł / міс.',s_lesson:'Урок {n} хв, zł',s_pricesNote:'Нові ціни діють для нових записів. Ціни груп — у вкладці «Групи».',s_demo:'Демо-дані',s_reset:'Скинути демо-дані',s_resetQ:'Видалити всі зміни в цьому браузері й завантажити демо-дані знову?',yes:'Так, скинути',no:'Ні',
-i_piano:'Фортепіано',i_violin:'Скрипка',i_guitar:'Гітара',i_ukulele:'Укулеле',i_drums:'Барабани',i_vocal:'Вокал',loading:'Завантаження…',forgot:'Забули пароль?',resetSent:'Ми надіслали посилання для зміни пароля на ваш e-mail.',newPass:'Новий пароль',setPass:'Зберегти пароль',passChanged:'Пароль змінено',confirmEmail:'Перевірте пошту: ми надіслали посилання для підтвердження акаунта. Після цього увійдіть тут.',goPay:'Перейти до оплати',stripeLive:'Оплата на захищеній сторінці Stripe: картка, BLIK або Przelewy24.',e_slot:'Цей час уже зайнятий. Оберіть інший.',e_paid:'Цю позицію вже оплачено.',e_pass:'Пароль має містити щонайменше 8 символів.',e_rate:'Забагато спроб. Спробуйте трохи згодом.',offline:'Немає зв\'язку з сервером.',e_generic:'Щось пішло не так',ob_title:'Вітаємо в GRAB A GIT!',ob_text:'Три кроки — і готово. Це займе хвилину.',ob_s1:'Додайте учня',ob_s1d:'Дитина або ви самі: ім\'я, рік народження та інструмент.',ob_s2:'Запишіться на заняття',ob_s2d:'Індивідуальний урок в обраного викладача або група з абонементом.',ob_s3:'Оплатіть онлайн',ob_s3d:'За урок або за весь місяць наперед. Усе видно у вкладці «Оплати».',addDay:'Додати ще один день тижня',termsHint:'Обрані години запишемо разом. Повтор діє для кожної з них.',kidDel:'Видалити учня',kidDelQ:'Учень зникне з акаунта. Майбутні уроки скасуємо: більш ніж за {h} год — безкоштовно, а оплачені повернуться на баланс; уроки менш ніж за {h} год залишаються. Участь у групах завершується наприкінці місяця. Історія оплат зберігається.',kidDelLessons:'Заплановані уроки',kidRemoved:'Учня видалено',newsAll:'Усі новини',newsNew:'Нова публікація',noNews:'Новин поки немає.',a_news:'Новини',a_stats:'Аналітика',newsTitle:'Заголовок',newsBody:'Текст',pinned:'Закріпити вгорі',published:'Опубліковано (видно батькам)',draft:'чернетка',delete:'Видалити',delQ:'Видалити цю публікацію? Це не можна скасувати.',team:'Команда',teamHint:'Спершу людина має створити акаунт у застосунку. Персонал бачить календар, групи, сім\'ї та новини, але не бачить цін, оплат і балансів.',role:'Роль',role_parent:'Батьки',role_staff:'Персонал',role_admin:'Адміністратор',setRole:'Надати роль',admDemoStaff:'Увійти як персонал (демо)',emailOk:'Акаунт підтверджено. Вітаємо!',noAccount:'Немає акаунта з цією адресою.',ownRole:'Ви не можете забрати в себе роль адміністратора.',s_note:'Дані за останні 30 днів.',s_active:'Активні користувачі (7 днів)',s_events:'Події (7 днів)',s_errors:'Помилки (7 днів)',s_payments:'Оплати (30 днів)',s_funnel:'Воронка батьків',f_acc:'Акаунт',f_kid:'Доданий учень',f_book:'Запис на заняття',f_pay:'Оплата',s_daily:'Щоденна активність',s_dailyNote:'Зелене — усі події, помаранчеве — помилки.',s_byEvent:'Події',s_event:'Подія',last7:'7 днів',last30:'30 днів',s_recentErr:'Помилки застосунку',s_noErr:'Помилок немає.',s_recent:'Останні події',lw:['урок','уроки','уроків'],zw:['заняття','заняття','занять'],pw:['позиція','позиції','позицій'],sw:['місце','місця','місць']}};
+i_piano:'Фортепіано',i_violin:'Скрипка',i_guitar:'Гітара',i_ukulele:'Укулеле',i_drums:'Барабани',i_vocal:'Вокал',loading:'Завантаження…',forgot:'Забули пароль?',resetSent:'Ми надіслали посилання для зміни пароля на ваш e-mail.',newPass:'Новий пароль',setPass:'Зберегти пароль',passChanged:'Пароль змінено',confirmEmail:'Перевірте пошту: ми надіслали посилання для підтвердження акаунта. Після цього увійдіть тут.',goPay:'Перейти до оплати',stripeLive:'Оплата на захищеній сторінці Stripe: картка, BLIK або Przelewy24.',e_slot:'Цей час уже зайнятий. Оберіть інший.',e_paid:'Цю позицію вже оплачено.',e_pass:'Пароль має містити щонайменше 8 символів.',e_rate:'Забагато спроб. Спробуйте трохи згодом.',offline:'Немає зв\'язку з сервером.',e_generic:'Щось пішло не так',ob_title:'Вітаємо в GRAB STUDIO!',ob_text:'Три кроки — і готово. Це займе хвилину.',ob_s1:'Додайте учня',ob_s1d:'Дитина або ви самі: ім\'я, рік народження та інструмент.',ob_s2:'Запишіться на заняття',ob_s2d:'Індивідуальний урок в обраного викладача або група з абонементом.',ob_s3:'Оплатіть онлайн',ob_s3d:'За урок або за весь місяць наперед. Усе видно у вкладці «Оплати».',addDay:'Додати ще один день тижня',termsHint:'Обрані години запишемо разом. Повтор діє для кожної з них.',kidDel:'Видалити учня',kidDelQ:'Учень зникне з акаунта. Майбутні уроки скасуємо: більш ніж за {h} год — безкоштовно, а оплачені повернуться на баланс; уроки менш ніж за {h} год залишаються. Участь у групах завершується наприкінці місяця. Історія оплат зберігається.',kidDelLessons:'Заплановані уроки',kidRemoved:'Учня видалено',newsAll:'Усі новини',newsNew:'Нова публікація',noNews:'Новин поки немає.',a_news:'Новини',a_stats:'Аналітика',newsTitle:'Заголовок',newsBody:'Текст',pinned:'Закріпити вгорі',published:'Опубліковано (видно батькам)',draft:'чернетка',delete:'Видалити',delQ:'Видалити цю публікацію? Це не можна скасувати.',team:'Команда',teamHint:'Спершу людина має створити акаунт у застосунку. Персонал бачить календар, групи, сім\'ї та новини, але не бачить цін, оплат і балансів.',role:'Роль',role_parent:'Батьки',role_staff:'Персонал',role_admin:'Адміністратор',setRole:'Надати роль',admDemoStaff:'Увійти як персонал (демо)',emailOk:'Акаунт підтверджено. Вітаємо!',noAccount:'Немає акаунта з цією адресою.',ownRole:'Ви не можете забрати в себе роль адміністратора.',s_note:'Дані за останні 30 днів.',s_active:'Активні користувачі (7 днів)',s_events:'Події (7 днів)',s_errors:'Помилки (7 днів)',s_payments:'Оплати (30 днів)',s_funnel:'Воронка батьків',f_acc:'Акаунт',f_kid:'Доданий учень',f_book:'Запис на заняття',f_pay:'Оплата',s_daily:'Щоденна активність',s_dailyNote:'Зелене — усі події, помаранчеве — помилки.',s_byEvent:'Події',s_event:'Подія',last7:'7 днів',last30:'30 днів',s_recentErr:'Помилки застосунку',s_noErr:'Помилок немає.',s_recent:'Останні події',lw:['урок','уроки','уроків'],zw:['заняття','заняття','занять'],pw:['позиція','позиції','позицій'],sw:['місце','місця','місць']}};
 const LANGS=[['pl','PL','Polski'],['en','EN','English'],['uk','UA','Українська']];
 let lang=store.get('gag.lang');if(!LANGS.some(l=>l[0]===lang))lang='pl';
 let db;
@@ -166,16 +166,77 @@ Object.assign(TX.uk,{
  rodoL:'Приймаю {a}правила студії{/a} та обробку моїх даних і даних учня для проведення занять (RODO). *',photoL:'Погоджуюсь на публікацію фото й відео із занять і концертів у медіа студії (необов\'язково).',needRodo:'Позначте згоду RODO — без неї ми не можемо створити акаунт.',consT:'Згоди',consAsk:'Підтвердіть згоди',consAskD:'Правила студії вимагають згоди на обробку даних. Згода на фото добровільна, її можна змінити в профілі.',rodoAt:'RODO прийнято',photoYes:'Фото: так',photoNo:'Фото: ні',
  dueBy:'Термін оплати',dueDate:'до {x}',dueWas:'минув {x}',dueHint:'Заняття поточного місяця та борги.'
 });
-Object.assign(TX.pl,{cnoteL:'Wiadomość dla studia (nieobowiązkowo)',cnoteLS:'Wiadomość dla rodziny (nieobowiązkowo)',cnotePh:'Np. choroba, wyjazd. Nie musisz podawać powodu.',cnoteT:'Wiadomość przy odwołaniu',byFam:'od rodziny',byStudio:'od studia',at_cancel:'Odwołania (7 dni)',t_cancelled:'Odwołane zajęcia',noMsg:'bez wiadomości',details:'Szczegóły'});
-Object.assign(TX.en,{cnoteL:'Message to the studio (optional)',cnoteLS:'Message to the family (optional)',cnotePh:'E.g. illness, a trip. You don\'t have to give a reason.',cnoteT:'Cancellation message',byFam:'from the family',byStudio:'from the studio',at_cancel:'Cancellations (7 days)',t_cancelled:'Cancelled classes',noMsg:'no message',details:'Details'});
-Object.assign(TX.uk,{cnoteL:'Повідомлення студії (необов\'язково)',cnoteLS:'Повідомлення родині (необов\'язково)',cnotePh:'Напр. хвороба, поїздка. Причину вказувати не обов\'язково.',cnoteT:'Повідомлення при скасуванні',byFam:'від родини',byStudio:'від студії',at_cancel:'Скасування (7 днів)',t_cancelled:'Скасовані заняття',noMsg:'без повідомлення',details:'Деталі'});
+Object.assign(TX.pl,{gsync:'Synchronizuj teraz',gsyncing:'Synchronizacja z Google…',gsyncOk:'Zsynchronizowano kalendarze: {n}',gsyncErr:'Błąd synchronizacji',e_addr:'Sala jest pod innym adresem',mvClosed:'Ta prośba jest już zamknięta',e_studio:'Salę wybiera studio',cnoteL:'Wiadomość dla studia (nieobowiązkowo)',cnoteLS:'Wiadomość dla rodziny (nieobowiązkowo)',cnotePh:'Np. choroba, wyjazd. Nie musisz podawać powodu.',cnoteT:'Wiadomość przy odwołaniu',byFam:'od rodziny',byStudio:'od studia',at_cancel:'Odwołania (7 dni)',t_cancelled:'Odwołane zajęcia',noMsg:'bez wiadomości',details:'Szczegóły'});
+Object.assign(TX.en,{gsync:'Sync now',gsyncing:'Syncing with Google…',gsyncOk:'Calendars synced: {n}',gsyncErr:'Sync error',e_addr:'The room is at another address',mvClosed:'This request is already closed',e_studio:'The studio picks rooms',cnoteL:'Message to the studio (optional)',cnoteLS:'Message to the family (optional)',cnotePh:'E.g. illness, a trip. You don\'t have to give a reason.',cnoteT:'Cancellation message',byFam:'from the family',byStudio:'from the studio',at_cancel:'Cancellations (7 days)',t_cancelled:'Cancelled classes',noMsg:'no message',details:'Details'});
+Object.assign(TX.uk,{gsync:'Синхронізувати зараз',gsyncing:'Синхронізація з Google…',gsyncOk:'Синхронізовано календарів: {n}',gsyncErr:'Помилка синхронізації',e_addr:'Кабінет за іншою адресою',mvClosed:'Цей запит уже закрито',e_studio:'Кабінет обирає студія',cnoteL:'Повідомлення студії (необов\'язково)',cnoteLS:'Повідомлення родині (необов\'язково)',cnotePh:'Напр. хвороба, поїздка. Причину вказувати не обов\'язково.',cnoteT:'Повідомлення при скасуванні',byFam:'від родини',byStudio:'від студії',at_cancel:'Скасування (7 днів)',t_cancelled:'Скасовані заняття',noMsg:'без повідомлення',details:'Деталі'});
 function cancelBox(l){
  if(live(l)&&l.status!=='late'||(!l.cancelNote&&!l.cancelledBy))return '';
  return `<div class="tnote cn">${ic('x',18)}<div><b>${t('cnoteT')}</b>${l.cancelledBy?`<span class="bd mute">${t(l.cancelledBy==='studio'?'byStudio':'byFam')}</span>`:''}${l.cancelNote?`<p>${esc(l.cancelNote).replace(/\n/g,'<br>')}</p>`:`<p class="note" style="margin:6px 0 0">${t('noMsg')}</p>`}</div></div>`;
 }
+
+Object.assign(TX.pl,{sub:'Muzyka i plastyka · Kraków',instrument:'Przedmiot',mainInstr:'Główny przedmiot',instrs:'Przedmioty',
+ nav_room:'Sala prób',roomL:'Sala',autoRoom:'Automatycznie',scopeL:'Które lekcje?',scOne:'Tylko ta lekcja',scFollow:'Ta i następne ({n})',
+ mvNoteL:'Wiadomość (nieobowiązkowo)',mvNow:'Zmień od razu, bez prośby o potwierdzenie',mvInfoS:'Rodzina dostanie prośbę o potwierdzenie. Do tego czasu lekcja zostaje w starym terminie, a nowy jest zarezerwowany.',mvInfoP:'Studio potwierdzi zmianę. Do tego czasu lekcja zostaje w starym terminie, a nowy termin jest zarezerwowany dla Ciebie.',
+ reqSent:'Prośba wysłana — czekamy na potwierdzenie',sendReq:'Wyślij prośbę',e_noroom:'Brak wolnej sali',e_amount:'Kwota nie może być mniejsza niż wybrane pozycje',
+ mvStudio:'Studio proponuje nowy termin',mvFamily:'Rodzina prosi o nowy termin',andNext:'i {n} kolejne',decline:'Odrzuć',accept:'Akceptuj',withdraw:'Wycofaj prośbę',waitConfirm:'Czeka na potwierdzenie',
+ mvAccepted:'Nowy termin potwierdzony',mvDeclined:'Prośba odrzucona',mvTitle:'Prośby o zmianę terminu',answerL:'Odpowiedź (nieobowiązkowo)',st_req:'Prośba',
+ wkWeek:'Tydzień',wkDay:'Dzień · sale',byT:'Nauczyciele',byR:'Sale',rehearsal:'Próba',gBlock:'Zajęte (Google)',noRoomCol:'Bez sali',clickRoom:'Kliknij wolne miejsce w kolumnie sali, aby zapisać ucznia do tej sali.',noRoomsYet:'Dodaj sale w zakładce Adresy i sale.',
+ pSmall:'1–2 osoby',pGroup:'Zespół (3+ os.)',capL:'Maks. osób',noRooms:'Studio nie udostępnia jeszcze sal do prób.',peopleL:'Ile osób',
+ a_room:'Rezerwacje sal',a_kids:'Uczniowie',docReg:'Regulamin',docImg:'Zgoda na wizerunek',docHint:'Zaznacz, gdy rodzic podpisze papierowy dokument. Zmieniać może tylko administrator.',signed:'podpisane',docImgYes:'Wizerunek: tak',docImgNo:'Wizerunek: nie',
+ a_places:'Adresy i sale',addLoc:'Dodaj adres',addRoom:'Dodaj salę',placesHint:'Sale przypisujesz do lekcji i grup. Sale oznaczone „do prób” rodziny widzą w zakładce Sala prób — ze zdjęciami, opisem i cenami.',
+ rehTag:'Próby',noRoomsLoc:'Brak sal pod tym adresem.',inactiveLocs:'Ukryte adresy',locName:'Nazwa',locAddr:'Adres',activeLoc:'Adres aktywny',activeRoom:'Sala aktywna',removeHint:'Odznacz, aby ukryć. Historia zajęć zostaje.',
+ roomName:'Nazwa sali',roomColor:'Kolor w kalendarzu',roomDesc:'Opis',roomDescPh:'Wyposażenie, wielkość, dla kogo',photos:'Zdjęcia',addPhoto:'Dodaj zdjęcia',photoDel:'Usuń zdjęcie',noPhotos:'Brak zdjęć',uploading:'Wysyłanie zdjęcia…',
+ roomReh:'Do wynajęcia na próby (widoczna dla rodzin)',priceSmall:'Cena za godzinę, 1–2 os. (zł)',priceGroup:'Cena za godzinę, zespół (zł)',gcalId:'ID kalendarza Google',gcalHint:'Np. abc123@group.calendar.google.com. Kalendarz musi być udostępniony kontu synchronizacji. Puste = bez synchronizacji.',
+ subjects:'Przedmioty',subjHint:'Przedmioty muzyczne i plastyczne. Nieaktywne nie pojawiają się przy zapisie.',k_music:'Muzyka',k_art:'Plastyka',k_other:'Inne',off:'wyłączony',addSubj:'Dodaj przedmiot',subjId:'Kod (a–z, bez spacji)',namePl:'Nazwa (PL)',nameEn:'Nazwa (EN)',nameUk:'Nazwa (UA)',subjKind:'Rodzaj',subjActive:'Aktywny — można zapisywać',
+ tColor:'Kolor',tLocs:'Adresy i godziny pracy',remAddr:'Usuń adres',noAddr:'Brak adresów — nauczyciel nie przyjmuje zapisów.',addAddr:'Dodaj adres',payL:'Udział w przychodzie',payIndiv:'Lekcje indywidualne (%)',payGroup:'Grupy (%)',
+ a_tstats:'Rozliczenia',ts_note:'Naliczenia za miesiąc: nieodwołane lekcje indywidualne (bez próbnych) i grupy według zapisów. Procent ustawiasz w zakładce Nauczyciele.',ts_rev:'Przychód',ts_pay:'Do wypłaty',ts_studio:'Zostaje w studiu',ts_lessons:'Lekcje · zajęcia grup',ts_hours:'Godziny',ts_indiv:'Indywidualne',ts_group:'Grupy',ts_share:'Udział',ts_done:'odbyte',ts_sessions:'gr.',ts_paidShare:'opłacone',ts_total:'Razem',
+ recPay:'Zarejestruj wpłatę',recPayT:'Nowa wpłata',p_transfer:'Przelewem',topUp:'Wpłata na saldo',payItems:'Za co',noItems:'Brak nieopłaconych pozycji — wpłata trafi na saldo.',methodL:'Sposób płatności',m_transfer:'Przelew',m_card:'Karta (terminal)',m_other:'Inne',
+ amountL:'Kwota (zł)',payDate:'Data wpłaty',amountHint:'Nadwyżka ponad wybrane pozycje trafi na saldo rodziny.',payNote:'Notatka',payNotePh:'Np. tytuł przelewu',recorded:'Wpłata zapisana',
+ gcalSet:'Lekcje trafiają do kalendarzy Google sal i nauczycieli, a wydarzenia dodane w Google blokują ten czas tutaj. Instrukcja: README → Google Calendar.',
+ demoRoom:'Przykładowy opis — zmień go w panelu studia (Adresy i sale): wyposażenie, wielkość, dla kogo.'});
+Object.assign(TX.en,{sub:'Music & art · Kraków',instrument:'Subject',mainInstr:'Main subject',instrs:'Subjects',
+ nav_room:'Rehearsal',roomL:'Room',autoRoom:'Automatic',scopeL:'Which lessons?',scOne:'This lesson only',scFollow:'This and following ({n})',
+ mvNoteL:'Message (optional)',mvNow:'Change now, without asking for confirmation',mvInfoS:'The family gets a request to confirm. Until then the lesson stays at the old time and the new time is held.',mvInfoP:'The studio will confirm. Until then the lesson stays at the old time and the new time is held for you.',
+ reqSent:'Request sent — waiting for confirmation',sendReq:'Send request',e_noroom:'No free room',e_amount:'The amount can\'t be lower than the selected items',
+ mvStudio:'The studio suggests a new time',mvFamily:'The family asks for a new time',andNext:'and {n} more',decline:'Decline',accept:'Accept',withdraw:'Withdraw request',waitConfirm:'Waiting for confirmation',
+ mvAccepted:'New time confirmed',mvDeclined:'Request declined',mvTitle:'Requests to change the time',answerL:'Reply (optional)',st_req:'Request',
+ wkWeek:'Week',wkDay:'Day · rooms',byT:'Teachers',byR:'Rooms',rehearsal:'Rehearsal',gBlock:'Busy (Google)',noRoomCol:'No room',clickRoom:'Click a free spot in a room column to book a student into that room.',noRoomsYet:'Add rooms in Addresses & rooms.',
+ pSmall:'1–2 people',pGroup:'Band (3+)',capL:'Max people',noRooms:'The studio has no rehearsal rooms to rent yet.',peopleL:'How many people',
+ a_room:'Room bookings',a_kids:'Students',docReg:'Studio rules',docImg:'Image consent',docHint:'Tick once the parent signs the paper document. Only the admin can change it.',signed:'signed',docImgYes:'Image: yes',docImgNo:'Image: no',
+ a_places:'Addresses & rooms',addLoc:'Add address',addRoom:'Add room',placesHint:'Rooms are assigned to lessons and groups. Rooms marked “for rehearsals” are shown to families in the Rehearsal tab, with photos, description and prices.',
+ rehTag:'Rehearsals',noRoomsLoc:'No rooms at this address.',inactiveLocs:'Hidden addresses',locName:'Name',locAddr:'Address',activeLoc:'Address active',activeRoom:'Room active',removeHint:'Untick to hide it. Class history stays.',
+ roomName:'Room name',roomColor:'Calendar colour',roomDesc:'Description',roomDescPh:'Equipment, size, who it suits',photos:'Photos',addPhoto:'Add photos',photoDel:'Remove photo',noPhotos:'No photos',uploading:'Uploading photo…',
+ roomReh:'For rent as a rehearsal room (shown to families)',priceSmall:'Price per hour, 1–2 people (zł)',priceGroup:'Price per hour, band (zł)',gcalId:'Google Calendar ID',gcalHint:'E.g. abc123@group.calendar.google.com. Share the calendar with the sync account. Empty = no sync.',
+ subjects:'Subjects',subjHint:'Music and art subjects. Inactive ones are hidden when booking.',k_music:'Music',k_art:'Art',k_other:'Other',off:'off',addSubj:'Add subject',subjId:'Code (a–z, no spaces)',namePl:'Name (PL)',nameEn:'Name (EN)',nameUk:'Name (UA)',subjKind:'Kind',subjActive:'Active — open for booking',
+ tColor:'Colour',tLocs:'Addresses and working hours',remAddr:'Remove address',noAddr:'No addresses — the teacher takes no bookings.',addAddr:'Add address',payL:'Revenue share',payIndiv:'Individual lessons (%)',payGroup:'Groups (%)',
+ a_tstats:'Teacher pay',ts_note:'Month totals: individual lessons not cancelled (trials excluded) and groups by enrolment. Set the % in Teachers.',ts_rev:'Revenue',ts_pay:'To pay out',ts_studio:'Stays with the studio',ts_lessons:'Lessons · group classes',ts_hours:'Hours',ts_indiv:'Individual',ts_group:'Groups',ts_share:'Share',ts_done:'held',ts_sessions:'gr.',ts_paidShare:'paid',ts_total:'Total',
+ recPay:'Record payment',recPayT:'New payment',p_transfer:'By transfer',topUp:'Balance top-up',payItems:'For',noItems:'No unpaid items — the payment goes to the balance.',methodL:'Method',m_transfer:'Bank transfer',m_card:'Card (terminal)',m_other:'Other',
+ amountL:'Amount (zł)',payDate:'Payment date',amountHint:'Anything above the selected items goes to the family balance.',payNote:'Note',payNotePh:'E.g. transfer title',recorded:'Payment recorded',
+ gcalSet:'Lessons go to the Google calendars of rooms and teachers, and events added in Google block that time here. Setup: README → Google Calendar.',
+ demoRoom:'Sample description — change it in the studio panel (Addresses & rooms): equipment, size, who it suits.'});
+Object.assign(TX.uk,{sub:'Музика і мистецтво · Краків',instrument:'Предмет',mainInstr:'Основний предмет',instrs:'Предмети',
+ nav_room:'Репточка',roomL:'Кабінет',autoRoom:'Автоматично',scopeL:'Які уроки?',scOne:'Лише цей урок',scFollow:'Цей і наступні ({n})',
+ mvNoteL:'Повідомлення (необов\'язково)',mvNow:'Змінити одразу, без запиту на підтвердження',mvInfoS:'Родина отримає запит на підтвердження. До того урок лишається в старий час, а новий час заброньовано.',mvInfoP:'Студія підтвердить зміну. До того урок лишається в старий час, а новий час заброньовано для вас.',
+ reqSent:'Запит надіслано — чекаємо на підтвердження',sendReq:'Надіслати запит',e_noroom:'Немає вільного кабінету',e_amount:'Сума не може бути меншою за вибрані позиції',
+ mvStudio:'Студія пропонує новий час',mvFamily:'Родина просить новий час',andNext:'і ще {n}',decline:'Відхилити',accept:'Прийняти',withdraw:'Відкликати запит',waitConfirm:'Чекає на підтвердження',
+ mvAccepted:'Новий час підтверджено',mvDeclined:'Запит відхилено',mvTitle:'Запити на зміну часу',answerL:'Відповідь (необов\'язково)',st_req:'Запит',
+ wkWeek:'Тиждень',wkDay:'День · кабінети',byT:'Викладачі',byR:'Кабінети',rehearsal:'Репетиція',gBlock:'Зайнято (Google)',noRoomCol:'Без кабінету',clickRoom:'Клацніть вільне місце в колонці кабінету, щоб записати учня туди.',noRoomsYet:'Додайте кабінети в «Адреси і кабінети».',
+ pSmall:'1–2 особи',pGroup:'Гурт (3+)',capL:'Макс. осіб',noRooms:'Студія ще не здає кабінети для репетицій.',peopleL:'Скільки осіб',
+ a_room:'Бронювання кабінетів',a_kids:'Учні',docReg:'Правила студії',docImg:'Згода на зображення',docHint:'Позначте, коли батьки підпишуть паперовий документ. Змінювати може лише адміністратор.',signed:'підписано',docImgYes:'Зображення: так',docImgNo:'Зображення: ні',
+ a_places:'Адреси і кабінети',addLoc:'Додати адресу',addRoom:'Додати кабінет',placesHint:'Кабінети призначаються урокам і групам. Кабінети «для репетицій» родини бачать у вкладці «Репточка» — з фото, описом і цінами.',
+ rehTag:'Репетиції',noRoomsLoc:'За цією адресою немає кабінетів.',inactiveLocs:'Приховані адреси',locName:'Назва',locAddr:'Адреса',activeLoc:'Адреса активна',activeRoom:'Кабінет активний',removeHint:'Зніміть позначку, щоб приховати. Історія занять лишається.',
+ roomName:'Назва кабінету',roomColor:'Колір у календарі',roomDesc:'Опис',roomDescPh:'Обладнання, розмір, для кого',photos:'Фото',addPhoto:'Додати фото',photoDel:'Видалити фото',noPhotos:'Немає фото',uploading:'Завантаження фото…',
+ roomReh:'Здається для репетицій (видно родинам)',priceSmall:'Ціна за годину, 1–2 особи (зл)',priceGroup:'Ціна за годину, гурт (зл)',gcalId:'ID календаря Google',gcalHint:'Напр. abc123@group.calendar.google.com. Календар треба надати акаунту синхронізації. Порожньо = без синхронізації.',
+ subjects:'Предмети',subjHint:'Музичні та художні предмети. Неактивні не показуються під час запису.',k_music:'Музика',k_art:'Мистецтво',k_other:'Інше',off:'вимкнено',addSubj:'Додати предмет',subjId:'Код (a–z, без пробілів)',namePl:'Назва (PL)',nameEn:'Назва (EN)',nameUk:'Назва (UA)',subjKind:'Вид',subjActive:'Активний — можна записуватись',
+ tColor:'Колір',tLocs:'Адреси та години роботи',remAddr:'Прибрати адресу',noAddr:'Немає адрес — викладач не приймає записів.',addAddr:'Додати адресу',payL:'Частка доходу',payIndiv:'Індивідуальні уроки (%)',payGroup:'Групи (%)',
+ a_tstats:'Розрахунки',ts_note:'Нарахування за місяць: нескасовані індивідуальні уроки (без пробних) і групи за записами. Відсоток задається у вкладці «Викладачі».',ts_rev:'Дохід',ts_pay:'До виплати',ts_studio:'Лишається студії',ts_lessons:'Уроки · групові заняття',ts_hours:'Години',ts_indiv:'Індивідуальні',ts_group:'Групи',ts_share:'Частка',ts_done:'проведено',ts_sessions:'гр.',ts_paidShare:'оплачено',ts_total:'Разом',
+ recPay:'Записати оплату',recPayT:'Нова оплата',p_transfer:'Переказом',topUp:'Поповнення балансу',payItems:'За що',noItems:'Немає неоплачених позицій — оплата піде на баланс.',methodL:'Спосіб оплати',m_transfer:'Переказ',m_card:'Картка (термінал)',m_other:'Інше',
+ amountL:'Сума (зл)',payDate:'Дата оплати',amountHint:'Сума понад вибрані позиції піде на баланс родини.',payNote:'Нотатка',payNotePh:'Напр. призначення переказу',recorded:'Оплату записано',
+ gcalSet:'Уроки потрапляють у Google-календарі кабінетів і викладачів, а події, додані в Google, блокують цей час тут. Інструкція: README → Google Calendar.',
+ demoRoom:'Приклад опису — змініть його в панелі студії (Адреси і кабінети): обладнання, розмір, для кого.'});
 const RULES_URL='https://grabagitstudio.pl/';
 const tl=k=>t(k).replace('{a}',`<a href="${RULES_URL}" target="_blank" rel="noopener">`).replace('{/a}','</a>');
-const KEY='gag.db.v6';
+const KEY='gag.db.v7';
 const DEF={price:{30:70,45:100,60:130},rent:50,cancelH:24,dueDay:10,trial:true,room:{price:50,promo:30,code:'solo',open:9,close:22}};
 const ROOMC='#56607a';
 function seed(){
@@ -238,13 +299,14 @@ const price=d=>+db.settings.price[d];
 const hm=s=>s?String(s).slice(0,5):s;
 const mapUser=u=>({id:u.id,role:u.role,name:u.name,phone:u.phone,email:u.email,credit:u.credit,lang:u.lang,created:String(u.created_at||'').slice(0,10),teacherId:u.teacher_id||null,consKnown:'rodo_at' in u,rodo:u.rodo_at?String(u.rodo_at).slice(0,10):null,photo:!!u.photo_consent});
 const mapSet=st=>({price:st.price,rent:st.rent,cancelH:st.cancel_h,dueDay:st.due_day,stub:st.stub_payments,trial:st.trial_enabled!==false,room:{price:st.room_price??DEF.room.price,promo:st.room_promo_price??DEF.room.promo,code:st.room_promo_code??DEF.room.code,open:st.room_open??DEF.room.open,close:st.room_close??DEF.room.close}});
-const mapLes=(l,stf)=>({cancelNote:l.cancel_note||'',cancelledBy:l.cancelled_by||'',cancelledAt:l.cancelled_at||null,id:l.id,kidId:l.kid_id,teacherId:l.teacher_id,instrument:l.instrument,date:l.date,start:hm(l.start),dur:l.dur,price:l.price||0,status:l.status,paid:stf?true:l.paid,trial:!!l.trial,attended:l.attended??null,note:l.note||''});
-const mapRoom=x=>({id:x.id,parentId:x.user_id,date:x.date,start:hm(x.start),hours:x.hours,price:x.price,promo:x.promo,band:x.band||'',status:x.status,paid:x.paid});
+const mapLes=(l,stf)=>({roomId:l.room_id||null,seriesId:l.series_id||null,cancelNote:l.cancel_note||'',cancelledBy:l.cancelled_by||'',cancelledAt:l.cancelled_at||null,id:l.id,kidId:l.kid_id,teacherId:l.teacher_id,instrument:l.instrument,date:l.date,start:hm(l.start),dur:l.dur,price:l.price||0,status:l.status,paid:stf?true:l.paid,trial:!!l.trial,attended:l.attended??null,note:l.note||''});
+const mapRoom=x=>({roomId:x.room_id||null,people:x.people||1,id:x.id,parentId:x.user_id,date:x.date,start:hm(x.start),hours:x.hours,price:x.price,promo:x.promo,band:x.band||'',status:x.status,paid:x.paid});
 const R=async(fn,args)=>{const {data,error}=await sb.rpc(fn,args);if(error)throw error;return data};
 const T=async q=>{const {data,error}=await q;if(error)throw error;return data};
 const Live={
  async me(){const {data:{session}}=await sb.auth.getSession();if(!session)return null;return mapUser(await T(sb.from('profiles').select('*').eq('id',session.user.id).single()))},
- async load(){
+ async load(){await Live.load0();await Live.loadV5()},
+ async load0(){
   const role=me&&me.role,adm=role==='admin',stf=role==='staff',studio=adm||stf,t0=ymd(addD(new Date(),-7)),t1=ymd(addD(new Date(),80)),none=Promise.resolve({data:[]});
   if(role==='teacher')return Live.loadTeacher();
   const r=await Promise.all([sb.from('settings').select('*').single(),sb.from('teachers').select('*').order('sort'),sb.from('groups').select('*').order('name'),sb.from('kids').select('*').order('created_at'),sb.from('enrollments').select('*'),
@@ -260,23 +322,56 @@ const Live={
   r.slice(13).forEach(x=>{if(x.error){console.warn('optional data unavailable',x.error.message);x.data=[];x.error=null}});
   const bad=r.find(x=>x.error);if(bad)throw bad.error;
   const [st,te,gr,ki,en,le,ov,ab,pa,pi,pr,bu,co,nw,evs,rb,sn,rbz]=r.map(x=>x.data||[]);
-  db={settings:mapSet(st),rooms:rb.map(mapRoom),snotes:Object.fromEntries(sn.map(n=>[n.session_id,n.note])),roomBusy:rbz.map(x=>({id:x.id,date:x.date,start:hm(x.start),hours:x.hours,status:'booked'})),
-   teachers:te.filter(x=>x.active).map(x=>({id:x.id,name:x.name,instr:x.instr||[],color:x.color,hours:x.hours||{},bio:x.bio||''})),
-   groups:gr.map(g=>({id:g.id,name:g.name,instrument:g.instrument,teacherId:g.teacher_id,dur:g.dur,cap:g.cap,billing:g.billing,price:g.price,days:g.days||[],active:g.active})),
-   kids:ki.map(k=>({id:k.id,parentId:k.parent_id,name:k.name,year:k.birth_year||'',instrument:k.instrument,color:k.color,archived:!!k.archived_at})),
+  db={settings:mapSet(st),rooms:rb.map(mapRoom),snotes:Object.fromEntries(sn.map(n=>[n.session_id,n.note])),roomBusy:rbz.map(x=>({roomId:x.room_id,date:x.date,start:hm(x.start),dur:x.dur||x.hours*60})),
+   teachers:te.filter(x=>x.active).map(x=>({id:x.id,name:x.name,instr:x.instr||[],color:x.color,hours:x.hours||{},bio:x.bio||'',locHours:x.loc_hours||{}})),
+   groups:gr.map(g=>({id:g.id,name:g.name,instrument:g.instrument,teacherId:g.teacher_id,dur:g.dur,cap:g.cap,billing:g.billing,price:g.price,days:g.days||[],active:g.active,roomId:g.room_id||null})),
+   kids:ki.map(k=>({id:k.id,parentId:k.parent_id,name:k.name,year:k.birth_year||'',instrument:k.instrument,color:k.color,archived:!!k.archived_at,docImage:!!k.doc_image,docReg:!!k.doc_regulamin})),
    enr:en.map(e=>({id:e.id,groupId:e.group_id,kidId:e.kid_id,from:e.from_month,since:e.since,to:e.to_month})),
    lessons:le.map(l=>mapLes(l,stf)),
    ovr:Object.fromEntries(ov.map(o=>[o.session_id,Object.assign({},o.date?{date:o.date}:{},o.start?{start:hm(o.start)}:{},o.cancelled?{cancelled:true}:{})])),
    abs:Object.fromEntries(ab.map(a=>[a.session_id+':'+a.kid_id,true])),
-   payments:pa.map(p=>({id:p.id,parentId:p.parent_id,date:p.date,items:p.items||[],rent:p.rent,total:p.total,credit:p.credit,method:p.method,invoice:p.invoice||false})),
+   payments:pa.map(p=>({id:p.id,parentId:p.parent_id,date:p.date,items:p.items||[],rent:p.rent,total:p.total,credit:p.credit,method:p.method,note:p.note||'',invoice:p.invoice||false})),
    paid:Object.fromEntries(pi.map(p=>[p.key,p.payment_id||1])),
    users:pr.map(mapUser),busy:[],counts:{},
    news:nw.map(n=>({id:n.id,title:n.title,body:n.body,pinned:n.pinned,published:n.published,created:n.created_at})),
    events:evs.map(e=>({id:e.id,name:e.name,userId:e.user_id,app:e.app,props:e.props||{},path:e.path,ua:e.ua,at:e.created_at}))};
   const own=new Map(db.lessons.map(l=>[l.id,l]));
-  db.busy=bu.map(b=>({id:b.id,teacherId:b.teacher_id,date:b.date,start:hm(b.start),dur:b.dur,status:'booked',kidId:own.get(b.id)?.kidId||null}));
+  db.busy=bu.map(b=>({roomId:b.room_id||null,id:b.id,teacherId:b.teacher_id,date:b.date,start:hm(b.start),dur:b.dur,status:'booked',kidId:own.get(b.id)?.kidId||null}));
   co.forEach(c=>{db.counts[c.group_id+'|'+c.month]=c.n});
   me=db.users.find(u=>u.id===me.id)||me;
+ },
+ async loadV5(){
+  const role=me&&me.role,adm=role==='admin',studio=isStaffRole(role),none=Promise.resolve({data:[]}),since=new Date(Date.now()-14*864e5).toISOString();
+  const r=await Promise.all([sb.from('subjects').select('*'),sb.from('locations').select('*'),sb.from('rooms').select('*'),
+   sb.from('move_requests').select('*,move_items(*)').or(`status.eq.pending,decided_at.gte.${since}`).order('created_at',{ascending:false}).limit(300),
+   studio?sb.from('gcal_blocks').select('*').gte('ends_at',since):none,adm?sb.from('teacher_pay').select('*'):none,adm?sb.from('gcal_calendars').select('*'):none]);
+  r.forEach(x=>{if(x.error){console.warn('v5 data unavailable',x.error.message);x.data=null;x.error=null}});
+  const [su,lo,ro,mv,bl,tp,gc]=r.map(x=>x.data);
+  db.subjects=(su||[]).map(x=>({id:x.id,name_pl:x.name_pl,name_en:x.name_en,name_uk:x.name_uk,kind:x.kind,sort:x.sort,active:x.active}));
+  db.locs=(lo||[]).map(x=>({id:x.id,name:x.name,address:x.address,sort:x.sort,active:x.active}));
+  db.spaces=(ro||[]).map(x=>({id:x.id,locationId:x.location_id,name:x.name,color:x.color,description:x.description||'',photos:x.photos||[],rehearsal:x.rehearsal,priceSmall:x.price_small,priceGroup:x.price_group,capacity:x.capacity,sort:x.sort,active:x.active}));
+  db.moves=(mv||[]).map(m=>({id:m.id,lessonId:m.lesson_id,scope:m.scope,byRole:m.by_role,by:m.requested_by,note:m.note||'',status:m.status,created:m.created_at,decided:m.decided_at,answer:m.answer||'',
+   items:(m.move_items||[]).map(i=>({lessonId:i.lesson_id,oldDate:i.old_date,oldStart:hm(i.old_start),oldRoom:i.old_room,oldTeacher:i.old_teacher,newDate:i.new_date,newStart:hm(i.new_start),newRoom:i.new_room,newTeacher:i.new_teacher})).sort((a,b)=>a.newDate.localeCompare(b.newDate))}));
+  db.blocks=(bl||[]).map(b=>({id:b.id,roomId:b.room_id,teacherId:b.teacher_id,title:b.title,start:b.starts_at,end:b.ends_at}));
+  db.tpay=Object.fromEntries((tp||[]).map(x=>[x.teacher_id,{indiv:+x.pay_indiv,group:+x.pay_group}]));
+  db.gcal=Object.fromEntries((gc||[]).map(x=>[x.entity+':'+x.entity_id,x.calendar_id]));
+ },
+ requestMove:(id,scope,date,start,room,tch,note,now)=>R('request_move',{p_lesson:id,p_scope:scope,p_date:date,p_start:start,p_room:room||null,p_teacher:tch||null,p_note:note||null,p_now:!!now}),
+ decideMove:(id,acc,ans)=>R('decide_move',{p_request:id,p_accept:acc,p_answer:ans||null}),
+ recordPayment:(pid,keys,method,amount,note,date)=>R('record_payment',{p_parent:pid,p_keys:keys,p_method:method,p_amount:amount,p_note:note||null,p_date:date}),
+ setDocs:(kid,row)=>T(sb.from('kids').update(row).eq('id',kid)),
+ saveLoc:(id,x)=>id==='new'?T(sb.from('locations').insert(x)):T(sb.from('locations').update(x).eq('id',id)),
+ setGcal:(e,id,cal)=>cal?T(sb.from('gcal_calendars').upsert({entity:e,entity_id:id,calendar_id:cal})):T(sb.from('gcal_calendars').delete().eq('entity',e).eq('entity_id',id)),
+ async saveSpace(id,x,gcal){
+  const row={location_id:x.locationId,name:x.name,color:x.color,description:x.description,photos:x.photos,rehearsal:x.rehearsal,price_small:x.priceSmall,price_group:x.priceGroup,capacity:x.capacity,active:x.active,sort:x.sort};
+  let rid=id;if(id==='new'){const d=await T(sb.from('rooms').insert(row).select('id').single());rid=d.id}else await T(sb.from('rooms').update(row).eq('id',id));
+  if(gcal!==undefined)await Live.setGcal('room',rid,gcal);
+ },
+ saveSubj:(id,x)=>id==='new'?T(sb.from('subjects').insert(x)):T(sb.from('subjects').update(x).eq('id',id)),
+ async saveTeacher5(id,x,pay,gcal){
+  await T(sb.from('teachers').update({name:x.name,instr:x.instr,loc_hours:x.locHours,hours:x.hours,bio:x.bio,color:x.color}).eq('id',id));
+  if(pay)await T(sb.from('teacher_pay').upsert({teacher_id:id,pay_indiv:pay.indiv,pay_group:pay.group}));
+  if(gcal!==undefined)await Live.setGcal('teacher',id,gcal);
  },
  async loadTeacher(){
   const r=await Promise.all([sb.from('settings').select('*').single(),sb.from('teachers').select('*').order('sort'),sb.from('groups').select('*').order('name'),sb.from('session_overrides').select('*'),
@@ -286,9 +381,9 @@ const Live={
   const bad=r.find(x=>x.error);if(bad)throw bad.error;
   const [st,te,gr,ov,d,nw]=r.map(x=>x.data||[]);
   db={settings:mapSet(st),teacherId:d.teacher_id,
-   teachers:te.filter(x=>x.active).map(x=>({id:x.id,name:x.name,instr:x.instr||[],color:x.color,hours:x.hours||{},bio:x.bio||''})),
-   groups:gr.map(g=>({id:g.id,name:g.name,instrument:g.instrument,teacherId:g.teacher_id,dur:g.dur,cap:g.cap,billing:g.billing,price:g.price,days:g.days||[],active:g.active})),
-   kids:(d.kids||[]).map(k=>({id:k.id,parentId:k.parent_id,name:k.name,year:k.birth_year||'',instrument:k.instrument,color:k.color})),
+   teachers:te.filter(x=>x.active).map(x=>({id:x.id,name:x.name,instr:x.instr||[],color:x.color,hours:x.hours||{},bio:x.bio||'',locHours:x.loc_hours||{}})),
+   groups:gr.map(g=>({id:g.id,name:g.name,instrument:g.instrument,teacherId:g.teacher_id,dur:g.dur,cap:g.cap,billing:g.billing,price:g.price,days:g.days||[],active:g.active,roomId:g.room_id||null})),
+   kids:(d.kids||[]).map(k=>({id:k.id,parentId:k.parent_id,name:k.name,year:k.birth_year||'',instrument:k.instrument,color:k.color,docImage:!!k.doc_image,docReg:!!k.doc_regulamin})),
    enr:(d.enrollments||[]).map(e=>({id:e.id,groupId:e.group_id,kidId:e.kid_id,from:e.from_month,since:e.since,to:e.to_month})),
    lessons:(d.lessons||[]).map(l=>mapLes(l,true)),
    ovr:Object.fromEntries(ov.map(o=>[o.session_id,Object.assign({},o.date?{date:o.date}:{},o.start?{start:hm(o.start)}:{},o.cancelled?{cancelled:true}:{})])),
@@ -298,16 +393,15 @@ const Live={
    payments:[],paid:{},busy:[],counts:{},events:[],rooms:[],roomBusy:[],
    news:nw.map(n=>({id:n.id,title:n.title,body:n.body,pinned:n.pinned,published:n.published,created:n.created_at}))};
  },
- book:(kid,tch,ins,dur,start,dates,trial)=>R('book_lessons',{p_kid:kid,p_teacher:tch,p_instrument:ins,p_dur:dur,p_start:start,p_dates:dates,...(trial?{p_trial:true}:{})}),
+ book:(kid,tch,ins,dur,start,dates,trial,room)=>R('book_lessons',{p_kid:kid,p_teacher:tch,p_instrument:ins,p_dur:dur,p_start:start,p_dates:dates,...(trial?{p_trial:true}:{}),...(room?{p_room:room}:{})}),
  note:(id,att,note)=>R('set_lesson_note',{p_id:id,p_attended:att,p_note:note}),
  snote:(sid,note)=>R('set_session_note',{p_session:sid,p_note:note}),
- bookRoom:x=>R('book_room',{p_date:x.date,p_start:x.start,p_hours:x.hours,p_promo:x.promo||'',p_band:x.band||''}),
+ bookRoom:x=>R('book_room',{p_room:x.roomId,p_date:x.date,p_start:x.start,p_hours:x.hours,p_people:x.people,p_band:x.band||''}),
  cancelRoom:id=>R('cancel_room',{p_id:id}),
  createUser:(email,pass,name,role,tid)=>R('admin_create_user',{p_email:email,p_password:pass,p_name:name,p_role:role,p_teacher:tid}),
  setPass:(uid,pass)=>R('admin_set_password',{p_user:uid,p_password:pass}),
  consent:(rodo,photo)=>T(sb.from('profiles').update(Object.assign({photo_consent:photo},rodo?{rodo_at:new Date().toISOString()}:{})).eq('id',me.id)),
- move:(id,date,start,tch)=>R('move_lesson',{p_id:id,p_date:date,p_start:start,p_teacher:tch}),
- cancel:(id,note)=>R('cancel_lesson',{p_id:id,...(note?{p_note:note}:{})}),
+ cancel:(id,note,scope)=>R('cancel_lesson',{p_id:id,...(note?{p_note:note}:{}),...(scope&&scope!=='one'?{p_scope:scope}:{})}),
  join:(g,kid,m)=>R('join_group',{p_group:g,p_kid:kid,p_month:m}),
  leave:e=>R('leave_group',{p_enr:e}),
  absence:(sid,kid,on)=>on?T(sb.from('absences').insert({session_id:sid,kid_id:kid})):T(sb.from('absences').delete().eq('session_id',sid).eq('kid_id',kid)),
@@ -320,7 +414,7 @@ const Live={
  cash:(pid,keys)=>R('cash_payment',{p_parent:pid,p_keys:keys}),
  saveTeacher:(id,x)=>T(sb.from('teachers').update({name:x.name,instr:x.instr,hours:x.hours,bio:x.bio}).eq('id',id)),
  addTeacher:x=>T(sb.from('teachers').insert({name:x.name,instr:x.instr,color:x.color,hours:x.hours,sort:x.sort})),
- saveGroup:(id,g)=>{const row={name:g.name,instrument:g.instrument,teacher_id:g.teacherId,dur:g.dur,cap:g.cap,billing:g.billing,price:g.price,days:g.days,active:g.active};return id==='new'?T(sb.from('groups').insert(row)):T(sb.from('groups').update(row).eq('id',id))},
+ saveGroup:(id,g)=>{const row={name:g.name,instrument:g.instrument,teacher_id:g.teacherId,dur:g.dur,cap:g.cap,billing:g.billing,price:g.price,days:g.days,active:g.active,room_id:g.roomId||null};return id==='new'?T(sb.from('groups').insert(row)):T(sb.from('groups').update(row).eq('id',id))},
  moveSession:(sid,date,start)=>T(sb.from('session_overrides').upsert({session_id:sid,date,start,cancelled:false})),
  cancelSession:sid=>R('cancel_session',{p_session:sid}),
  restoreSession:sid=>T(sb.from('session_overrides').update({cancelled:false}).eq('session_id',sid)),
@@ -332,7 +426,7 @@ const Live={
  delNews:id=>T(sb.from('news').delete().eq('id',id)),
  saveKid:(id,k)=>{const row={name:k.name,birth_year:k.year||null,instrument:k.instrument,color:k.color};return id==='new'?T(sb.from('kids').insert({...row,parent_id:me.id})):T(sb.from('kids').update(row).eq('id',id))}
 };
-const ERRS=[['slot taken','e_slot'],['group is full','full'],['already in group','inGroup'],['too late to move','lateNote'],['already paid','e_paid'],['Invalid login','errBad'],['already registered','errExists'],['Password should','e_pass'],['Email not confirmed','confirmEmail'],['rate limit','e_rate'],['Failed to fetch','offline'],['trial only','e_trial'],['switched off','e_trialOff'],['opening hours','e_open']];
+const ERRS=[['slot taken','e_slot'],['group is full','full'],['already in group','inGroup'],['too late to move','lateNote'],['already paid','e_paid'],['Invalid login','errBad'],['already registered','errExists'],['Password should','e_pass'],['Email not confirmed','confirmEmail'],['rate limit','e_rate'],['Failed to fetch','offline'],['trial only','e_trial'],['no free room','e_noroom'],['room taken','e_slot'],['another address','e_addr'],['amount is lower','e_amount'],['request is closed','mvClosed'],['only the studio','e_studio'],['switched off','e_trialOff'],['opening hours','e_open']];
 const errText=e=>{const m=String(e?.message||e||'');const hit=ERRS.find(([k])=>m.includes(k));return hit?t(hit[1]):t('e_generic')+(m?': '+m.slice(0,120):'')};
 async function liveDo(fn,msg,after){
  try{const r=await fn();await Live.load();if(after)after(r);else closeSheet();if(msg)toast(typeof msg==='function'?msg(r):msg);render();return r}
@@ -418,7 +512,7 @@ function genSessions(from,to){
    for(const s of g.days)if(s.dow===dw){
     const orig=ymd(d),id=g.id+'@'+orig,ov=db.ovr[id]||{},date=ov.date||orig,start=ov.start||s.start;
     if(date<from||date>to)continue;
-    out.push({kind:'group',id,groupId:g.id,teacherId:g.teacherId,instrument:g.instrument,date,start,dur:g.dur,status:ov.cancelled?'cancelled':'booked',orig,moved:!!ov.date});
+    out.push({kind:'group',id,groupId:g.id,teacherId:g.teacherId,instrument:g.instrument,date,start,dur:g.dur,status:ov.cancelled?'cancelled':'booked',orig,moved:!!ov.date,roomId:g.roomId||null});
    }
   }
  }
@@ -440,23 +534,17 @@ const isRoom=x=>x.kind==='room';
 const roomItem=r=>({...r,kind:'room',dur:r.hours*60});
 const absKey=x=>x.id+':'+x.kidId;
 function itemPaid(x){if(!isGrp(x))return x.paid;const g=group(x.groupId);return g.billing==='month'?isPaid(subKey(x.enrId,x.orig.slice(0,7))):isPaid(sesKey(x.id,x.kidId))}
-function busyOn(date,tid,kidId,ex){
- const src=LIVE&&!isStudio()?db.busy:db.lessons;
- const a=src.filter(l=>l.date===date&&live(l)&&l.id!==ex&&(l.teacherId===tid||l.kidId===kidId));
- const b=genSessions(date,date).filter(s=>live(s)&&(s.teacherId===tid||(kidId&&memberOf(s.groupId,kidId,s.orig.slice(0,7)))));
- return a.concat(b);
-}
 
 /* ---------- money: one list of charges per family ---------- */
 function charges(pid,uptoM,onlyM){
  const ks=kidSet(pid),out=[],last=onlyM||uptoM;
  db.lessons.forEach(l=>{
   if(!ks.has(l.kidId)||!live(l))return;const m=l.date.slice(0,7);if(onlyM?m!==onlyM:m>uptoM)return;
-  out.push({key:'les:'+l.id,price:l.price,date:l.date,title:`${kid(l.kidId).name} · ${t('i_'+l.instrument)}`,sub:`${fShort(l.date)}, ${l.start} · ${teacher(l.teacherId).name}`,paid:l.paid,lesson:l});
+  out.push({key:'les:'+l.id,price:l.price,date:l.date,title:`${kid(l.kidId).name} · ${subj(l.instrument)}`,sub:`${fShort(l.date)}, ${l.start} · ${teacher(l.teacherId).name}`,paid:l.paid,lesson:l});
  });
  db.rooms.forEach(r=>{
   if(r.parentId!==pid||!live(r))return;const m=r.date.slice(0,7);if(onlyM?m!==onlyM:m>uptoM)return;
-  out.push({key:'room:'+r.id,price:r.price,date:r.date,title:t('room')+(r.band?' · '+r.band:''),sub:`${fShort(r.date)}, ${r.start}–${fromMin(toMin(r.start)+r.hours*60)}${r.promo?' · '+t('solo'):''}`,paid:r.paid,room:r});
+  out.push({key:'room:'+r.id,price:r.price,date:r.date,title:(spaceOf(r.roomId)?.name||t('room'))+(r.band?' · '+r.band:''),sub:`${fShort(r.date)}, ${r.start}–${fromMin(toMin(r.start)+r.hours*60)}${r.promo?' · '+t('solo'):''}`,paid:r.paid,room:r});
  });
  db.enr.forEach(e=>{
   if(!ks.has(e.kidId))return;const g=group(e.groupId);if(!g)return;
@@ -486,13 +574,14 @@ const Payments={mode:'stub',
 const IC={cal:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/>',pay:'<rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20M6 15h4"/>',teach:'<path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/>',prof:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>',fam:'<circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-3.5 3-5.5 7-5.5s7 2 7 5.5M16 4.5a3.5 3.5 0 0 1 0 7M18 14.6c2.4.6 4 2.4 4 5.4"/>',plus:'<path d="M12 5v14M5 12h14"/>',left:'<path d="M15 5l-7 7 7 7"/>',right:'<path d="M9 5l7 7-7 7"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>',lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',out:'<path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/>',check:'<circle cx="12" cy="12" r="10"/><path d="M7 12.5l3.5 3.5L17 9"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>',dash:'<rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/>',week:'<rect x="3" y="4" width="18" height="17" rx="3"/><path d="M3 9h18M9 9v12M15 9v12"/>',pays:'<path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2z"/><path d="M9 8h6M9 12h4"/>',set:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/>',grp:'<circle cx="7" cy="9" r="2.6"/><circle cx="17" cy="9" r="2.6"/><circle cx="12" cy="7" r="2.6"/><path d="M2 19c.5-3 2.5-4.5 5-4.5M22 19c-.5-3-2.5-4.5-5-4.5M7 20c.5-3.4 2.4-5 5-5s4.5 1.6 5 5"/>'};
 IC.megaphone='<path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1z"/><path d="M15 9a3 3 0 0 1 0 6M18 6a7 7 0 0 1 0 12"/>';IC.pin='<path d="M12 17v5M9 3h6l-1 6 3 3H7l3-3z"/>';IC.chart='<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>';
 IC.room='<rect x="5" y="2.5" width="14" height="19" rx="2.5"/><circle cx="12" cy="14.5" r="3.6"/><circle cx="12" cy="6.8" r="1.3"/>';IC.gift='<rect x="3" y="8" width="18" height="5" rx="1"/><path d="M5 13v8h14v-8M12 8v13M12 8c-1.5-3-5-4-5-1.5S10 8 12 8zm0 0c1.5-3 5-4 5-1.5S14 8 12 8z"/>';IC.shield='<path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>';IC.key='<circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3M15 8l2 2"/>';IC.note='<path d="M5 3h10l4 4v14H5z"/><path d="M14 3v5h5M8 12h8M8 16h6"/>';
-Object.assign(IC,{a_room:IC.room,t_today:IC.cal,t_students:IC.fam,a_news:IC.megaphone,a_stats:IC.chart,a_dash:IC.dash,a_week:IC.week,a_groups:IC.grp,a_fam:IC.fam,a_pays:IC.pays,a_teach:IC.teach,a_set:IC.set});
+IC.pin='<path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>';IC.swap='<path d="M7 4 3 8l4 4M3 8h13M17 20l4-4-4-4M21 16H8"/>';IC.lock='<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>';IC.kid='<circle cx="12" cy="7" r="4"/><path d="M5 21v-1a7 7 0 0 1 14 0v1"/>';IC.coins='<ellipse cx="9" cy="7" rx="6" ry="3"/><path d="M3 7v5c0 1.7 2.7 3 6 3s6-1.3 6-3V7M9 15v2c0 1.7 2.7 3 6 3s6-1.3 6-3v-5c0-1.7-2.7-3-6-3"/>';
+Object.assign(IC,{room:IC.room,a_kids:IC.kid,a_places:IC.pin,a_tstats:IC.coins,a_room:IC.room,t_today:IC.cal,t_students:IC.fam,a_news:IC.megaphone,a_stats:IC.chart,a_dash:IC.dash,a_week:IC.week,a_groups:IC.grp,a_fam:IC.fam,a_pays:IC.pays,a_teach:IC.teach,a_set:IC.set});
 const ic=(n,s=20)=>`<svg viewBox="0 0 24 24" width="${s}" height="${s}" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[n]}</svg>`;
 const ini=n=>String(n).split(/\s+/).map(w=>w[0]||'').join('').slice(0,2).toUpperCase();
 const chip=(a,v,label,on,c)=>`<button type="button" class="ch${on?' on':''}" data-a="${a}:${v}"${c?` style="--c:${c}"`:''}>${c?'<i></i>':''}${label}</button>`;
 const langBtns=()=>`<div class="langs">${LANGS.map(([c,s,n])=>`<button class="${lang===c?'on':''}" data-a="lang:${c}" aria-label="${n}">${s}</button>`).join('')}</div>`;
 const langOpts=()=>LANGS.map(([c,,n])=>`<option value="${c}"${lang===c?' selected':''}>${n}</option>`).join('');
-const lockup=(sub,h)=>`<div class="lock"><span class="logo" style="height:${h||40}px"></span><div class="wm">GRAB A GIT${sub?`<small>${sub}</small>`:''}</div></div>`;
+const lockup=(sub,h)=>`<div class="lock"><span class="logo" style="height:${h||40}px"></span><div class="wm">GRAB STUDIO${sub?`<small>${sub}</small>`:''}</div></div>`;
 const schedTxt=g=>g.days.slice().sort((a,b)=>((a.dow+6)%7)-((b.dow+6)%7)).map(d=>wdS(d.dow)).join(', ')+' · '+(g.days[0]?.start||'')+' · '+g.dur+' '+t('min');
 const priceTxt=g=>`${zl(g.price)} <small>${g.billing==='month'?t('perMonth'):t('perSes')}</small>`;
 
@@ -500,27 +589,13 @@ const priceTxt=g=>`${zl(g.price)} <small>${g.billing==='month'?t('perMonth'):t('
 const root=$('#root'),ov=$('#ov'),sh=$('#sh');
 function render(){
  document.documentElement.lang=lang;syncMe();
- if(S.booting){root.innerHTML=`<div class="alog"><div class="lock"><span class="logo" style="height:64px"></span><div class="wm">GRAB A GIT<small>${t('loading')}</small></div></div></div>`;return}
+ if(S.booting){root.innerHTML=`<div class="alog"><div class="lock"><span class="logo" style="height:64px"></span><div class="wm">GRAB STUDIO<small>${t('loading')}</small></div></div></div>`;return}
  if(S.recover){renderRecover();return}
- document.title=isAdminRoute()?'GRAB A GIT · '+t('adm'):'Kalendarz GRAB A GIT';
+ document.title=isAdminRoute()?'GRAB STUDIO · '+t('adm'):'Kalendarz GRAB STUDIO';
  if(isAdminRoute()){me?renderAdmin():renderAdminLogin()}else{me?renderParent():renderAuth()}
 }
 
 /* ================= PARENT APP ================= */
-function renderParent(){
- const nav=['cal','pay','teach','prof'];
- const views={cal:vHome,pay:vPay,teach:vTeach,prof:vProf};
- if(!nav.includes(S.view))S.view='cal';
- const nb=v=>`<button class="nv${S.view===v?' on':''}" data-a="nav:${v}">${ic(v)} ${t('nav_'+v)}</button>`;
- const tb=v=>`<button class="tb${S.view===v?' on':''}" data-a="nav:${v}">${ic(v,22)}<span>${t('nav_'+v)}</span></button>`;
- root.innerHTML=`<div class="app">
- <aside class="side">${lockup(t('sub'))}${nav.map(nb).join('')}
- <button class="btn hot" data-a="book" style="margin-top:14px">${ic('plus')} ${t('book')}</button>
- <div class="who"><b>${esc(me.name)}</b>${esc(me.email)}</div></aside>
- <div><header class="top">${lockup('',34)}<button class="av" data-a="nav:prof" aria-label="${t('nav_prof')}">${esc(ini(me.name))}</button></header>
- <main>${views[S.view]()}</main></div>
- <nav class="tabs">${tb(nav[0])}${tb(nav[1])}<button class="fab" data-a="book" aria-label="${t('book')}">${ic('plus')}</button>${tb(nav[2])}${tb(nav[3])}</nav></div>`;
-}
 function renderAuth(){
  const reg=S.amode==='reg';
  root.innerHTML=`<div class="auth"><section class="hero"><span class="logo mark" aria-hidden="true"></span><div class="wm">GRAB<br>A GIT</div>
@@ -531,7 +606,7 @@ function renderAuth(){
  ${reg?`<label>${t('name')}<input id="a-name" name="name" type="text" autocomplete="name"></label><label>${t('phone')}<input id="a-phone" name="phone" type="tel" autocomplete="tel"></label>`:''}
  <label>${t('email')}<input id="a-email" name="email" type="email" autocomplete="email"></label>
  <label>${t('pass')}<input id="a-pass" name="pass" type="password" autocomplete="${reg?'new-password':'current-password'}"></label>
- ${reg?`<label class="cons"><input type="checkbox" name="rodo" id="a-rodo"><span>${tl('rodoL')}</span></label><label class="cons"><input type="checkbox" name="photo" id="a-photo"><span>${t('photoL')}</span></label>`:''}
+ ${reg?`<label class="cons"><input type="checkbox" name="rodo" id="a-rodo"><span>${tl('rodoL')}</span></label>`:''}
  <p class="err">${esc(S.err)}</p>${S.info?`<div class="box">${esc(S.info)}</div>`:''}
  <button class="btn pri wide" type="submit">${reg?t('doReg'):t('doLogin')}</button></form>
  ${LIVE?(reg?'':`<button class="lnk" data-a="forgot">${t('forgot')}</button>`):`<p class="note" style="margin:0">${t('demo')}</p>
@@ -564,12 +639,12 @@ function vHome(){
  const soon=parentItems(todayK(),ymd(addD(now,62))).filter(x=>live(x)&&dtOf(x)>now).sort(cmp);
  const card=(a,icon,lb,body,cls='')=>`<button class="cd ${cls}" data-a="${a}"><span class="lb">${ic(icon,18)} ${lb}</span>${body}</button>`;
  const nx=soon.find(x=>!isRoom(x)),due=dueOf(me.id),ahead=soon.filter(x=>!isGrp(x)&&!isRoom(x)&&x.paid).length,di=dueInfo();
- const nxTitle=nx?(isGrp(nx)?group(nx.groupId).name:t('i_'+nx.instrument)):'';
+ const nxTitle=nx?(isGrp(nx)?group(nx.groupId).name:subj(nx.instrument)):'';
  const cards=card(nx?(isGrp(nx)?`gp:${nx.id}~${nx.kidId}`:'les:'+nx.id):'book','cal',t('c_next'),nx?`<b>${esc(kid(nx.kidId).name)} · ${esc(nxTitle)}</b><big>${nx.start}</big><small>${esc(teacher(nx.teacherId).name)}</small><span class="stub"><small>${fmt(pd(nx.date),{weekday:'short'})}</small><strong>${pd(nx.date).getDate()}</strong><small>${fmt(pd(nx.date),{month:'short'})}</small></span>`:`<big>—</big><small>${t('noNext')}</small>`,'tix')
   +card('nav:pay','pay',t('c_due'),`<big>${zl(sumP(due))}</big><small>${due.length?pN(due.length):t('allPaid')}</small>${due.length?`<em class="ddl${di.late?' late':''}">${ic('cal',14)} ${t(di.late?'dueWas':'dueDate').replace('{x}',fmt(di.date,{day:'numeric',month:'long'}))}</em>`:''}`,due.length?'warn':'')
   +card('nav:pay','check',t('c_ahead'),`<big>${ahead}</big><small>${lw(ahead)}${me.credit?' · '+t('credit')+' '+zl(me.credit):''}</small>`);
  const started=soon.length||db.enr.some(e=>ks0.some(k=>k.id===e.kidId)&&(!e.to||e.to>=curM()));
- return `${cons}<div class="cards">${cards}</div>${started?'':onboard(1)}${newsStrip()}<div class="home"><section class="panel">${calHTML(all)}</section><section class="panel dayp">${dayHTML(all)}</section></div>`;
+ return `${cons}${movesPanel()}<div class="cards">${cards}</div>${started?'':onboard(1)}${newsStrip()}<div class="home"><section class="panel">${calHTML(all)}</section><section class="panel dayp">${dayHTML(all)}</section></div>`;
 }
 const colorOf=x=>isRoom(x)?ROOMC:isStudio()?teacher(x.teacherId).color:kc(kid(x.kidId));
 function calHTML(ls){
@@ -593,6 +668,7 @@ function dayHTML(ls){
  return `<h2>${fLong(pd(S.sel))}</h2>${arr.length?`<div class="list">${arr.map(itemHTML).join('')}</div>`:`<p class="empty">${t('noLessons')}</p>`}${S.sel>=todayK()?`<button class="btn ghost wide" data-a="book:${S.sel}">${ic('plus')} ${t('bookDay')}</button>`:''}`;
 }
 function badge(x){
+ if(!isGrp(x)&&!isRoom(x)&&x.status==='booked'&&moveFor(x.id))return `<span class="bd req">${ic('swap',13)} ${t('st_req')}</span>`;
  if(!isGrp(x)&&!isRoom(x)&&x.trial&&x.status==='booked')return `<span class="bd trial">${ic('gift',13)} ${t('st_trial')}</span>`;
  if(isStudio()&&!canMoney()&&!isGrp(x))return x.status==='cancelled'?`<span class="bd mute">${t('st_cancelled')}</span>`:x.status==='late'?`<span class="bd warn">${t('st_late')}</span>`:'';
  if(x.status==='cancelled')return `<span class="bd mute">${t('st_cancelled')}</span>`;
@@ -606,17 +682,17 @@ function badge(x){
  return x.paid?`<span class="bd ok">${t('st_paid')}</span>`:`<span class="bd warn">${t('st_unpaid')}</span>`;
 }
 function itemHTML(x){
- if(isRoom(x))return `<button class="les room ${x.status}" data-a="room:${x.id}" style="--c:${ROOMC}"><span class="tm">${x.start}<small>${x.hours} h</small></span><span class="inf"><b>${t('room')}${x.band?' · '+esc(x.band):''}</b><small>${isStudio()?esc(user(x.parentId)?.name||''):fromMin(toMin(x.start)+x.hours*60)}${x.promo?' · '+t('solo'):''}</small></span>${badge(x)}</button>`;
+ if(isRoom(x))return `<button class="les room ${x.status}" data-a="room:${x.id}" style="--c:${ROOMC}"><span class="tm">${x.start}<small>${x.hours} h</small></span><span class="inf"><b>${esc(spaceOf(x.roomId)?.name||t('room'))}${x.band?' · '+esc(x.band):''}</b><small>${isStudio()?esc(user(x.parentId)?.name||''):fromMin(toMin(x.start)+x.hours*60)}${x.promo?' · '+t('solo'):''}</small></span>${badge(x)}</button>`;
  const te=teacher(x.teacherId);
  if(isGrp(x)){
   const g=group(x.groupId);
-  if(isStudio())return `<button class="les grp ${x.status}" data-a="gs:${x.id}" style="--c:${te.color}"><span class="tm">${x.start}<small>${x.dur} ${t('min')}</small></span><span class="inf"><b>${esc(g.name)}</b><small>${t('group')} · ${t('i_'+g.instrument)}</small></span>${badge(x)}</button>`;
+  if(isStudio())return `<button class="les grp ${x.status}" data-a="gs:${x.id}" style="--c:${te.color}"><span class="tm">${x.start}<small>${x.dur} ${t('min')}</small></span><span class="inf"><b>${esc(g.name)}</b><small>${t('group')} · ${subj(g.instrument)}</small></span>${badge(x)}</button>`;
   return `<button class="les grp ${x.status}" data-a="gp:${x.id}~${x.kidId}" style="--c:${colorOf(x)}"><span class="tm">${x.start}<small>${x.dur} ${t('min')}</small></span><span class="inf"><b>${esc(kid(x.kidId).name)} · ${esc(g.name)}</b><small>${t('group')} · ${esc(te.name)}</small></span>${badge(x)}</button>`;
  }
  const k=kid(x.kidId);
- if(x.cancelNote&&x.status!=='booked')return `<button class="les ${x.status}" data-a="les:${x.id}" style="--c:${colorOf(x)}"><span class="tm">${x.start}<small>${x.dur} ${t('min')}</small></span><span class="inf"><b>${esc(k.name)} · ${t('i_'+x.instrument)}</b><small>„${esc(x.cancelNote.length>60?x.cancelNote.slice(0,60)+'…':x.cancelNote)}”</small></span>${badge(x)}</button>`;
+ if(x.cancelNote&&x.status!=='booked')return `<button class="les ${x.status}" data-a="les:${x.id}" style="--c:${colorOf(x)}"><span class="tm">${x.start}<small>${x.dur} ${t('min')}</small></span><span class="inf"><b>${esc(k.name)} · ${subj(x.instrument)}</b><small>„${esc(x.cancelNote.length>60?x.cancelNote.slice(0,60)+'…':x.cancelNote)}”</small></span>${badge(x)}</button>`;
  const sub=isTeacher()?(x.attended===true?'✓ '+t('wasHere'):x.attended===false?t('wasNot'):esc(parentOf(k).name)):isStudio()?esc(parentOf(k).name):esc(te.name)+(x.note?' · '+t('noteFromT'):'');
- return `<button class="les ${x.status}" data-a="les:${x.id}" style="--c:${colorOf(x)}"><span class="tm">${x.start}<small>${x.dur} ${t('min')}</small></span><span class="inf"><b>${esc(k.name)} · ${t('i_'+x.instrument)}</b><small>${sub}</small></span>${badge(x)}</button>`;
+ return `<button class="les ${x.status}" data-a="les:${x.id}" style="--c:${colorOf(x)}"><span class="tm">${x.start}<small>${x.dur} ${t('min')}</small></span><span class="inf"><b>${esc(k.name)} · ${subj(x.instrument)}</b><small>${sub}</small></span>${badge(x)}</button>`;
 }
 
 /* ================= sheets ================= */
@@ -627,16 +703,6 @@ const head=(title,extra='')=>`<header class="shh"><h2>${title}</h2>${extra}<butt
 
 /* booking: individual lessons or group enrollment */
 let bk=null;
-const works=(te,k)=>!!(te&&te.hours[pd(k).getDay()]);
-function slots(tid,date,dur,kidId,ex){
- const te=teacher(tid),h=te&&te.hours[pd(date).getDay()];if(!h)return[];
- const busy=busyOn(date,tid,kidId,ex);
- const n=new Date(),min=date===todayK()?n.getHours()*60+n.getMinutes()+(isStudio()?0:60):-1;
- const cand=new Set();for(let m=h[0]*60;m<h[1]*60;m+=30)cand.add(m);
- busy.filter(l=>l.teacherId===tid).forEach(l=>cand.add(toMin(l.start)+l.dur));
- if(bk&&bk.want)cand.add(toMin(bk.want));
- return [...cand].sort((a,b)=>a-b).filter(m=>m>=min&&m>=h[0]*60&&m+dur<=h[1]*60&&!busy.some(l=>{const s=toMin(l.start);return m<s+l.dur&&s<m+dur})).map(fromMin);
-}
 function fixBook(keepDate){
  const ts=db.teachers.filter(x=>x.instr.includes(bk.instrument));
  if(!ts.find(x=>x.id===bk.teacherId))bk.teacherId=ts[0]?.id;
@@ -658,14 +724,15 @@ function openBook(o={}){
  const k=ks.find(x=>x.id===o.kidId)||ks[0];
  bk={trial:!o.edit&&trialOk(k.id),extra:[],mode:o.mode||'indiv',kidId:k.id,instrument:k.instrument,teacherId:null,dur:45,date:o.date&&o.date>=todayK()?o.date:todayK(),start:null,repeat:'once',editId:null,want:o.start||null,gid:o.gid||null,gm:curM(),pool:o.parentId||null};
  if(o.teacherId){const te=teacher(o.teacherId);bk.teacherId=te.id;if(!te.instr.includes(bk.instrument))bk.instrument=te.instr[0]}
- if(o.edit){const l=lesson(o.edit);Object.assign(bk,{kidId:l.kidId,instrument:l.instrument,teacherId:l.teacherId,dur:l.dur,date:l.date>=todayK()?l.date:todayK(),editId:l.id})}
+ if(o.edit){const l=lesson(o.edit);Object.assign(bk,{kidId:l.kidId,instrument:l.instrument,teacherId:l.teacherId,dur:l.dur,date:l.date>=todayK()?l.date:todayK(),editId:l.id,scope:'one',note:'',now:false,exIds:[l.id],room:isStudio()?l.roomId||null:null,want:l.start})}
+ if(o.room)bk.room=o.room;
  fixBook(!!o.start);
  if(o.start&&slots(bk.teacherId,bk.date,bk.dur,bk.kidId).includes(o.start))bk.start=o.start;
  openSheet('');renderBook();
 }
 function kidPicker(){
  const pool=bk.pool?db.kids.filter(k=>k.parentId===bk.pool):myKids();
- if(isStudio()&&!bk.pool)return `<select id="b-kid" data-bkid>${parents().map(p=>{const kk=db.kids.filter(x=>x.parentId===p.id);return kk.length?`<optgroup label="${esc(p.name)}">${kk.map(x=>`<option value="${x.id}"${x.id===bk.kidId?' selected':''}>${esc(x.name)} · ${t('i_'+x.instrument)}</option>`).join('')}</optgroup>`:''}).join('')}</select>`;
+ if(isStudio()&&!bk.pool)return `<select id="b-kid" data-bkid>${parents().map(p=>{const kk=db.kids.filter(x=>x.parentId===p.id);return kk.length?`<optgroup label="${esc(p.name)}">${kk.map(x=>`<option value="${x.id}"${x.id===bk.kidId?' selected':''}>${esc(x.name)} · ${subj(x.instrument)}</option>`).join('')}</optgroup>`:''}).join('')}</select>`;
  return `<div class="chips">${pool.map(x=>chip('kid',x.id,esc(x.name),x.id===bk.kidId,kc(x))).join('')}</div>`;
 }
 function renderBook(){
@@ -676,22 +743,24 @@ function renderBook(){
  if(bk.mode==='room'){renderRoom(modeSeg);return}
  const te=teacher(bk.teacherId);
  const ts=db.teachers.filter(x=>x.instr.includes(bk.instrument));
- const sl=(te?slots(te.id,bk.date,bk.dur,bk.kidId,bk.editId):[]).filter(x=>!bk.extra.some(e=>e.date===bk.date&&toMin(x)<toMin(e.start)+bk.dur&&toMin(e.start)<toMin(x)+bk.dur));
+ const sl=(te?slots(te.id,bk.date,bk.dur,bk.kidId,bk.exIds||bk.editId):[]).filter(x=>!bk.extra.some(e=>e.date===bk.date&&toMin(x)<toMin(e.start)+bk.dur&&toMin(e.start)<toMin(x)+bk.dur));
+ if(ed&&bk.scope==='following'){const l0=lesson(bk.editId),set=moveSet(l0,'following'),dl=Math.round((pd(bk.date)-pd(l0.date))/864e5);sl.splice(0,sl.length,...sl.filter(st=>set.slice(1).every(x=>{const nd=ymd(addD(pd(x.date),dl)),m=toMin(st),loc=teacherLoc(te,nd,m,m+x.dur);return loc&&!busyOn(nd,te.id,x.kidId,bk.exIds).some(o=>overl(m,x.dur,o))&&pickRoom(loc,nd,st,x.dur,bk.exIds)!==false})))}
  if(bk.start&&!sl.includes(bk.start))bk.start=null;
  const days=[...Array(28)].map((_,i)=>addD(pd(todayK()),i));
  const n=ed?1:terms().reduce((a,x)=>a+datesFrom(x.date).length,0),trial=!ed&&bk.trial&&trialOk(bk.kidId),tot=price(bk.dur)*n-(trial&&n?price(bk.dur):0);
  sh.innerHTML=head(ed?t('reschedule'):t('book'))+`<div class="shb">${modeSeg}
- ${ed?`<div class="box">${esc(k.name)} · ${t('i_'+bk.instrument)} · ${bk.dur} ${t('min')}</div>`:`
+ ${ed?`<div class="box">${esc(k.name)} · ${subj(bk.instrument)} · ${bk.dur} ${t('min')}</div>`:`
  <fieldset><legend>${t('who')}</legend>${kidPicker()}</fieldset>
- <fieldset><legend>${t('instrument')}</legend><div class="chips">${INSTR.map(i=>chip('ins',i,t('i_'+i),i===bk.instrument)).join('')}</div></fieldset>`}
+ <fieldset><legend>${t('instrument')}</legend><div class="chips">${activeSubj().map(x=>x.id).map(i=>chip('ins',i,subj(i),i===bk.instrument)).join('')}</div></fieldset>`}
  ${!ed&&trialOk(bk.kidId)?`<label class="trialck"><input type="checkbox" data-trial${bk.trial?' checked':''}><span class="ti">${ic('gift',22)}</span><span><b>${t('trialOn')}</b><small>${t('trialD')}</small></span></label>`:''}
  <fieldset><legend>${t('teacher')}</legend><div class="chips">${ts.map(x=>chip('tch',x.id,esc(x.name),x.id===bk.teacherId,x.color)).join('')}</div></fieldset>
  ${ed?'':`<fieldset><legend>${t('length')}</legend><div class="chips">${[30,45,60].map(d=>chip('dur',d,`${d} ${t('min')} · ${zl(price(d))}`,d===bk.dur)).join('')}</div></fieldset>`}
  <fieldset><legend>${t('day')}</legend><div class="strip">${days.map(d=>{const kk=ymd(d);return `<button type="button" class="dy${kk===bk.date?' on':''}" data-a="bday:${kk}"${works(te,kk)?'':' disabled'}><small>${fmt(d,{weekday:'short'})}</small><b>${d.getDate()}</b><small>${fmt(d,{month:'short'})}</small></button>`}).join('')}</div></fieldset>
  <fieldset><legend>${t('time')} · ${esc(fLong(pd(bk.date)))}</legend>${sl.length?`<div class="chips tms">${sl.map(s=>chip('bt',s,s,s===bk.start)).join('')}</div>`:`<p class="note">${t('noSlots')}</p>`}</fieldset>
+ ${locBlock()}${ed?moveExtras():''}
  ${ed?'':`<div class="terms">${bk.extra.map((x,i)=>`<span class="term">${esc(cap(fmt(pd(x.date),{weekday:'short'})))} ${fmt(pd(x.date),{day:'numeric',month:'short'})} · ${x.start}<button type="button" data-a="brm:${i}" aria-label="${t('delete')}">${ic('x',14)}</button></span>`).join('')}${bk.start?`<button type="button" class="btn ghost" data-a="badd">${ic('plus')} ${t('addDay')}</button>`:''}</div>${bk.extra.length?`<p class="note">${t('termsHint')}</p>`:''}`}
  ${ed?'':`<fieldset><legend>${t('repeat')}</legend><div class="chips">${['once','month','4','8'].map(r=>chip('rep',r,t('rep_'+r),r===bk.repeat)).join('')}</div></fieldset>`}
- </div><footer class="shf"><div>${ed?'':`<small>${t('total')} · ${lessonsN(n)}${trial&&n?' · '+t('trialIncl'):''}</small><b>${zl(tot)}</b>`}</div><button class="btn pri" data-a="bsave"${(ed?bk.start:terms().length)?'':' disabled'}>${ed?t('saveNew'):t('confirmBook')}</button></footer>`;
+ </div><footer class="shf"><div>${ed?'':`<small>${t('total')} · ${lessonsN(n)}${trial&&n?' · '+t('trialIncl'):''}</small><b>${zl(tot)}</b>`}</div><button class="btn pri" data-a="bsave"${(ed?bk.start:terms().length)?'':' disabled'}>${ed?(bk.now?t('saveNew'):t('sendReq')):t('confirmBook')}</button></footer>`;
  sh.querySelector('.shb').scrollTop=top;
  const ns=sh.querySelector('.strip');if(sl0!==null)ns.scrollLeft=sl0;else{const on=ns.querySelector('.on');if(on)ns.scrollLeft=on.offsetLeft-ns.offsetLeft-8}
 }
@@ -704,7 +773,7 @@ function renderBookGroup(modeSeg){
  sh.innerHTML=head(t('book'))+`<div class="shb">${modeSeg}<p class="note">${t('grpHint')}</p>
  <fieldset><legend>${t('who')}</legend>${kidPicker()}</fieldset>
  <fieldset><legend>${t('startFrom')}</legend><div class="chips">${ms.map(m=>chip('bgm',m,cap(mName(m)),m===bk.gm)).join('')}</div></fieldset>
- <fieldset><legend>${t('groupsT')}</legend>${gs.length?`<div class="gpick">${gs.map(x=>{const s=groupState(x,bk.kidId,bk.gm),free=x.cap-s.n;return `<button type="button" class="gc${x.id===bk.gid?' on':''}" data-a="bgid:${x.id}"${s.full&&!s.inG?' disabled':''}><b>${esc(x.name)}</b><span class="price">${priceTxt(x)}</span><small>${t('i_'+x.instrument)} · ${esc(teacher(x.teacherId).name)}</small><small>${schedTxt(x)} · ${s.inG?t('inGroup'):s.full?t('full'):`${t('free')}: ${free} ${plw(free,'sw')}`}</small></button>`}).join('')}</div>`:`<p class="note">${t('noGroups')}</p>`}</fieldset>
+ <fieldset><legend>${t('groupsT')}</legend>${gs.length?`<div class="gpick">${gs.map(x=>{const s=groupState(x,bk.kidId,bk.gm),free=x.cap-s.n;return `<button type="button" class="gc${x.id===bk.gid?' on':''}" data-a="bgid:${x.id}"${s.full&&!s.inG?' disabled':''}><b>${esc(x.name)}</b><span class="price">${priceTxt(x)}</span><small>${subj(x.instrument)} · ${esc(teacher(x.teacherId).name)}</small><small>${schedTxt(x)} · ${s.inG?t('inGroup'):s.full?t('full'):`${t('free')}: ${free} ${plw(free,'sw')}`}</small></button>`}).join('')}</div>`:`<p class="note">${t('noGroups')}</p>`}</fieldset>
  </div><footer class="shf"><div>${g?`<small>${esc(g.name)}</small><b>${zl(g.price)}</b>`:''}</div><button class="btn pri" data-a="gjoin"${g&&!st.full&&!st.inG?'':' disabled'}>${t('join')}</button></footer>`;
 }
 function joinGroup(){
@@ -716,65 +785,8 @@ function joinGroup(){
  save();closeSheet();toast(t('joined')+': '+g.name);render();
 }
 function jumpTo(k){S.sel=k;const d=pd(k);S.month=new Date(d.getFullYear(),d.getMonth(),1);S.week=monday(d)}
-function saveBook(){
- if(LIVE){
-  if(bk.editId){const d=bk.date;return liveDo(()=>Live.move(bk.editId,bk.date,bk.start,bk.teacherId),t('moved'),()=>{track('lesson_moved');jumpTo(d);closeSheet()})}
-  const b=bk,plan=terms().map(x=>({start:x.start,dates:datesFrom(x.date).map(ymd)}));if(!plan.length)return;
-  let tr=b.trial&&trialOk(b.kidId);if(tr)track('trial_booked');
-  return liveDo(async()=>{let made=0,skipped=0;for(const p of plan){const r=await Live.book(b.kidId,b.teacherId,b.instrument,b.dur,p.start,p.dates,tr);if(r.made)tr=false;made+=r.made;skipped+=r.skipped}return {made,skipped}},
-   r=>`${t('booked')}: ${lessonsN(r.made)}${r.skipped?' · '+t('skipped')+': '+r.skipped:''}`,
-   r=>{track('booking_created',{n:r.made,skipped:r.skipped,days:plan.length,repeat:b.repeat,by:me.role});jumpTo(plan[0].dates[0]);closeSheet();if(!isStudio())S.view='cal';S.pick=null});
- }
- if(bk.editId){
-  const l=lesson(bk.editId);Object.assign(l,{date:bk.date,start:bk.start,teacherId:bk.teacherId,status:'booked'});
-  save();jumpTo(l.date);closeSheet();toast(t('moved'));render();return;
- }
- let made=0,skip=0,firstK=null,tr=bk.trial&&trialOk(bk.kidId);const tl=terms();if(tr)track('trial_booked');
- for(const x of tl)for(const d of datesFrom(x.date)){
-  const k=ymd(d);
-  if(slots(bk.teacherId,k,bk.dur,bk.kidId).includes(x.start)){db.lessons.push({id:uid(),kidId:bk.kidId,teacherId:bk.teacherId,instrument:bk.instrument,date:k,start:x.start,dur:bk.dur,price:tr?0:price(bk.dur),status:'booked',paid:!!tr,trial:!!tr});tr=false;made++;firstK??=k}else skip++;
- }
- track('booking_created',{n:made,skipped:skip,days:tl.length,repeat:bk.repeat,by:me.role});
- save();if(firstK)jumpTo(firstK);
- closeSheet();if(!isStudio())S.view='cal';S.pick=null;toast(`${t('booked')}: ${lessonsN(made)}${skip?' · '+t('skipped')+': '+skip:''}`);render();
-}
 
 /* individual lesson detail (parents and studio) */
-function openLesson(id,mode){
- if(isTeacher())return openLessonT(id);
- const l=lesson(id),k=kid(l.kidId),te=teacher(l.teacherId),st=isStudio();
- const h=(dtOf(l)-new Date())/36e5,fut=h>0,free=h>=db.settings.cancelH;
- let foot='',note='';
- if(mode==='cancel'){
-  note=`<div class="box${free||st?'':' hot'}"><p>${st?t('cancelTeacher'):free?t('cancelFree'):t('cancelLate')}</p>${l.paid&&(free||st)?`<p>${t('creditNote')}</p>`:''}</div>
-  <div class="form" style="margin-top:12px"><label>${st?t('cnoteLS'):t('cnoteL')}<textarea id="cnote" maxlength="500" placeholder="${t('cnotePh')}"></textarea></label></div>`;
-  foot=`<div class="row"><button class="btn ghost" data-a="les:${id}">${t('keep')}</button><button class="btn hot" data-a="docancel:${id}">${t('confirmCancel')}</button></div>`;
- }else{
-  const b=[];
-  if(live(l)&&!l.paid&&(!st||canMoney()))b.push(st?`<button class="btn pri" data-a="cash:${id}">${t('markCash')}</button>`:`<button class="btn pri" data-a="payone:les:${id}">${t('pay')} ${zl(l.price)}</button>`);
-  if(fut&&(l.status==='booked'||(st&&l.status==='cancelled'))&&(st||free))b.push(`<button class="btn ghost" data-a="resch:${id}">${t('reschedule')}</button>`);
-  if(fut&&l.status==='booked')b.push(`<button class="btn ghost red" data-a="cancel:${id}">${st?t('studioCancel'):t('cancel')}</button>`);
-  if(fut&&!free&&!st&&l.status==='booked')note=`<div class="box">${t('lateNote')}</div>`;
-  foot=b.length?`<div class="row">${b.join('')}</div>`:`<div class="row"><button class="btn ghost" data-a="close">${t('close')}</button></div>`;
- }
- const p=parentOf(k);
- openSheet(head(esc(k.name)+' · '+t('i_'+l.instrument))+`<div class="shb"><dl class="kv">
- <dt>${t('when')}</dt><dd>${esc(fLong(pd(l.date)))}, ${l.start}–${fromMin(toMin(l.start)+l.dur)}</dd>
- <dt>${t('teacher')}</dt><dd>${esc(te.name)}</dd>
- ${st?`<dt>${t('family')}</dt><dd><button class="lnk" data-a="fam:${p.id}">${esc(p.name)}</button><br>${esc(p.phone||'')} · ${esc(p.email||'')}</dd>`:''}
- ${st&&!canMoney()?`<dt>${t('length')}</dt><dd>${l.dur} ${t('min')} ${badge(l)}</dd>`:`<dt>${t('price')}</dt><dd>${l.trial?t('st_trial'):zl(l.price)} · ${l.dur} ${t('min')} &nbsp;${l.trial?'':badge(l)}</dd>`}
- <dt>${t('place')}</dt><dd>ul. Friedleina 3/1a, Kraków</dd></dl>${cancelBox(l)}${noteBox(l.note,l.attended)}${note}</div><footer class="shf">${foot}</footer>`,st);
-}
-function doCancel(id){
- const msg=($('#cnote')?.value||'').trim().slice(0,500);
- track('lesson_cancelled',{by:me.role,msg:!!msg});
- if(LIVE)return liveDo(()=>Live.cancel(id,msg),t('cancelledT'),()=>{closeSheet();S.pick=null});
- const l=lesson(id),h=(dtOf(l)-new Date())/36e5;
- if(isStudio()||h>=db.settings.cancelH){l.status='cancelled';if(l.paid){const p=parentOf(kid(l.kidId));p.credit=(p.credit||0)+l.price;l.paid=false}}
- else l.status='late';
- Object.assign(l,{cancelNote:msg,cancelledBy:isStudio()?'studio':'parent',cancelledAt:new Date().toISOString()});
- save();closeSheet();S.pick=null;toast(t('cancelledT'));render();
-}
 
 /* group session: parent view */
 function openGroupParent(arg){
@@ -790,7 +802,7 @@ function openGroupParent(arg){
  <dt>${t('teacher')}</dt><dd>${esc(teacher(g.teacherId).name)}</dd>
  <dt>${t('group')}</dt><dd>${schedTxt(g)}</dd>
  <dt>${t('price')}</dt><dd>${priceTxt(g)} &nbsp;${badge(x)}</dd>
- <dt>${t('place')}</dt><dd>ul. Friedleina 3/1a, Kraków</dd></dl>${noteBox(db.snotes[sid])}${fut&&live(s)?`<div class="box">${t('absentNote')}</div>`:''}</div>
+ <dt>${t('place')}</dt><dd>${gplace(g)}</dd></dl>${noteBox(db.snotes[sid])}${fut&&live(s)?`<div class="box">${t('absentNote')}</div>`:''}</div>
  <footer class="shf"><div class="row">${b.join('')||`<button class="btn ghost" data-a="close">${t('close')}</button>`}</div></footer>`);
 }
 function openLeave(eid){
@@ -856,19 +868,6 @@ function vPay(){
 /* classes: groups + teachers (parent) */
 const hoursTxt=x=>DAYS.filter(d=>x.hours[d]).map(d=>`${wdS(d)} ${x.hours[d][0]}–${x.hours[d][1]}`).join(' · ');
 const bioOf=x=>x.bio||TX[lang]['bio_'+x.id]||'';
-function vTeach(){
- const gs=db.groups.filter(g=>g.active),mk=curM();
- return `<div class="pt"><h1>${t('nav_teach')}</h1></div>
- <h3 class="sec" style="margin-top:0">${t('groupT')}</h3><p class="note" style="margin-top:-6px">${t('grpHint')}</p>
- <div class="tgrid">${gs.map(g=>{const n=memberCount(g.id,mk),te=teacher(g.teacherId);return `<section class="panel tc"><div class="hd"><span class="ini" style="--c:${te.color}">${ic('grp',24)}</span><div><h2>${esc(g.name)}</h2><small class="note">${t('i_'+g.instrument)} · ${esc(te.name)}</small></div></div>
- <div class="price">${priceTxt(g)}</div><p class="hrs">${schedTxt(g)}</p><div class="seats" aria-label="${n}/${g.cap}"><i style="width:${Math.min(100,n/g.cap*100)}%"></i></div><p class="hrs">${n>=g.cap?t('full'):`${t('free')}: ${g.cap-n} ${plw(g.cap-n,'sw')}`}</p>
- <button class="btn pri" data-a="bookg:${g.id}">${ic('plus')} ${t('join')}</button></section>`}).join('')||`<p class="note">${t('noGroups')}</p>`}</div>
- ${roomPanel()}
- <h3 class="sec">${t('teachers')}</h3>
- <div class="tgrid">${db.teachers.map(x=>`<section class="panel tc"><div class="hd"><span class="ini" style="--c:${x.color}">${esc(ini(x.name))}</span><h2>${esc(x.name)}</h2></div>
- <div class="tags">${x.instr.map(i=>`<span class="tag">${t('i_'+i)}</span>`).join('')}</div><p style="margin:0">${esc(bioOf(x))}</p>
- <p class="hrs">${hoursTxt(x)}</p><button class="btn ghost" data-a="bookt:${x.id}">${ic('plus')} ${t('bookWith')}</button></section>`).join('')}</div><p class="note">${t('teachHint')}</p>`;
-}
 
 /* profile (parent) */
 function vProf(){
@@ -877,17 +876,17 @@ function vProf(){
  <section class="panel"><h2>${t('myData')}</h2><form id="fme" class="form"><label>${t('name')}<input id="p-name" name="name" type="text" value="${esc(me.name)}"></label><label>${t('phone')}<input id="p-phone" name="phone" type="tel" value="${esc(me.phone||'')}"></label><label>${t('email')}<input id="p-email" type="email" value="${esc(me.email)}" readonly></label>
  <label>${t('lang')}<select id="p-lang" name="lang">${langOpts()}</select></label><button class="btn pri" type="submit">${t('save')}</button></form></section>
  <div style="display:grid;gap:20px"><section class="panel"><h2>${t('kids')}</h2><p class="note">${t('kidsHint')}</p>
- ${ks.map(k=>{const es=db.enr.filter(e=>e.kidId===k.id&&(!e.to||e.to>=mk));return `<div class="krow"><span class="ini" style="--c:${kc(k)}">${esc(ini(k.name))}</span><div><b>${esc(k.name)}</b><small>${t('i_'+k.instrument)}${k.year?' · '+esc(k.year):''}</small>${es.map(e=>{const g=group(e.groupId);return g?`<small>${t('group')}: ${esc(g.name)} (${fromTxt(e)}) ${e.to?'':`<button class="lnk" data-a="leave:${e.id}">${t('leave')}</button>`}</small>`:''}).join('')}</div><button class="btn ghost" data-a="kidedit:${k.id}">${t('edit')}</button></div>`}).join('')}
+ ${ks.map(k=>{const es=db.enr.filter(e=>e.kidId===k.id&&(!e.to||e.to>=mk));return `<div class="krow"><span class="ini" style="--c:${kc(k)}">${esc(ini(k.name))}</span><div><b>${esc(k.name)}</b><small>${subj(k.instrument)}${k.year?' · '+esc(k.year):''}</small>${es.map(e=>{const g=group(e.groupId);return g?`<small>${t('group')}: ${esc(g.name)} (${fromTxt(e)}) ${e.to?'':`<button class="lnk" data-a="leave:${e.id}">${t('leave')}</button>`}</small>`:''}).join('')}</div><button class="btn ghost" data-a="kidedit:${k.id}">${t('edit')}</button></div>`}).join('')}
  <button class="btn ghost wide" data-a="kidedit:new" style="margin-top:12px">${ic('plus')} ${t('addKid')}</button></section>
  <section class="panel"><h2>${t('consT')}</h2>${consForm()}</section>
- <section class="panel"><h2>GRAB A GIT</h2><p style="margin:0 0 10px">ul. Friedleina 3/1a, 30-009 Kraków<br>grabagitstudio@gmail.com · +48 667 932 476</p><h3 style="font-size:15px;margin:14px 0 8px">${t('rules')}</h3><ul class="rules"><li>${t('r1')}</li><li>${t('r2')}</li><li>${t('r3')}</li><li>${t('r4')}</li></ul></section></div></div>`;
+ <section class="panel"><h2>GRAB STUDIO</h2><p style="margin:0 0 10px">${LOCS().map(L=>esc(L.address)).join('<br>')||'ul. Friedleina 3/1a, 30-009 Kraków'}<br>grabagitstudio@gmail.com · +48 667 932 476</p><h3 style="font-size:15px;margin:14px 0 8px">${t('rules')}</h3><ul class="rules"><li>${t('r1')}</li><li>${t('r2')}</li><li>${t('r3')}</li><li>${t('r4')}</li></ul></section></div></div>`;
 }
 function openKid(id){
  const k=id==='new'?{id:'new',name:'',year:'',instrument:'piano',color:myKids().length%KC.length}:kid(id);
  openSheet(head(id==='new'?t('addKid'):esc(k.name))+`<form id="fkid" class="form" data-id="${esc(k.id)}"><div class="shb form">
  <label>${t('kidName')}<input id="k-name" name="name" type="text" value="${esc(k.name)}" required></label>
  <label>${t('year')}<input id="k-year" name="year" type="number" min="1940" max="2025" value="${esc(k.year)}"></label>
- <label>${t('mainInstr')}<select id="k-ins" name="instrument">${INSTR.map(i=>`<option value="${i}"${i===k.instrument?' selected':''}>${t('i_'+i)}</option>`).join('')}</select></label>
+ <label>${t('mainInstr')}<select id="k-ins" name="instrument">${activeSubj().map(x=>x.id).map(i=>`<option value="${i}"${i===k.instrument?' selected':''}>${subj(i)}</option>`).join('')}</select></label>
  <fieldset><legend>${t('color')}</legend><div class="sw">${KC.map((c,i)=>`<input type="radio" name="color" value="${i}" style="--c:${c}" aria-label="${t('color')} ${i+1}"${i===k.color?' checked':''}>`).join('')}</div></fieldset>
  </div><footer class="shf">${id==='new'?'':`<button type="button" class="btn ghost red" data-a="kiddel:${esc(k.id)}">${t('kidDel')}</button>`}<button class="btn pri${id==='new'?' wide':''}" type="submit" style="flex:1">${t('save')}</button></footer></form>`);
 }
@@ -914,8 +913,8 @@ function renderAdminLogin(){
  <p class="note" style="margin:0">${t('admNote')}</p></div></div>`;
 }
 function renderAdmin(){
- const nav=isTeacher()?['t_today','a_week','t_students','a_news']:canMoney()?['a_dash','a_week','a_groups','a_room','a_fam','a_news','a_pays','a_stats','a_teach','a_set']:['a_dash','a_week','a_groups','a_room','a_fam','a_news','a_teach'];
- const V={a_dash:aDash,a_week:aWeek,a_groups:aGroups,a_room:aRoom,a_fam:aFam,a_news:aNews,a_pays:aPays,a_stats:aStats,a_teach:aTeach,a_set:aSet,t_today:tToday,t_students:tStudents};
+ const nav=isTeacher()?['t_today','a_week','t_students','a_news']:canMoney()?['a_dash','a_week','a_kids','a_fam','a_groups','a_room','a_pays','a_tstats','a_news','a_stats','a_teach','a_places','a_set']:['a_dash','a_week','a_kids','a_fam','a_groups','a_room','a_news','a_teach'];
+ const V={a_dash:aDash,a_week:aWeek,a_groups:aGroups,a_room:aRoom,a_fam:aFam,a_news:aNews,a_pays:aPays,a_stats:aStats,a_teach:aTeach,a_set:aSet,t_today:tToday,t_students:tStudents,a_kids:aKids,a_places:aPlaces,a_tstats:aTStats};
  if(!nav.includes(S.aview))S.aview=nav[0];
  root.innerHTML=`<div class="adm"><aside class="aside">${lockup(isTeacher()?t('tCab'):t('adm'))}
  ${nav.map(v=>`<button class="nv${S.aview===v?' on':''}" data-a="anav:${v}">${ic(v)} ${t(v)}</button>`).join('')}
@@ -941,42 +940,18 @@ function aDash(){
  const li=(main,sub,btn='')=>`<li><span>${main}<small>${sub}</small></span>${btn}</li>`;
  const box=(title,items)=>`<section class="panel"><h2>${title}</h2>${items.length?`<ul class="al">${items.join('')}</ul>`:`<p class="note">${t('none')}</p>`}</section>`;
  const M=canMoney();
- return abar(fLong(new Date()))+`<div class="kpis">${kpi(t('k_today'),today.length)}${kpi(t('k_week'),week)}${M?kpi(t('k_rev'),zl(rev))+kpi(t('k_due'),zl(dueAll),dueAll?'warn':'')+kpi(t('k_over'),over.length,over.length?'warn':''):kpi(t('a_news'),db.news.filter(n=>n.published).length)}</div>
+ return abar(fLong(new Date()))+movesPanel()+`<div class="kpis">${kpi(t('k_today'),today.length)}${kpi(t('k_week'),week)}${M?kpi(t('k_rev'),zl(rev))+kpi(t('k_due'),zl(dueAll),dueAll?'warn':'')+kpi(t('k_over'),over.length,over.length?'warn':''):kpi(t('a_news'),db.news.filter(n=>n.published).length)}</div>
  <div class="tcols">${db.teachers.map(x=>{const ls=today.filter(l=>l.teacherId===x.id);return `<section class="panel tcol" style="--c:${x.color}"><h3><i></i>${esc(x.name)}</h3>${ls.length?`<div class="list">${ls.map(itemHTML).join('')}</div>`:`<p class="note">${x.hours[new Date().getDay()]?t('noToday'):'—'}</p>`}</section>`}).join('')}</div>
  <div class="att">
  ${M?box(t('at_over'),debt.map(x=>li(`<button class="lnk" data-a="fam:${x.u.id}">${esc(x.u.name)}</button>`,`${zl(sumP(x.d))} · ${pN(x.d.length)}${overdue(x.u.id)?' · '+t('overdue'):''}`,`<button class="btn ghost" data-a="cashall:${x.u.id}">${t('cashAll')}</button>`))):''}
  ${box(t('at_abs'),absList.map(a=>li(`${esc(kid(a.kidId).name)} · ${esc(group(a.s.groupId).name)}`,`${fShort(a.s.date)}, ${a.s.start}`)))}
- ${box(t('at_cancel'),cxl.map(l=>li(`${esc(kid(l.kidId)?.name||'')} · ${t('i_'+l.instrument)} <small class="note" style="display:inline">${t(l.cancelledBy==='studio'?'byStudio':'byFam')}</small>`,`${fShort(l.date)}, ${l.start}${l.cancelNote?` · „${esc(l.cancelNote.length>90?l.cancelNote.slice(0,90)+'…':l.cancelNote)}”`:''}`,`<button class="btn ghost" data-a="les:${l.id}">${t('details')}</button>`)))}
- ${box(t('at_late'),late.map(l=>li(`${esc(kid(l.kidId).name)} · ${t('i_'+l.instrument)}`,`${fShort(l.date)}, ${l.start} · ${esc(parentOf(kid(l.kidId)).name)}`,`<button class="btn ghost" data-a="les:${l.id}">${l.paid?t('st_paid'):t('st_unpaid')}</button>`)))}
+ ${box(t('at_cancel'),cxl.map(l=>li(`${esc(kid(l.kidId)?.name||'')} · ${subj(l.instrument)} <small class="note" style="display:inline">${t(l.cancelledBy==='studio'?'byStudio':'byFam')}</small>`,`${fShort(l.date)}, ${l.start}${l.cancelNote?` · „${esc(l.cancelNote.length>90?l.cancelNote.slice(0,90)+'…':l.cancelNote)}”`:''}`,`<button class="btn ghost" data-a="les:${l.id}">${t('details')}</button>`)))}
+ ${box(t('at_late'),late.map(l=>li(`${esc(kid(l.kidId).name)} · ${subj(l.instrument)}`,`${fShort(l.date)}, ${l.start} · ${esc(parentOf(kid(l.kidId)).name)}`,`<button class="btn ghost" data-a="les:${l.id}">${l.paid?t('st_paid'):t('st_unpaid')}</button>`)))}
  ${box(t('at_new'),fresh.map(u=>li(`<button class="lnk" data-a="fam:${u.id}">${esc(u.name)}</button>`,`${t('since')} ${fShort(u.created)} · ${db.kids.filter(k=>k.parentId===u.id).map(k=>esc(k.name)).join(', ')||'—'}`)))}
  ${M?box(t('at_inv'),invs.map(p=>li(esc(user(p.parentId).name),`${fShort(p.date)} · ${zl(p.total)}`,`<button class="btn ghost" data-a="invdone:${p.id}">${t('invIssued')}</button>`))):''}
  </div>`;
 }
 
-function aWeek(){
- const H0=8,H1=22,PX=48,ws=S.week,tk=todayK();if(isTeacher())S.tf=db.teacherId||me.teacherId;
- const days=[...Array(7)].map((_,i)=>addD(ws,i));
- const ls=adminItems(ymd(days[0]),ymd(days[6])).filter(l=>S.tf==='all'||l.teacherId===S.tf);
- const tf=S.tf==='all'?null:teacher(S.tf);
- const title=`${fmt(days[0],{day:'numeric',month:'short'})} – ${fmt(days[6],{day:'numeric',month:'short',year:'numeric'})}`;
- const heads=days.map(d=>`<div class="wh${ymd(d)===tk?' now':''}">${fmt(d,{weekday:'short'})}<b>${d.getDate()}</b></div>`).join('');
- const times=[...Array(H1-H0)].map((_,i)=>`<span style="top:${i*PX}px">${i?pad(H0+i)+':00':''}</span>`).join('');
- const cols=days.map(d=>{
-  const k=ymd(d),arr=ls.filter(l=>l.date===k).sort(cmp),lanes=[],lane=new Map();
-  arr.forEach(l=>{const s=toMin(l.start);let i=lanes.findIndex(e=>e<=s);if(i<0){i=lanes.length;lanes.push(0)}lanes[i]=s+l.dur;lane.set(l,i)});
-  const n=Math.max(1,lanes.length);
-  let off='';if(tf){const h=tf.hours[d.getDay()];off=!h?`<div class="off" style="top:0;height:100%"></div>`:`<div class="off" style="top:0;height:${Math.max(0,h[0]-H0)*PX}px"></div><div class="off" style="top:${(h[1]-H0)*PX}px;bottom:0"></div>`}
-  const blks=arr.map(l=>{
-   const s=toMin(l.start)-H0*60,pos=`--c:${teacher(l.teacherId).color};top:${s/60*PX+1}px;height:${l.dur/60*PX-2}px;left:calc(${lane.get(l)}*100%/${n} + 2px);width:calc(100%/${n} - 4px)`;
-   if(isGrp(l)){const g=group(l.groupId);return `<button class="blk grp ${l.status}" data-a="gs:${l.id}" style="${pos}"><b>${l.start} ${esc(g.name)}</b>${members(g.id,l.orig.slice(0,7)).length}/${g.cap}</button>`}
-   return `<button class="blk ${l.status}${canMoney()&&!l.paid&&live(l)?' unpaid':''}" data-a="les:${l.id}" style="${pos}"><b>${l.start} ${esc(kid(l.kidId).name)}</b>${t('i_'+l.instrument)}</button>`;
-  }).join('');
-  return `<div class="col${k===tk?' now':''}" data-a="slot:${k}" style="height:${(H1-H0)*PX}px">${off}${blks}</div>`;
- }).join('');
- return abar(title,`<button class="btn ghost" data-a="wtoday">${t('today')}</button><button class="ib" data-a="wprev" aria-label="‹">${ic('left')}</button><button class="ib" data-a="wnext" aria-label="›">${ic('right')}</button>`)
- +`${isTeacher()?'':`<div class="ch-row">${chip('tf','all',t('all'),S.tf==='all')}${db.teachers.map(x=>chip('tf',x.id,esc(x.name),S.tf===x.id,x.color)).join('')}</div>`}
- <div class="wkw"><div class="wk"><div class="wh"></div>${heads}<div class="tl" style="height:${(H1-H0)*PX}px">${times}</div>${cols}</div></div>${isTeacher()?'':`<p class="note">${t('clickSlot')}</p>`}`;
-}
 
 /* group session: studio view */
 function openGroupAdmin(sid){
@@ -1008,25 +983,11 @@ function aGroups(){
   const te=teacher(g.teacherId),ms=db.enr.filter(e=>e.groupId===g.id&&(!e.to||e.to>=mk)).sort((a,b)=>kid(a.kidId).name.localeCompare(kid(b.kidId).name)),n=members(g.id,mk).length;
   const cand=db.kids.filter(k=>!ms.some(e=>e.kidId===k.id));
   return `<section class="panel gcard" style="--c:${te.color}"><div class="hd"><i></i><h2>${esc(g.name)}</h2><button class="btn ghost" data-a="gedit:${g.id}">${t('edit')}</button></div>
-  <div class="price">${priceTxt(g)}</div><p class="hrs">${t('i_'+g.instrument)} · ${esc(te.name)} · ${schedTxt(g)}${g.active?'':' · —'}</p>
+  <div class="price">${priceTxt(g)}</div><p class="hrs">${subj(g.instrument)} · ${esc(te.name)} · ${schedTxt(g)}${g.active?'':' · —'}</p>
   <div class="seats"><i style="width:${Math.min(100,n/g.cap*100)}%"></i></div><p class="hrs">${t('members')}: ${n}/${g.cap}</p>
   <div>${ms.map(e=>{const k=kid(e.kidId);return `<div class="mem"><span><b>${esc(k.name)}</b><small>${esc(parentOf(k).name)} · ${fromTxt(e)}</small></span>${e.to?'':`<button class="lnk" data-a="gleave:${e.id}">${t('leave')}</button>`}</div>`}).join('')||`<p class="note">${t('noMembers')}</p>`}</div>
   ${cand.length&&n<g.cap?`<form class="addm" data-gadd="${g.id}"><select name="kid" aria-label="${t('who')}">${cand.map(k=>`<option value="${k.id}">${esc(k.name)} (${esc(parentOf(k).name)})</option>`).join('')}</select><button class="btn ghost" type="submit">${t('addMember')}</button></form>`:''}
  </section>`}).join('')}</div>`;
-}
-function openGroupForm(id){
- const g=id==='new'?{id:'new',name:'',instrument:'guitar',teacherId:db.teachers[0].id,dur:45,cap:6,billing:'month',price:280,days:[{dow:2,start:'17:00'},{dow:4,start:'17:00'}],active:true}:group(id);
- openSheet(head(id==='new'?t('newGroup'):esc(g.name))+`<form id="fgrp" data-id="${esc(g.id)}"><div class="shb form">
- <label>${t('gName')}<input name="name" type="text" value="${esc(g.name)}" required></label>
- <label>${t('instrument')}<select name="instrument">${INSTR.map(i=>`<option value="${i}"${i===g.instrument?' selected':''}>${t('i_'+i)}</option>`).join('')}</select></label>
- <label>${t('teacher')}<select name="teacherId">${db.teachers.map(x=>`<option value="${x.id}"${x.id===g.teacherId?' selected':''}>${esc(x.name)}</option>`).join('')}</select></label>
- <label>${t('length')}<select name="dur">${[30,45,60,90].map(d=>`<option value="${d}"${d===g.dur?' selected':''}>${d} ${t('min')}</option>`).join('')}</select></label>
- <label>${t('capN')}<input name="cap" type="number" min="1" max="30" value="${g.cap}"></label>
- <label>${t('billing')}<select name="billing"><option value="month"${g.billing==='month'?' selected':''}>${t('billMonth')}</option><option value="lesson"${g.billing==='lesson'?' selected':''}>${t('billLesson')}</option></select></label>
- <label>${t('gPrice')}<input name="price" type="number" min="0" value="${g.price}"></label>
- <fieldset><legend>${t('schedule')}</legend>${DAYS.map(d=>{const s=g.days.find(x=>x.dow===d);return `<div class="hrow"><label><input type="checkbox" name="on${d}"${s?' checked':''}>${wdS(d)}</label><span class="tt"><input type="time" name="s${d}" value="${s?s.start:'17:00'}" step="900" aria-label="${wdS(d)}"></span></div>`}).join('')}</fieldset>
- <label class="ckl"><span style="display:flex;gap:8px;align-items:center"><input type="checkbox" name="active"${g.active?' checked':''}>${t('active')}</span></label>
- </div><footer class="shf"><button class="btn pri wide" type="submit">${t('save')}</button></footer></form>`);
 }
 
 function famRows(){
@@ -1037,7 +998,7 @@ function famRows(){
 function famTable(){
  const fs=famRows();
  return `<table class="stack"><thead><tr><th>${t('family')}</th><th>${t('f_kids')}</th><th class="num">${t('f_month')}</th><th class="num">${t('groupsT')}</th>${canMoney()?`<th class="num">${t('f_due')}</th>`:''}<th>${t('consT')}</th><th>${t('since')}</th></tr></thead><tbody>
- ${fs.map(f=>`<tr class="trc" data-a="fam:${f.u.id}"><td data-l="${t('family')}"><b>${esc(f.u.name)}</b><br><small class="note">${esc(f.u.phone||'')} · ${esc(f.u.email)}</small></td><td data-l="${t('f_kids')}">${f.ks.filter(k=>!k.archived).map(k=>esc(k.name)+' ('+t('i_'+k.instrument)+')').join(', ')||'—'}</td><td class="num" data-l="${t('f_month')}">${f.month}</td><td class="num" data-l="${t('groupsT')}">${f.groups}</td>${canMoney()?`<td class="num" data-l="${t('f_due')}">${f.due.length?`<span class="bd warn">${zl(sumP(f.due))}</span>`:'0 zł'}</td>`:''}<td data-l="${t('consT')}">${consTags(f.u)}</td><td data-l="${t('since')}">${esc(fShort(f.u.created))}</td></tr>`).join('')||`<tr><td colspan="6" class="note">${t('none')}</td></tr>`}
+ ${fs.map(f=>`<tr class="trc" data-a="fam:${f.u.id}"><td data-l="${t('family')}"><b>${esc(f.u.name)}</b><br><small class="note">${esc(f.u.phone||'')} · ${esc(f.u.email)}</small></td><td data-l="${t('f_kids')}">${f.ks.filter(k=>!k.archived).map(k=>esc(k.name)+' ('+subj(k.instrument)+')').join(', ')||'—'}</td><td class="num" data-l="${t('f_month')}">${f.month}</td><td class="num" data-l="${t('groupsT')}">${f.groups}</td>${canMoney()?`<td class="num" data-l="${t('f_due')}">${f.due.length?`<span class="bd warn">${zl(sumP(f.due))}</span>`:'0 zł'}</td>`:''}<td data-l="${t('consT')}">${consTags(f.u)}</td><td data-l="${t('since')}">${esc(fShort(f.u.created))}</td></tr>`).join('')||`<tr><td colspan="6" class="note">${t('none')}</td></tr>`}
  </tbody></table>`;
 }
 function aFam(){return abar(t('a_fam'),`<input class="search" id="q" type="search" placeholder="${t('search')}" value="${esc(S.q)}" data-q>`)+`<section class="panel"><div class="scroll" id="famt">${famTable()}</div></section>`}
@@ -1048,58 +1009,19 @@ function openFam(pid){
  const sec=s=>`<h3 style="font-size:15px;margin:18px 0 8px">${s}</h3>`;
  openSheet(head(esc(u.name))+`<div class="shb">
  <dl class="kv"><dt>${t('contact')}</dt><dd>${esc(u.phone||'—')}<br>${esc(u.email)}</dd><dt>${t('since')}</dt><dd>${esc(fShort(u.created))}</dd><dt>${t('consT')}</dt><dd>${consTags(u)}</dd>${canMoney()&&u.credit?`<dt>${t('credit')}</dt><dd>${zl(u.credit)}</dd>`:''}</dl>
- ${sec(t('f_kids'))}${ks.map(k=>`<div class="krow"><span class="ini" style="--c:${kc(k)}">${esc(ini(k.name))}</span><div><b>${esc(k.name)}</b><small>${t('i_'+k.instrument)}${k.year?' · '+esc(k.year):''}</small>${db.enr.filter(e=>e.kidId===k.id&&inM(e,mk)).map(e=>`<small>${t('group')}: ${esc(group(e.groupId)?.name)}</small>`).join('')}</div></div>`).join('')||`<p class="note">${t('none')}</p>`}
+ ${sec(t('f_kids'))}${ks.map(k=>`<div class="krow"><span class="ini" style="--c:${kc(k)}">${esc(ini(k.name))}</span><div><b>${esc(k.name)}</b><small>${subj(k.instrument)}${k.year?' · '+esc(k.year):''}</small>${db.enr.filter(e=>e.kidId===k.id&&inM(e,mk)).map(e=>`<small>${t('group')}: ${esc(group(e.groupId)?.name)}</small>`).join('')}</div></div>`).join('')||`<p class="note">${t('none')}</p>`}
  ${canMoney()?sec(t('unpaidL')+' · '+zl(sumP(due))):''}${canMoney()?'':'<!--'}${due.length?`<ul class="rows">${due.map(c=>`<li><span>${esc(c.title)}<small>${esc(c.sub)}</small></span><b>${zl(c.price)}</b></li>`).join('')}</ul>`:`<p class="note">${t('allPaid')}</p>`}
 ${canMoney()?'':'-->'} ${sec(t('upcoming'))}${up.length?`<div class="list">${up.map(itemHTML).join('')}</div>`:`<p class="note">${t('none')}</p>`}
  ${canMoney()?sec(t('history')):''}${!canMoney()?'':pays.length?`<ul class="al">${pays.map(p=>`<li><span>${fShort(p.date)}<small>${pN(p.items.length)}${p.rent?' + '+t('plusRent'):''} · ${t('m_'+p.method)}</small></span><b>${zl(p.total)}</b></li>`).join('')}</ul>`:`<p class="note">${t('noHistory')}</p>`}
  </div><footer class="shf"><div class="row">${canMoney()&&due.length?`<button class="btn pri" data-a="cashall:${pid}">${t('cashAll')} · ${zl(sumP(due))}</button>`:''}<button class="btn ghost" data-a="bookfam:${pid}">${ic('plus')} ${t('bookFor')}</button></div></footer>`,true);
 }
 
-function aPays(){
- const mk=addM(curM(),S.payM);
- const ps=db.payments.filter(p=>p.date.slice(0,7)===mk).sort((a,b)=>b.date.localeCompare(a.date));
- const tot=ps.reduce((s,p)=>s+p.total,0),card=ps.filter(p=>p.method!=='cash').reduce((s,p)=>s+p.total,0);
- const debt=parents().map(u=>({u,d:dueOf(u.id)})).filter(x=>x.d.length);
- const inv=p=>p.invoice==='done'?t('invIssued'):p.invoice?`<button class="lnk" data-a="invdone:${p.id}">${t('invReq')} → ${t('invIssued')}</button>`:'—';
- return abar(cap(mName(mk))+' '+mk.slice(0,4),`<button class="ib" data-a="pmv:-1" aria-label="‹">${ic('left')}</button><button class="ib" data-a="pmv:1" aria-label="›">${ic('right')}</button><button class="btn ghost" data-a="csv">${t('copyCsv')}</button>`)
- +`<div class="kpis">${kpi(t('p_total'),zl(tot))}${kpi(t('p_card'),zl(card))}${kpi(t('p_cash'),zl(tot-card))}${kpi(t('p_out'),zl(debt.reduce((s,x)=>s+sumP(x.d),0)),debt.length?'warn':'')}</div>
- <div class="two" style="grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)"><section class="panel"><h2>${t('history')}</h2>${ps.length?`<div class="scroll"><table class="stack"><thead><tr><th>${t('h_date')}</th><th>${t('family')}</th><th>${t('h_desc')}</th><th>${t('h_method')}</th><th class="num">${t('h_sum')}</th><th>${t('h_inv')}</th></tr></thead><tbody>
- ${ps.map(p=>`<tr><td data-l="${t('h_date')}">${esc(fShort(p.date))}</td><td data-l="${t('family')}"><button class="lnk" data-a="fam:${p.parentId}">${esc(user(p.parentId)?.name)}</button></td><td data-l="${t('h_desc')}">${pN(p.items.length)}${p.rent?' + '+t('plusRent'):''}</td><td data-l="${t('h_method')}">${t('m_'+p.method)}</td><td class="num" data-l="${t('h_sum')}">${zl(p.total)}</td><td data-l="${t('h_inv')}">${inv(p)}</td></tr>`).join('')}</tbody></table></div>`:`<p class="note">${t('noPays')}</p>`}</section>
- <section class="panel"><h2>${t('debtors')}</h2>${debt.length?`<ul class="al">${debt.map(x=>`<li><span><button class="lnk" data-a="fam:${x.u.id}">${esc(x.u.name)}</button><small>${pN(x.d.length)}${overdue(x.u.id)?' · '+t('overdue'):''}</small></span><b>${zl(sumP(x.d))}</b></li>`).join('')}</ul>`:`<p class="note">${t('none')}</p>`}</section></div>`;
-}
 function csv(){
  const mk=addM(curM(),S.payM);
  const rows=[[t('h_date'),t('family'),t('h_desc'),t('h_method'),t('h_sum')]].concat(db.payments.filter(p=>p.date.slice(0,7)===mk).map(p=>[p.date,user(p.parentId)?.name||'',pN(p.items.length)+(p.rent?' + '+t('plusRent'):''),t('m_'+p.method),p.total]));
  return rows.map(r=>r.map(c=>'"'+String(c).replace(/"/g,'""')+'"').join(';')).join('\n');
 }
 
-function aTeach(){
- const hs=[...Array(16)].map((_,i)=>i+7);
- const sel=(nm,v,lb)=>`<select name="${nm}" aria-label="${lb}">${hs.map(h=>`<option value="${h}"${h===v?' selected':''}>${pad(h)}:00</option>`).join('')}</select>`;
- return abar(t('a_teach'),`<button class="btn ghost" data-a="addteach">${ic('plus')} ${t('addTeacher')}</button>`)+`<div class="ted">${db.teachers.map(x=>`<section class="panel"><form id="ft-${x.id}" class="form" data-tid="${x.id}">
- <div style="display:flex;gap:12px;align-items:end"><span class="ini" style="--c:${x.color}">${esc(ini(x.name))}</span><label style="flex:1">${t('tName')}<input name="name" type="text" value="${esc(x.name)}"></label></div>
- <fieldset><legend>${t('instrs')}</legend><div class="ckl">${INSTR.map(i=>`<label><input type="checkbox" name="in_${i}"${x.instr.includes(i)?' checked':''}>${t('i_'+i)}</label>`).join('')}</div></fieldset>
- <fieldset><legend>${t('hours')}</legend>${DAYS.map(d=>{const h=x.hours[d];return `<div class="hrow"><label><input type="checkbox" name="on${d}"${h?' checked':''}>${wdS(d)}</label><span class="tt">${sel('f'+d,h?h[0]:15,wdS(d))} – ${sel('t'+d,h?h[1]:20,wdS(d))}</span></div>`}).join('')}</fieldset>
- <label>${t('bio')}<textarea name="bio">${esc(bioOf(x))}</textarea></label>
- <button class="btn pri" type="submit">${t('save')}</button></form>${isAdmin()?tLoginRow(x):''}</section>`).join('')}</div>`;
-}
-function aSet(){
- const s=db.settings;
- return abar(t('a_set'))+`<form id="fset" class="sgrid"><section class="panel form"><h2>${t('s_prices')}</h2>
- ${[30,45,60].map(n=>`<label>${t('s_lesson').replace('{n}',n)}<input name="p${n}" type="number" min="0" value="${s.price[n]}"></label>`).join('')}
- <label>${t('s_rent')}<input name="rent" type="number" min="0" value="${s.rent}"></label><p class="note">${t('s_pricesNote')}</p></section>
- <section class="panel form"><h2>${t('s_rules')}</h2><label>${t('s_cancel')}<input name="cancelH" type="number" min="0" max="168" value="${s.cancelH}"></label><label>${t('s_due')}<input name="dueDay" type="number" min="1" max="28" value="${s.dueDay}"></label>
- <label>${t('lang')}<select name="lang">${langOpts()}</select></label>
- <button class="btn pri" type="submit">${t('save')}</button></section>
- <section class="panel form"><h2>${t('s_room')}</h2><label class="cons"><input type="checkbox" name="trial"${s.trial!==false?' checked':''}><span>${t('s_trial')}</span></label>
- <div class="row2"><label>${t('s_roomPrice')}<input name="rprice" type="number" min="0" value="${s.room.price}"></label><label>${t('s_roomPromo')}<input name="rpromo" type="number" min="0" value="${s.room.promo}"></label></div>
- <label>${t('s_roomCode')}<input name="rcode" type="text" maxlength="30" value="${esc(s.room.code)}"></label>
- <div class="row2"><label>${t('s_open')}<input name="ropen" type="number" min="0" max="23" value="${s.room.open}"></label><label>${t('s_close')}<input name="rclose" type="number" min="1" max="24" value="${s.room.close}"></label></div>
- <button class="btn pri" type="submit">${t('save')}</button></section>
- ${LIVE?'':`<section class="panel"><h2>${t('s_demo')}</h2><p class="note">${t('demoNote')}</p>${S.reset?`<div class="box hot"><p>${t('s_resetQ')}</p></div><div style="display:flex;gap:10px;flex-wrap:wrap"><button type="button" class="btn ghost" data-a="reset:no">${t('no')}</button><button type="button" class="btn hot" data-a="reset:yes">${t('yes')}</button></div>`:`<button type="button" class="btn ghost red" data-a="reset:ask">${t('s_reset')}</button>`}</section>`}</form>
- <div class="sgrid" style="margin-top:16px"><section class="panel"><h2>${t('team')}</h2>${db.users.filter(u=>isStaffRole(u.role)).map(u=>`<div class="mem"><span><b>${esc(u.name||u.email)}</b><small>${esc(u.email)}</small></span><span class="tag">${t('role_'+u.role)}</span></div>`).join('')}
- <form id="frole" class="form" style="margin-top:14px"><label>${t('email')}<input name="email" type="email" required></label><label>${t('role')}<select name="role"><option value="staff">${t('role_staff')}</option><option value="admin">${t('role_admin')}</option><option value="parent">${t('role_parent')}</option></select></label><button class="btn pri" type="submit">${t('setRole')}</button><p class="note">${t('teamHint')}</p></form></section></div>`;
-}
 
 /* ================= news (studio) ================= */
 function aNews(){
@@ -1173,98 +1095,13 @@ const consTags=u=>u.consKnown===false?'—':`<span class="bd ${u.rodo?'ok':'warn
 function consForm(){
  if(me.consKnown===false)return `<p class="note">—</p>`;
  return `<form id="fcons" class="form"><label class="cons"><input type="checkbox" name="rodo"${me.rodo?' checked disabled':''}><span>${tl('rodoL')}${me.rodo?`<small>${t('rodoAt')} ${esc(fShort(me.rodo))}</small>`:''}</span></label>
- <label class="cons"><input type="checkbox" name="photo"${me.photo?' checked':''}><span>${t('photoL')}</span></label><button class="btn pri" type="submit">${t('save')}</button></form>`;
+<button class="btn pri" type="submit">${t('save')}</button></form>`;
 }
 function consPanel(){
  if(me.consKnown===false||me.rodo)return '';
  return `<section class="panel consp"><div class="obh"><span class="ti">${ic('shield',22)}</span><div><h2>${t('consAsk')}</h2><p class="note">${t('consAskD')}</p></div></div>${consForm()}</section>`;
 }
 /* rehearsal room */
-let rm=null;
-const RS=()=>db.settings.room||DEF.room;
-const promoOk=c=>!!c&&!!RS().code&&c.trim().toLowerCase()===String(RS().code).toLowerCase();
-const roomRate=c=>promoOk(c)?RS().promo:RS().price;
-const roomBusyList=()=>LIVE&&!isStudio()?db.roomBusy.concat(db.rooms.filter(live)):db.rooms.filter(live);
-function roomStarts(date,hours){
- const s=RS(),bz=roomBusyList().filter(b=>b.date===date),out=[],nowM=date===todayK()?new Date().getHours()*60+new Date().getMinutes():-1;
- for(let h=s.open;h+hours<=s.close;h++){const a=h*60,b=a+hours*60;if(a<=nowM)continue;if(bz.some(x=>{const xs=toMin(x.start);return a<xs+x.hours*60&&xs<b}))continue;out.push(pad(h)+':00')}
- return out;
-}
-function roomPanel(){
- const s=RS(),mine=db.rooms.filter(r=>r.parentId===me.id&&live(r)&&r.date>=todayK()).sort(cmp);
- return `<h3 class="sec">${t('room')}</h3><section class="panel roomc"><div class="rh"><span class="ti">${ic('room',24)}</span><div><h2>${t('room')}</h2><p class="note">${t('roomD')}</p></div>
- <div class="rp"><b>${zl(s.price)}<small>/h</small></b>${s.code?`<span>${t('promoHint').replace('{c}',esc(s.code)).replace('{p}',s.promo)}</span>`:''}</div></div>
- ${mine.length?`<div class="list">${mine.map(r=>itemHTML(roomItem(r))).join('')}</div>`:''}<button class="btn pri" data-a="roomnew">${ic('plus')} ${t('roomBook')}</button></section>`;
-}
-function openRoom(seg){
- rm={date:todayK(),hours:1,start:null,band:'',promo:'',seg:!!seg};
- for(let i=0;i<21;i++){const k=ymd(addD(new Date(),i));if(roomStarts(k,1).length){rm.date=k;break}}
- if(!seg)openSheet('');renderRoom(seg?bookSeg():'');
-}
-function renderRoom(modeSeg=''){
- const body=sh.querySelector('.shb'),top=body?body.scrollTop:0,strip=sh.querySelector('.strip'),sl0=strip?strip.scrollLeft:null;
- const st=roomStarts(rm.date,rm.hours);if(rm.start&&!st.includes(rm.start))rm.start=null;
- const days=[...Array(28)].map((_,i)=>addD(pd(todayK()),i)),rate=roomRate(rm.promo);
- sh.innerHTML=head(t('roomBook'))+`<div class="shb">${modeSeg}<p class="note">${t('roomD')}</p>
- <fieldset><legend>${t('hoursL')}</legend><div class="chips">${[1,2,3,4].map(h=>chip('rhrs',h,h+' h',h===rm.hours)).join('')}</div></fieldset>
- <fieldset><legend>${t('day')}</legend><div class="strip">${days.map(d=>{const k=ymd(d);return `<button type="button" class="dy${k===rm.date?' on':''}" data-a="rday:${k}"><small>${fmt(d,{weekday:'short'})}</small><b>${d.getDate()}</b><small>${fmt(d,{month:'short'})}</small></button>`}).join('')}</div></fieldset>
- <fieldset><legend>${t('roomFree')} · ${esc(fLong(pd(rm.date)))}</legend>${st.length?`<div class="chips tms">${st.map(x=>chip('rst',x,x+'–'+fromMin(toMin(x)+rm.hours*60),x===rm.start)).join('')}</div>`:`<p class="note">${t('noSlots')}</p>`}</fieldset>
- <div class="row2 form"><label>${t('band')}<input type="text" data-rm="band" maxlength="80" value="${esc(rm.band)}"></label><label>${t('promo')}<input type="text" data-rm="promo" maxlength="30" value="${esc(rm.promo)}" autocomplete="off"><small class="promo${promoOk(rm.promo)?' on':''}" id="rmpromo">${promoOk(rm.promo)?'✓ '+t('promoOk')+' · '+RS().promo+' '+t('perH'):RS().code?t('promoHint').replace('{c}',esc(RS().code)).replace('{p}',RS().promo):''}</small></label></div>
- <div class="box">${t('roomCancel')}</div>
- </div><footer class="shf"><div><small id="rmsub">${rm.hours} h × ${rate} ${t('perH')}</small><b id="rmtot">${zl(rate*rm.hours)}</b></div><button class="btn pri" data-a="rsave"${rm.start?'':' disabled'}>${t('roomBook')}</button></footer>`;
- sh.querySelector('.shb').scrollTop=top;
- const ns=sh.querySelector('.strip');if(sl0!==null)ns.scrollLeft=sl0;else{const on=ns.querySelector('.on');if(on)ns.scrollLeft=on.offsetLeft-ns.offsetLeft-8}
-}
-const reRoom=()=>renderRoom(rm.seg?bookSeg():'');
-function roomTotals(){
- const rate=roomRate(rm.promo),a=$('#rmtot'),b=$('#rmsub'),c=$('#rmpromo');
- if(a)a.textContent=zl(rate*rm.hours);if(b)b.textContent=`${rm.hours} h × ${rate} ${t('perH')}`;
- if(c){c.className='promo'+(promoOk(rm.promo)?' on':'');c.textContent=promoOk(rm.promo)?'✓ '+t('promoOk')+' · '+RS().promo+' '+t('perH'):RS().code?t('promoHint').replace('{c}',RS().code).replace('{p}',RS().promo):''}
-}
-function saveRoom(){
- if(!rm.start)return;const x={...rm};track('room_booked',{hours:x.hours,promo:promoOk(x.promo)});
- const done=()=>{jumpTo(x.date);closeSheet();S.view='cal'};
- if(LIVE)return liveDo(()=>Live.bookRoom(x),t('roomBooked'),done);
- if(!roomStarts(x.date,x.hours).includes(x.start)){toast(t('e_slot'));reRoom();return}
- db.rooms.push({id:uid(),parentId:me.id,date:x.date,start:x.start,hours:x.hours,price:roomRate(x.promo)*x.hours,promo:promoOk(x.promo),band:x.band.trim(),status:'booked',paid:false});
- save();done();toast(t('roomBooked'));render();
-}
-function openRoomDetail(id,mode){
- const r=db.rooms.find(x=>x.id===id);if(!r)return;
- const st=isStudio(),h=(dtOf(r)-new Date())/36e5,fut=h>0,free=h>=db.settings.cancelH,u=user(r.parentId);
- let foot,note='';
- if(mode==='cancel'){
-  note=`<div class="box${free||st?'':' hot'}"><p>${st?t('cancelTeacher'):free?t('cancelFree'):t('cancelLate')}</p>${r.paid&&(free||st)?`<p>${t('creditNote')}</p>`:''}</div>`;
-  foot=`<div class="row"><button class="btn ghost" data-a="room:${id}">${t('keep')}</button><button class="btn hot" data-a="rdocancel:${id}">${t('confirmCancel')}</button></div>`;
- }else{
-  const b=[];
-  if(live(r)&&!r.paid&&(!st||canMoney()))b.push(st?`<button class="btn pri" data-a="rcash:${id}">${t('markCash')}</button>`:`<button class="btn pri" data-a="payone:room:${id}">${t('pay')} ${zl(r.price)}</button>`);
-  if(fut&&r.status==='booked'&&!isTeacher())b.push(`<button class="btn ghost red" data-a="rcancel:${id}">${st?t('studioCancel'):t('cancel')}</button>`);
-  foot=`<div class="row">${b.join('')||`<button class="btn ghost" data-a="close">${t('close')}</button>`}</div>`;
- }
- openSheet(head(t('room')+(r.band?' · '+esc(r.band):''))+`<div class="shb"><dl class="kv">
- <dt>${t('when')}</dt><dd>${esc(fLong(pd(r.date)))}, ${r.start}–${fromMin(toMin(r.start)+r.hours*60)}</dd>
- ${st&&u?`<dt>${t('family')}</dt><dd><button class="lnk" data-a="fam:${u.id}">${esc(u.name)}</button><br>${esc(u.phone||'')} · ${esc(u.email||'')}</dd>`:''}
- ${st&&!canMoney()?`<dt>${t('length')}</dt><dd>${r.hours} h ${badge(r)}</dd>`:`<dt>${t('price')}</dt><dd>${zl(r.price)} · ${r.hours} h${r.promo?' · '+t('solo'):''} &nbsp;${badge(r)}</dd>`}
- <dt>${t('place')}</dt><dd>ul. Friedleina 3/1a, Kraków</dd></dl>${note}</div><footer class="shf">${foot}</footer>`,st);
-}
-function doCancelRoom(id){
- track('room_cancelled',{by:me.role});
- if(LIVE)return liveDo(()=>Live.cancelRoom(id),t('cancelledT'));
- const r=db.rooms.find(x=>x.id===id),h=(dtOf(r)-new Date())/36e5;
- if(isStudio()||h>=db.settings.cancelH){r.status='cancelled';if(r.paid){const p=user(r.parentId);p.credit=(p.credit||0)+r.price;r.paid=false}}else r.status='late';
- save();closeSheet();toast(t('cancelledT'));render();
-}
-function aRoom(){
- const tk=todayK(),from=ymd(addD(new Date(),-14)),ws=ymd(monday(new Date())),we=ymd(addD(monday(new Date()),6)),mk=curM();
- const all=db.rooms.filter(r=>r.date>=from).sort(cmp),up=all.filter(r=>r.date>=tk),past=all.filter(r=>r.date<tk).reverse();
- const wh=db.rooms.filter(r=>live(r)&&r.date>=ws&&r.date<=we).reduce((a,r)=>a+r.hours,0);
- const rev=db.rooms.filter(r=>r.paid&&r.date.slice(0,7)===mk).reduce((a,r)=>a+r.price,0);
- const row=r=>`<tr class="trc" data-a="room:${r.id}"><td data-l="${t('when')}"><b>${esc(fShort(r.date))}</b> ${r.start}–${fromMin(toMin(r.start)+r.hours*60)}</td><td data-l="${t('family')}">${esc(user(r.parentId)?.name||'—')}${r.band?`<br><small class="note">${esc(r.band)}</small>`:''}</td><td class="num" data-l="h">${r.hours} h</td>${canMoney()?`<td class="num" data-l="${t('price')}">${zl(r.price)}${r.promo?` <small class="note">${t('solo')}</small>`:''}</td>`:''}<td data-l="">${badge(r)}</td></tr>`;
- const tbl=rs=>rs.length?`<div class="scroll"><table class="stack"><thead><tr><th>${t('when')}</th><th>${t('family')}</th><th class="num">h</th>${canMoney()?`<th class="num">${t('price')}</th>`:''}<th></th></tr></thead><tbody>${rs.map(row).join('')}</tbody></table></div>`:`<p class="note">${t('noRoom')}</p>`;
- return abar(t('a_room'))+`<div class="kpis">${kpi(t('roomWeek'),wh)}${kpi(t('upcomingR'),up.filter(live).length)}${canMoney()?kpi(t('roomRev'),zl(rev))+kpi(t('s_roomPrice'),`${RS().price} / ${RS().promo}`):''}</div>
- <section class="panel"><h2>${t('upcomingR')}</h2>${tbl(up)}</section><section class="panel" style="margin-top:16px"><h2>${t('pastR')}</h2>${tbl(past)}</section>`;
-}
 /* teacher cabinet */
 const myKidsT=()=>{const tid=db.teacherId||me.teacherId,ids=new Set(db.lessons.filter(l=>l.teacherId===tid).map(l=>l.kidId).concat(db.enr.filter(e=>group(e.groupId)?.teacherId===tid).map(e=>e.kidId)));return db.kids.filter(k=>ids.has(k.id)&&!k.archived)};
 const myItems=(from,to)=>adminItems(from,to).filter(x=>x.teacherId===(db.teacherId||me.teacherId));
@@ -1273,7 +1110,7 @@ function tToday(){
  const week=myItems(ymd(monday(new Date())),ymd(addD(monday(new Date()),6))).filter(live).length;
  const cx=myItems(tk,ymd(addD(new Date(),14))).filter(x=>!isGrp(x)&&!live(x)).sort(cmp);
  const fill=db.lessons.filter(l=>l.teacherId===(db.teacherId||me.teacherId)&&l.status==='booked'&&l.attended==null&&l.date<=tk&&l.date>=ymd(addD(new Date(),-14))&&dtOf(l)<new Date()).sort(cmp).reverse();
- return abar(cap(fLong(pd(k))),`<button class="btn ghost" data-a="tday:0">${t('today')}</button><button class="ib" data-a="tday:-1" aria-label="‹">${ic('left')}</button><button class="ib" data-a="tday:1" aria-label="›">${ic('right')}</button>`)
+ return movesPanel()+abar(cap(fLong(pd(k))),`<button class="btn ghost" data-a="tday:0">${t('today')}</button><button class="ib" data-a="tday:-1" aria-label="‹">${ic('left')}</button><button class="ib" data-a="tday:1" aria-label="›">${ic('right')}</button>`)
  +`<div class="kpis">${kpi(t('k_today'),myItems(tk,tk).filter(live).length)}${kpi(t('k_week'),week)}${kpi(t('k_students'),myKidsT().length)}${kpi(t('toFill'),fill.length,fill.length?'warn':'')}</div>
  <div class="two"><section class="panel"><h2>${cap(fLong(pd(k)))}</h2>${items.length?`<div class="list">${items.map(itemHTML).join('')}</div>`:`<p class="empty">${t('noLessons')}</p>`}</section>
  <section class="panel"><h2>${t('toFill')}</h2><p class="note">${t('toFillD')}</p>${fill.length?`<div class="list">${fill.map(itemHTML).join('')}</div>`:`<p class="note">${t('none')}</p>`}
@@ -1283,15 +1120,15 @@ function tStudents(){
  const tk=todayK(),next=k=>myItems(tk,ymd(addD(new Date(),60))).filter(x=>live(x)&&(x.kidId===k.id||(isGrp(x)&&memberOf(x.groupId,k.id,x.orig.slice(0,7))))).sort(cmp)[0];
  const ks=myKidsT().sort((a,b)=>a.name.localeCompare(b.name));
  return abar(t('t_students'))+`<section class="panel"><div class="scroll"><table class="stack"><thead><tr><th>${t('kidName')}</th><th>${t('family')}</th><th>${t('contact')}</th><th>${t('consT')}</th><th>${t('c_next')}</th></tr></thead><tbody>
- ${ks.map(k=>{const p=parentOf(k),n=next(k),gs=db.enr.filter(e=>e.kidId===k.id&&inM(e,curM())).map(e=>group(e.groupId)?.name).filter(Boolean);return `<tr><td data-l="${t('kidName')}"><span class="kn"><span class="ini" style="--c:${kc(k)}">${esc(ini(k.name))}</span><span><b>${esc(k.name)}</b><small class="note">${t('i_'+k.instrument)}${k.year?' · '+esc(k.year):''}${gs.length?' · '+esc(gs.join(', ')):''}</small></span></span></td><td data-l="${t('family')}">${esc(p.name)}</td><td data-l="${t('contact')}">${p.phone?`<a href="tel:${esc(p.phone.replace(/\s/g,''))}">${esc(p.phone)}</a><br>`:''}${p.email?`<a href="mailto:${esc(p.email)}">${esc(p.email)}</a>`:''}</td><td data-l="${t('consT')}"><span class="bd ${p.photo?'ok':'mute'}">${p.photo?t('photoYes'):t('photoNo')}</span></td><td data-l="${t('c_next')}">${n?`<button class="lnk" data-a="${isGrp(n)?'gs:'+n.id:'les:'+n.id}">${esc(fShort(n.date))}, ${n.start}</button>`:'—'}</td></tr>`}).join('')||`<tr><td colspan="5" class="note">${t('none')}</td></tr>`}
+ ${ks.map(k=>{const p=parentOf(k),n=next(k),gs=db.enr.filter(e=>e.kidId===k.id&&inM(e,curM())).map(e=>group(e.groupId)?.name).filter(Boolean);return `<tr><td data-l="${t('kidName')}"><span class="kn"><span class="ini" style="--c:${kc(k)}">${esc(ini(k.name))}</span><span><b>${esc(k.name)}</b><small class="note">${subj(k.instrument)}${k.year?' · '+esc(k.year):''}${gs.length?' · '+esc(gs.join(', ')):''}</small></span></span></td><td data-l="${t('family')}">${esc(p.name)}</td><td data-l="${t('contact')}">${p.phone?`<a href="tel:${esc(p.phone.replace(/\s/g,''))}">${esc(p.phone)}</a><br>`:''}${p.email?`<a href="mailto:${esc(p.email)}">${esc(p.email)}</a>`:''}</td><td data-l="${t('consT')}"><span class="bd ${k.docImage?'ok':'mute'}">${k.docImage?t('docImgYes'):t('docImgNo')}</span></td><td data-l="${t('c_next')}">${n?`<button class="lnk" data-a="${isGrp(n)?'gs:'+n.id:'les:'+n.id}">${esc(fShort(n.date))}, ${n.start}</button>`:'—'}</td></tr>`}).join('')||`<tr><td colspan="5" class="note">${t('none')}</td></tr>`}
  </tbody></table></div></section>`;
 }
 function openLessonT(id){
  const l=lesson(id),k=kid(l.kidId),p=parentOf(k);
- openSheet(head(esc(k.name)+' · '+t('i_'+l.instrument))+`<form id="fnote" data-id="${id}"><div class="shb"><dl class="kv">
+ openSheet(head(esc(k.name)+' · '+subj(l.instrument))+`<form id="fnote" data-id="${id}"><div class="shb"><dl class="kv">
  <dt>${t('when')}</dt><dd>${esc(fLong(pd(l.date)))}, ${l.start}–${fromMin(toMin(l.start)+l.dur)} ${badge(l)}</dd>
  <dt>${t('family')}</dt><dd>${esc(p.name)}<br>${p.phone?`<a href="tel:${esc(String(p.phone).replace(/\s/g,''))}">${esc(p.phone)}</a> · `:''}${esc(p.email||'')}</dd>
- <dt>${t('consT')}</dt><dd><span class="bd ${p.photo?'ok':'mute'}">${p.photo?t('photoYes'):t('photoNo')}</span></dd></dl>${cancelBox(l)}
+ <dt>${t('consT')}</dt><dd><span class="bd ${k.docImage?'ok':'mute'}">${k.docImage?t('docImgYes'):t('docImgNo')}</span></dd></dl>${cancelBox(l)}
  ${live(l)?`<fieldset><legend>${t('attended')}</legend><div class="seg att"><label><input type="radio" name="att" value="1"${l.attended===true?' checked':''}><span>✓ ${t('wasHere')}</span></label><label><input type="radio" name="att" value="0"${l.attended===false?' checked':''}><span>${t('wasNot')}</span></label></div></fieldset>
  <div class="form" style="margin-top:14px"><label>${t('noteL')}<textarea name="note" maxlength="2000" placeholder="${t('noteHint')}">${esc(l.note||'')}</textarea></label></div>`:''}
  </div><footer class="shf">${live(l)?`<button class="btn pri wide" type="submit">${t('save')}</button>`:`<button type="button" class="btn ghost wide" data-a="close">${t('close')}</button>`}</footer></form>`,true);
@@ -1312,10 +1149,676 @@ function openTLogin(tid,uid0){
  <p class="note">${t('credsHint')}</p></div><footer class="shf"><button class="btn pri wide" type="submit">${u?t('save'):t('giveLogin')}</button></footer></form>`,true);
 }
 function showCreds(email,pass){
- const txt=`GRAB A GIT\n${t('loginUrl')}: ${adminUrl()}\n${t('email')}: ${email}\n${t('passL')}: ${pass}`;
+ const txt=`GRAB STUDIO\n${t('loginUrl')}: ${adminUrl()}\n${t('email')}: ${email}\n${t('passL')}: ${pass}`;
  openSheet(head(t('credsT'))+`<div class="shb"><div class="creds"><dl class="kv"><dt>${t('loginUrl')}</dt><dd>${esc(adminUrl())}</dd><dt>${t('email')}</dt><dd><b>${esc(email)}</b></dd><dt>${t('passL')}</dt><dd><code>${esc(pass)}</code></dd></dl></div><p class="note">${t('credsHint')}</p></div>
  <footer class="shf"><div class="row"><button class="btn ghost" data-a="close">${t('close')}</button><button class="btn pri" data-a="copycreds">${t('copyCreds')}</button></div></footer>`,true);
  S.creds=txt;
+}
+
+/* ================= v5: addresses, rooms, subjects, series, requests, pay ================= */
+const bySort=(a,b)=>(a.sort||0)-(b.sort||0)||String(a.name||a.id).localeCompare(String(b.name||b.id));
+const LOCS=()=>(db.locs||[]).filter(l=>l.active!==false).sort(bySort);
+const locOf=id=>(db.locs||[]).find(l=>l.id===id);
+const spaceOf=id=>(db.spaces||[]).find(r=>r.id===id);
+const spacesAt=loc=>(db.spaces||[]).filter(r=>r.locationId===loc&&r.active!==false).sort((a,b)=>(a.rehearsal-b.rehearsal)||bySort(a,b));
+const SUBJ0=INSTR.map((id,i)=>({id,name_pl:TX.pl['i_'+id],name_en:TX.en['i_'+id],name_uk:TX.uk['i_'+id],kind:'music',sort:i+1,active:true}));
+const subjects=()=>(db.subjects&&db.subjects.length?db.subjects:SUBJ0);
+const activeSubj=()=>subjects().filter(s=>s.active!==false).sort(bySort);
+const subj=id=>{const s=subjects().find(x=>x.id===id);return s?(s['name_'+lang]||s.name_pl||id):(TX[lang]['i_'+id]||TX.pl['i_'+id]||id)};
+const locHoursOf=te=>te&&te.locHours&&Object.keys(te.locHours).length?te.locHours:(te?{[LOCS()[0]?.id||'_']:te.hours||{}}:{});
+function dayHours(te,k){
+ const dow=pd(k).getDay();
+ return Object.entries(locHoursOf(te)).map(([loc,h])=>h&&h[dow]?{loc,from:+h[dow][0],to:+h[dow][1]}:null).filter(x=>x&&(x.loc==='_'||!locOf(x.loc)||locOf(x.loc).active!==false));
+}
+const works=(te,k)=>dayHours(te,k).length>0;
+function teacherLoc(te,k,s,e){const h=dayHours(te,k).find(x=>s>=x.from*60&&e<=x.to*60);return h?h.loc:null}
+const placeTxt=rid=>{const sp=spaceOf(rid),L=sp?locOf(sp.locationId):null;return sp?`${esc(sp.name)} · ${esc(L?(L.address||L.name):'')}`:(L?esc(L.address):esc(LOCS()[0]?.address||'ul. Friedleina 3/1a, Kraków'))};
+const gplace=g=>g&&g.roomId?placeTxt(g.roomId):esc(LOCS()[0]?.address||'ul. Friedleina 3/1a, Kraków');
+
+/* pending move requests hold the new time; Google events block time */
+const pendingMoves=()=>(db.moves||[]).filter(m=>m.status==='pending');
+function holds(){
+ const out=[];pendingMoves().forEach(m=>m.items.forEach(i=>{const l=lesson(i.lessonId);out.push({id:'h:'+i.lessonId,lessonId:i.lessonId,teacherId:i.newTeacher,kidId:l?l.kidId:null,roomId:i.newRoom,date:i.newDate,start:i.newStart,dur:l?l.dur:45,status:'booked',hold:true})}));
+ return out;
+}
+function blockDays(b){
+ const out=[];let s=new Date(b.start),g=0;const e=new Date(b.end);
+ while(s<e&&g++<40){const de=new Date(s.getFullYear(),s.getMonth(),s.getDate()+1),end=e<de?e:de;out.push({id:b.id,title:b.title,teacherId:b.teacherId,roomId:b.roomId,date:ymd(s),start:fromMin(s.getHours()*60+s.getMinutes()),dur:Math.max(5,Math.round((end-s)/6e4)),block:true,status:'booked'});s=end}
+ return out;
+}
+const blocksOn=date=>(db.blocks||[]).flatMap(blockDays).filter(x=>x.date===date);
+const overl=(m,dur,o)=>{const s=toMin(o.start);return m<s+o.dur&&s<m+dur};
+
+function busyOn(date,tid,kidId,ex){
+ const exs=new Set([].concat(ex||[]));
+ const pub=LIVE&&!isStudio();
+ const src=pub?db.busy:db.lessons.concat(holds());
+ const a=src.filter(l=>l.date===date&&live(l)&&!exs.has(l.id)&&!(l.lessonId&&exs.has(l.lessonId))&&(l.teacherId===tid||(kidId&&l.kidId===kidId)));
+ const b=genSessions(date,date).filter(s=>live(s)&&(s.teacherId===tid||(kidId&&memberOf(s.groupId,kidId,s.orig.slice(0,7)))));
+ const c=pub?[]:blocksOn(date).filter(x=>x.teacherId===tid);
+ return a.concat(b,c);
+}
+function roomUse(date){
+ if(LIVE&&!isStudio())return (db.roomBusy||[]).filter(x=>x.date===date);
+ const ls=db.lessons.filter(l=>l.date===date&&live(l)&&l.roomId).map(l=>({id:l.id,roomId:l.roomId,start:l.start,dur:l.dur}));
+ const gs=genSessions(date,date).filter(live).map(s=>({id:s.id,roomId:s.roomId,start:s.start,dur:s.dur})).filter(x=>x.roomId);
+ const rb=db.rooms.filter(r=>r.date===date&&live(r)&&r.roomId).map(r=>({id:'rb:'+r.id,bookingId:r.id,roomId:r.roomId,start:r.start,dur:r.hours*60}));
+ const hs=holds().filter(h=>h.date===date&&h.roomId).map(h=>({id:h.id,lessonId:h.lessonId,roomId:h.roomId,start:h.start,dur:h.dur}));
+ const bl=blocksOn(date).filter(b=>b.roomId).map(b=>({id:'b:'+b.id,roomId:b.roomId,start:b.start,dur:b.dur}));
+ return ls.concat(gs,rb,hs,bl);
+}
+function roomOk(rid,date,start,dur,ex,exBooking){
+ if(!rid)return true;const sp=spaceOf(rid);if(!sp||sp.active===false)return false;
+ const exs=new Set([].concat(ex||[])),m=toMin(start);
+ return !roomUse(date).some(u=>u.roomId===rid&&!exs.has(u.id)&&!(u.lessonId&&exs.has(u.lessonId))&&!(exBooking&&u.bookingId===exBooking)&&overl(m,dur,u));
+}
+/* null: the address has no rooms (allowed) · false: no room is free */
+function pickRoom(loc,date,start,dur,ex){const rs=spacesAt(loc);if(!rs.length)return null;const r=rs.find(x=>roomOk(x.id,date,start,dur,ex));return r?r.id:false}
+
+function slots(tid,date,dur,kidId,ex){
+ const te=teacher(tid);if(!te)return[];const hs=dayHours(te,date);if(!hs.length)return[];
+ const busy=busyOn(date,tid,kidId,ex);
+ const n=new Date(),min=date===todayK()?n.getHours()*60+n.getMinutes()+(isStudio()?0:60):-1;
+ const cand=new Set();hs.forEach(h=>{for(let m=h.from*60;m<h.to*60;m+=30)cand.add(m)});
+ busy.filter(l=>l.teacherId===tid).forEach(l=>cand.add(toMin(l.start)+l.dur));
+ if(bk&&bk.want)cand.add(toMin(bk.want));
+ return [...cand].sort((a,b)=>a-b).filter(m=>{
+  if(m<min)return false;const loc=teacherLoc(te,date,m,m+dur);if(!loc)return false;
+  if(busy.some(l=>overl(m,dur,l)))return false;
+  return pickRoom(loc,date,fromMin(m),dur,ex)!==false;
+ }).map(fromMin);
+}
+function locBlock(){
+ if(!bk||!bk.start)return '';
+ const te=teacher(bk.teacherId),m=toMin(bk.start),loc=teacherLoc(te,bk.date,m,m+bk.dur),L=locOf(loc),rs=spacesAt(loc),ex=bk.exIds||(bk.editId?[bk.editId]:[]);
+ const free=rs.filter(r=>roomOk(r.id,bk.date,bk.start,bk.dur,ex));
+ if(bk.room&&!free.some(r=>r.id===bk.room))bk.room=null;
+ const auto=free[0];
+ return (L?`<div class="locl">${ic('pin',16)}<span><b>${esc(L.name)}</b> · ${esc(L.address)}</span></div>`:'')
+ +(isStudio()&&rs.length?`<fieldset><legend>${t('roomL')}</legend><div class="chips">${chip('broom','',t('autoRoom')+(auto?' · '+esc(auto.name):''),!bk.room)}${rs.map(r=>`<button type="button" class="ch${bk.room===r.id?' on':''}" data-a="broom:${r.id}" style="--c:${r.color}"${free.includes(r)?'':' disabled'}><i></i>${esc(r.name)}</button>`).join('')}</div></fieldset>`:'');
+}
+/* lessons of the same series from this one on */
+const moveSet=(l,scope)=>scope==='following'&&l.seriesId?db.lessons.filter(x=>x.seriesId===l.seriesId&&x.status==='booked'&&x.date>=l.date).sort(cmp):[l];
+function scopeSeg(l,cur,act){
+ const n=moveSet(l,'following').length;if(n<2)return '';
+ return `<fieldset><legend>${t('scopeL')}</legend><div class="seg">${['one','following'].map(s=>`<button type="button" class="${cur===s?'on':''}" data-a="${act}:${s}">${s==='one'?t('scOne'):t('scFollow').replace('{n}',n)}</button>`).join('')}</div></fieldset>`;
+}
+function moveExtras(){
+ const l=lesson(bk.editId);
+ return `${scopeSeg(l,bk.scope||'one','bscope')}
+ <div class="form" style="margin-top:12px"><label>${t('mvNoteL')}<textarea data-bk="note" maxlength="500" placeholder="${t('cnotePh')}">${esc(bk.note||'')}</textarea></label></div>
+ ${isAdmin()?`<label class="cons" style="margin-top:12px"><input type="checkbox" data-bknow${bk.now?' checked':''}><span>${t('mvNow')}</span></label>`:''}
+ <div class="box" style="margin-top:12px">${isStudio()?t('mvInfoS'):t('mvInfoP')}</div>`;
+}
+const voidMoves=ids=>(db.moves||[]).forEach(m=>{if(m.status==='pending'&&m.items.some(i=>ids.includes(i.lessonId))){m.status='void';m.decided=new Date().toISOString()}});
+function saveMove(){
+ const b=bk,l=lesson(b.editId),scope=b.scope||'one',note=(b.note||'').trim(),now=!!b.now&&isAdmin();
+ track('move_requested',{scope,by:me.role,now});
+ if(LIVE)return liveDo(()=>Live.requestMove(l.id,scope,b.date,b.start,b.room||null,b.teacherId!==l.teacherId?b.teacherId:null,note,now),r=>r&&r.applied?t('moved'):t('reqSent'),()=>{jumpTo(b.date);closeSheet()});
+ const set=moveSet(l,scope),ids=set.map(x=>x.id),delta=Math.round((pd(b.date)-pd(l.date))/864e5),te=teacher(b.teacherId),m=toMin(b.start);
+ const direct=now||(isStudio()&&delta===0&&b.start===l.start&&b.teacherId===l.teacherId);
+ const items=[];
+ for(const x of set){
+  const nd=ymd(addD(pd(x.date),delta)),loc=teacherLoc(te,nd,m,m+x.dur);
+  if(!loc||busyOn(nd,te.id,x.kidId,ids).some(o=>overl(m,x.dur,o))){toast(t('e_slot')+': '+fShort(nd));return}
+  let nr;
+  if(b.room&&spaceOf(b.room)?.locationId===loc&&roomOk(b.room,nd,b.start,x.dur,ids))nr=b.room;
+  else if(x.roomId&&spaceOf(x.roomId)?.locationId===loc&&roomOk(x.roomId,nd,b.start,x.dur,ids))nr=x.roomId;
+  else nr=pickRoom(loc,nd,b.start,x.dur,ids);
+  if(nr===false){toast(t('e_noroom')+': '+fShort(nd));return}
+  items.push({lessonId:x.id,oldDate:x.date,oldStart:x.start,oldRoom:x.roomId||null,oldTeacher:x.teacherId,newDate:nd,newStart:b.start,newRoom:nr||null,newTeacher:te.id});
+ }
+ voidMoves(ids);
+ if(direct){items.forEach(i=>Object.assign(lesson(i.lessonId),{date:i.newDate,start:i.newStart,roomId:i.newRoom,teacherId:i.newTeacher}));save();jumpTo(b.date);closeSheet();toast(t('moved'));render();return}
+ db.moves.unshift({id:uid(),lessonId:l.id,scope,byRole:isStudio()?'studio':'parent',by:me.id,note,status:'pending',created:new Date().toISOString(),answer:'',items});
+ save();jumpTo(l.date);closeSheet();toast(t('reqSent'));render();
+}
+function saveBook(){
+ if(bk.editId)return saveMove();
+ if(LIVE){
+  const b=bk,plan=terms().map(x=>({start:x.start,dates:datesFrom(x.date).map(ymd)}));if(!plan.length)return;
+  let tr=b.trial&&trialOk(b.kidId);if(tr)track('trial_booked');
+  return liveDo(async()=>{let made=0,skipped=0;for(const p of plan){const r=await Live.book(b.kidId,b.teacherId,b.instrument,b.dur,p.start,p.dates,tr,b.room);if(r.made)tr=false;made+=r.made;skipped+=r.skipped}return {made,skipped}},
+   r=>`${t('booked')}: ${lessonsN(r.made)}${r.skipped?' · '+t('skipped')+': '+r.skipped:''}`,
+   r=>{track('booking_created',{n:r.made,skipped:r.skipped,days:plan.length,repeat:b.repeat,by:me.role});jumpTo(plan[0].dates[0]);closeSheet();if(!isStudio())S.view='cal';S.pick=null});
+ }
+ let made=0,skip=0,firstK=null,tr=bk.trial&&trialOk(bk.kidId);const tl=terms(),te=teacher(bk.teacherId);if(tr)track('trial_booked');
+ for(const x of tl){
+  const sid=uid();
+  for(const d of datesFrom(x.date)){
+   const k=ymd(d),m=toMin(x.start),loc=teacherLoc(te,k,m,m+bk.dur);
+   if(!loc||!slots(bk.teacherId,k,bk.dur,bk.kidId).includes(x.start)){skip++;continue}
+   let room=bk.room&&spaceOf(bk.room)?.locationId===loc&&roomOk(bk.room,k,x.start,bk.dur)?bk.room:pickRoom(loc,k,x.start,bk.dur);
+   if(room===false){skip++;continue}
+   db.lessons.push({id:uid(),kidId:bk.kidId,teacherId:bk.teacherId,instrument:bk.instrument,date:k,start:x.start,dur:bk.dur,price:tr?0:price(bk.dur),status:'booked',paid:!!tr,trial:!!tr,roomId:room||null,seriesId:sid});
+   tr=false;made++;firstK??=k;
+  }
+ }
+ track('booking_created',{n:made,skipped:skip,days:tl.length,repeat:bk.repeat,by:me.role});
+ save();if(firstK)jumpTo(firstK);
+ closeSheet();if(!isStudio())S.view='cal';S.pick=null;toast(`${t('booked')}: ${lessonsN(made)}${skip?' · '+t('skipped')+': '+skip:''}`);render();
+}
+
+/* ---------- requests: who decides, how they look ---------- */
+const myTid=()=>db.teacherId||(me&&me.teacherId);
+const moveFor=lid=>pendingMoves().find(m=>m.items.some(i=>i.lessonId===lid));
+function canDecide(m){
+ if(!me)return false;const l=lesson(m.lessonId);
+ if(m.byRole==='parent')return isStudio()&&(me.role!=='teacher'||(l&&l.teacherId===myTid())||m.items.some(i=>i.newTeacher===myTid()));
+ return !isStudio()&&!!l&&db.kids.some(k=>k.id===l.kidId&&k.parentId===me.id);
+}
+const mineMove=m=>!!me&&m.by===me.id;
+const dS=k=>cap(fmt(pd(k),{weekday:'short',day:'numeric',month:'short'}));
+function moveBox(m,ro){
+ const it=m.items,f=it[0];if(!f)return '';
+ const te=teacher(f.newTeacher),sp=spaceOf(f.newRoom),L=sp?locOf(sp.locationId):null;
+ const btns=ro?'':canDecide(m)?`<button class="btn ghost" data-a="mvno:${m.id}">${t('decline')}</button><button class="btn pri" data-a="mvyes:${m.id}">${t('accept')}</button>`
+  :mineMove(m)?`<span class="note">${t('waitConfirm')}</span><button class="btn ghost" data-a="mvno:${m.id}">${t('withdraw')}</button>`:`<span class="note">${t('waitConfirm')}</span>`;
+ return `<div class="mvbox">${ic('swap',18)}<div><b>${m.byRole==='studio'?t('mvStudio'):t('mvFamily')}</b>
+ <p>${esc(dS(f.oldDate))} ${f.oldStart} → <b>${esc(dS(f.newDate))} ${f.newStart}</b>${it.length>1?' · '+t('andNext').replace('{n}',it.length-1):''}</p>
+ <small>${esc(te?te.name:'')}${sp?' · '+esc(sp.name):''}${L?' · '+esc(L.name):''}</small>${m.note?`<p class="q">„${esc(m.note)}”</p>`:''}
+ ${btns?`<div class="row">${btns}</div>`:''}</div></div>`;
+}
+function lastAnswer(lid){
+ const m=(db.moves||[]).filter(x=>['declined','withdrawn','accepted'].includes(x.status)&&x.items.some(i=>i.lessonId===lid)&&x.decided&&Date.now()-Date.parse(x.decided)<14*864e5)[0];
+ if(!m||(!m.answer&&m.status==='accepted'))return '';
+ return `<div class="tnote cn">${ic('swap',18)}<div><b>${t(m.status==='accepted'?'mvAccepted':'mvDeclined')}</b>${m.answer?`<p>${esc(m.answer)}</p>`:''}</div></div>`;
+}
+function movesPanel(){
+ const ms=pendingMoves().filter(m=>{const l=lesson(m.lessonId);return l&&(isStudio()||db.kids.some(k=>k.id===l.kidId&&k.parentId===me.id))});
+ if(!ms.length)return '';
+ const ord=ms.filter(canDecide).concat(ms.filter(m=>!canDecide(m)));
+ return `<section class="panel mvp"><h2>${ic('swap',20)} ${t('mvTitle')}</h2>${ord.map(m=>{const l=lesson(m.lessonId),k=kid(l.kidId);return `<div class="mvrow"><span class="mvk">${esc(k?k.name:'')} · ${esc(subj(l.instrument))}${isStudio()&&k?` · <small>${esc(parentOf(k).name)}</small>`:''}</span>${moveBox(m)}</div>`}).join('')}</section>`;
+}
+function decideMove(id,acc,answer){
+ track('move_decided',{acc});
+ if(LIVE)return liveDo(()=>Live.decideMove(id,acc,answer),acc?t('mvAccepted'):t('mvDeclined'),()=>closeSheet());
+ const m=db.moves.find(x=>x.id===id);if(!m||m.status!=='pending')return;
+ const wd=mineMove(m)&&!canDecide(m);
+ if(acc){
+  const ids=m.items.map(i=>i.lessonId);m.status='void';
+  for(const i of m.items){const l=lesson(i.lessonId);if(!l||l.status!=='booked')continue;
+   if(busyOn(i.newDate,i.newTeacher,l.kidId,ids).some(o=>overl(toMin(i.newStart),l.dur,o))||!roomOk(i.newRoom,i.newDate,i.newStart,l.dur,ids)){m.status='pending';toast(t('e_slot'));return}}
+  m.items.forEach(i=>{const l=lesson(i.lessonId);if(l&&l.status==='booked')Object.assign(l,{date:i.newDate,start:i.newStart,roomId:i.newRoom,teacherId:i.newTeacher})});
+ }
+ Object.assign(m,{status:acc?'accepted':wd?'withdrawn':'declined',answer:answer||'',decided:new Date().toISOString()});
+ save();closeSheet();toast(acc?t('mvAccepted'):t('mvDeclined'));render();
+}
+function openDecide(id){
+ const m=(db.moves||[]).find(x=>x.id===id);if(!m)return;const wd=mineMove(m)&&!canDecide(m);
+ openSheet(head(wd?t('withdraw'):t('decline'))+`<div class="shb">${moveBox(m,true)}${wd?'':`<div class="form" style="margin-top:12px"><label>${t('answerL')}<textarea id="mvans" maxlength="500"></textarea></label></div>`}</div>
+ <footer class="shf"><div class="row"><button class="btn ghost" data-a="close">${t('keep')}</button><button class="btn hot" data-a="mvdo:${id}">${wd?t('withdraw'):t('decline')}</button></div></footer>`,isStudio());
+}
+
+/* ---------- lesson sheet (family + studio) ---------- */
+function openLesson(id,mode){
+ if(isTeacher())return openLessonT(id);
+ const l=lesson(id);if(!l)return;const k=kid(l.kidId),te=teacher(l.teacherId),st=isStudio(),mv=moveFor(id);
+ const h=(dtOf(l)-new Date())/36e5,fut=h>0,free=h>=db.settings.cancelH;
+ let foot='',note='';
+ if(mode==='cancel'){
+  S.cscope=S.cscope||'one';
+  note=`${scopeSeg(l,S.cscope,'cscope')}<div class="box${free||st?'':' hot'}"><p>${st?t('cancelTeacher'):free?t('cancelFree'):t('cancelLate')}</p>${l.paid&&(free||st)?`<p>${t('creditNote')}</p>`:''}</div>
+  <div class="form" style="margin-top:12px"><label>${st?t('cnoteLS'):t('cnoteL')}<textarea id="cnote" maxlength="500" placeholder="${t('cnotePh')}">${esc(S.cnote||'')}</textarea></label></div>`;
+  foot=`<div class="row"><button class="btn ghost" data-a="les:${id}">${t('keep')}</button><button class="btn hot" data-a="docancel:${id}">${t('confirmCancel')}</button></div>`;
+ }else{
+  S.cscope=null;S.cnote='';
+  const b=[];
+  if(live(l)&&!l.paid&&l.price&&(!st||canMoney()))b.push(st?`<button class="btn pri" data-a="cash:${id}">${t('markCash')}</button>`:`<button class="btn pri" data-a="payone:les:${id}">${t('pay')} ${zl(l.price)}</button>`);
+  if(fut&&(l.status==='booked'||(st&&l.status==='cancelled'))&&(st||free))b.push(`<button class="btn ghost" data-a="resch:${id}">${t('reschedule')}</button>`);
+  if(fut&&l.status==='booked')b.push(`<button class="btn ghost red" data-a="cancel:${id}">${st?t('studioCancel'):t('cancel')}</button>`);
+  if(fut&&!free&&!st&&l.status==='booked')note=`<div class="box">${t('lateNote')}</div>`;
+  foot=b.length?`<div class="row">${b.join('')}</div>`:`<div class="row"><button class="btn ghost" data-a="close">${t('close')}</button></div>`;
+ }
+ const p=parentOf(k);
+ openSheet(head(esc(k.name)+' · '+esc(subj(l.instrument)))+`<div class="shb">${mv&&mode!=='cancel'?moveBox(mv):''}<dl class="kv">
+ <dt>${t('when')}</dt><dd>${esc(fLong(pd(l.date)))}, ${l.start}–${fromMin(toMin(l.start)+l.dur)}</dd>
+ <dt>${t('teacher')}</dt><dd>${esc(te?te.name:'')}</dd>
+ ${st?`<dt>${t('family')}</dt><dd><button class="lnk" data-a="fam:${p.id}">${esc(p.name)}</button><br>${esc(p.phone||'')} · ${esc(p.email||'')}</dd>`:''}
+ ${st&&!canMoney()?`<dt>${t('length')}</dt><dd>${l.dur} ${t('min')} ${badge(l)}</dd>`:`<dt>${t('price')}</dt><dd>${l.trial?t('st_trial'):zl(l.price)} · ${l.dur} ${t('min')} &nbsp;${l.trial?'':badge(l)}</dd>`}
+ <dt>${t('place')}</dt><dd>${placeTxt(l.roomId)}</dd></dl>${lastAnswer(id)}${cancelBox(l)}${noteBox(l.note,l.attended)}${note}</div><footer class="shf">${foot}</footer>`,st);
+}
+function doCancel(id){
+ const msg=($('#cnote')?.value||'').trim().slice(0,500),scope=S.cscope||'one';S.cscope=null;S.cnote='';
+ track('lesson_cancelled',{by:me.role,msg:!!msg,scope});
+ if(LIVE)return liveDo(()=>Live.cancel(id,msg,scope),t('cancelledT'),()=>{closeSheet();S.pick=null});
+ const l=lesson(id),set=moveSet(l,scope);voidMoves(set.map(x=>x.id));
+ set.forEach(x=>{const h=(dtOf(x)-new Date())/36e5;
+  if(isStudio()||h>=db.settings.cancelH){x.status='cancelled';if(x.paid&&x.price){const p=parentOf(kid(x.kidId));p.credit=(p.credit||0)+x.price}x.paid=false}else x.status='late';
+  Object.assign(x,{cancelNote:msg,cancelledBy:isStudio()?'studio':'parent',cancelledAt:new Date().toISOString()})});
+ save();closeSheet();S.pick=null;toast(t('cancelledT'));render();
+}
+
+/* ---------- week grid: by teacher or by room; day view with a column per room ---------- */
+const itemRoom=x=>isGrp(x)?(group(x.groupId)?.roomId||null):x.roomId||null;
+function wkTools(){
+ if(isTeacher())return '';
+ const rf=LOCS().map(L=>spacesAt(L.id).map(r=>chip('rf',r.id,esc(r.name)+` <small>${esc(L.name)}</small>`,S.rf===r.id,r.color)).join('')).join('');
+ return `<div class="wtools"><div class="seg">${[['week',t('wkWeek')],['day',t('wkDay')]].map(([v,l])=>`<button class="${S.wview===v?'on':''}" data-a="wview:${v}">${l}</button>`).join('')}</div>
+ ${S.wview==='week'?`<div class="seg">${[['t',t('byT')],['r',t('byR')]].map(([v,l])=>`<button class="${S.wby===v?'on':''}" data-a="wby:${v}">${l}</button>`).join('')}</div>`:''}</div>
+ ${S.wview==='week'?(S.wby==='t'?`<div class="ch-row">${chip('tf','all',t('all'),S.tf==='all')}${db.teachers.map(x=>chip('tf',x.id,esc(x.name),S.tf===x.id,x.color)).join('')}</div>`
+  :`<div class="ch-row">${chip('rf','all',t('all'),S.rf==='all')}${rf}</div>`):''}`;
+}
+function blkHTML(l,pos,byRoom){
+ const c=byRoom?(spaceOf(itemRoom(l))?.color||'#8a8f98'):teacher(l.teacherId)?.color||'#8a8f98';
+ const st=`--c:${c};${pos}`,sp=spaceOf(itemRoom(l)),rn=sp?`<small>${esc(sp.name)}</small>`:'',hold=!isGrp(l)&&moveFor(l.id)?' req':'';
+ if(isGrp(l)){const g=group(l.groupId);return `<button class="blk grp ${l.status}" data-a="gs:${l.id}" style="${st}"><b>${l.start} ${esc(g.name)}</b>${members(g.id,l.orig.slice(0,7)).length}/${g.cap} ${rn}</button>`}
+ return `<button class="blk ${l.status}${hold}${canMoney()&&!l.paid&&live(l)&&l.price?' unpaid':''}" data-a="les:${l.id}" style="${st}"><b>${l.start} ${esc(kid(l.kidId)?.name||'')}</b>${esc(subj(l.instrument))} ${rn}</button>`;
+}
+function aWeek(){
+ S.wview=S.wview||'week';S.wby=S.wby||'t';S.rf=S.rf||'all';
+ if(isTeacher()){S.tf=myTid();S.wview='week';S.wby='t'}
+ if(S.wview==='day')return aDayRooms();
+ const H0=8,H1=22,PX=48,ws=S.week,tk=todayK(),byR=S.wby==='r';
+ const days=[...Array(7)].map((_,i)=>addD(ws,i));
+ const keep=l=>byR?(S.rf==='all'||itemRoom(l)===S.rf):(S.tf==='all'||l.teacherId===S.tf);
+ const ls=adminItems(ymd(days[0]),ymd(days[6])).filter(keep);
+ const rbk=byR?db.rooms.filter(r=>r.roomId&&(S.rf==='all'||r.roomId===S.rf)&&r.date>=ymd(days[0])&&r.date<=ymd(days[6])&&live(r)):[];
+ const tf=!byR&&S.tf!=='all'?teacher(S.tf):null;
+ const title=`${fmt(days[0],{day:'numeric',month:'short'})} – ${fmt(days[6],{day:'numeric',month:'short',year:'numeric'})}`;
+ const heads=days.map(d=>`<div class="wh${ymd(d)===tk?' now':''}">${fmt(d,{weekday:'short'})}<b>${d.getDate()}</b></div>`).join('');
+ const times=[...Array(H1-H0)].map((_,i)=>`<span style="top:${i*PX}px">${i?pad(H0+i)+':00':''}</span>`).join('');
+ const cols=days.map(d=>{
+  const k=ymd(d),arr=ls.filter(l=>l.date===k).concat(rbk.filter(r=>r.date===k).map(r=>({...r,kind:'room',dur:r.hours*60}))).sort(cmp),lanes=[],lane=new Map();
+  const gb=blocksOn(k).filter(b=>byR?(b.roomId&&(S.rf==='all'||b.roomId===S.rf)):(b.teacherId&&(S.tf==='all'||b.teacherId===S.tf)));
+  arr.forEach(l=>{const s=toMin(l.start);let i=lanes.findIndex(e=>e<=s);if(i<0){i=lanes.length;lanes.push(0)}lanes[i]=s+l.dur;lane.set(l,i)});
+  const n=Math.max(1,lanes.length);
+  let off='';if(tf){const hs=dayHours(tf,k);if(!hs.length)off=`<div class="off" style="top:0;height:100%"></div>`;else{const a=Math.min(...hs.map(h=>h.from)),b=Math.max(...hs.map(h=>h.to));off=`<div class="off" style="top:0;height:${Math.max(0,a-H0)*PX}px"></div><div class="off" style="top:${(b-H0)*PX}px;bottom:0"></div>`}}
+  const pos=l=>{const s=toMin(l.start)-H0*60;return `top:${s/60*PX+1}px;height:${Math.max(18,l.dur/60*PX-2)}px;left:calc(${lane.get(l)}*100%/${n} + 2px);width:calc(100%/${n} - 4px)`};
+  const blks=arr.map(l=>isRoom(l)?`<button class="blk rb" data-a="room:${l.id}" style="--c:${spaceOf(l.roomId)?.color||ROOMC};${pos(l)}"><b>${l.start} ${t('rehearsal')}</b>${esc(spaceOf(l.roomId)?.name||'')}</button>`:blkHTML(l,pos(l),byR)).join('')
+   +gb.map(b=>`<div class="blk gblock" style="top:${(toMin(b.start)-H0*60)/60*PX+1}px;height:${Math.max(14,b.dur/60*PX-2)}px;left:2px;right:2px" title="${esc(b.title)}"><b>${ic('lock',12)} ${esc(b.title||t('gBlock'))}</b></div>`).join('');
+  return `<div class="col${k===tk?' now':''}" data-a="slot:${k}" style="height:${(H1-H0)*PX}px">${off}${blks}</div>`;
+ }).join('');
+ return abar(title,`<button class="btn ghost" data-a="wtoday">${t('today')}</button><button class="ib" data-a="wprev" aria-label="‹">${ic('left')}</button><button class="ib" data-a="wnext" aria-label="›">${ic('right')}</button>`)
+ +wkTools()+`<div class="wkw"><div class="wk"><div class="wh"></div>${heads}<div class="tl" style="height:${(H1-H0)*PX}px">${times}</div>${cols}</div></div>${isTeacher()?'':`<p class="note">${t('clickSlot')}</p>`}`;
+}
+function aDayRooms(){
+ const H0=8,H1=22,PX=48,k=S.dsel||todayK(),tk=todayK();
+ const items=adminItems(k,k).filter(live),rbk=db.rooms.filter(r=>r.date===k&&live(r)&&r.roomId),gb=blocksOn(k).filter(b=>b.roomId);
+ const cols=[];LOCS().forEach(L=>spacesAt(L.id).forEach(r=>cols.push({r,L})));
+ const loose=items.filter(x=>!itemRoom(x)||!spaceOf(itemRoom(x)));
+ const times=[...Array(H1-H0)].map((_,i)=>`<span style="top:${i*PX}px">${i?pad(H0+i)+':00':''}</span>`).join('');
+ const colHTML=(arr,rid,c)=>{const lanes=[],lane=new Map();arr.sort(cmp).forEach(l=>{const s=toMin(l.start);let i=lanes.findIndex(e=>e<=s);if(i<0){i=lanes.length;lanes.push(0)}lanes[i]=s+l.dur;lane.set(l,i)});const n=Math.max(1,lanes.length);
+  const pos=l=>`top:${(toMin(l.start)-H0*60)/60*PX+1}px;height:${Math.max(18,l.dur/60*PX-2)}px;left:calc(${lane.get(l)}*100%/${n} + 2px);width:calc(100%/${n} - 4px)`;
+  return `<div class="col" ${rid?`data-a="rslot:${rid}"`:''} style="height:${(H1-H0)*PX}px">${arr.map(l=>isRoom(l)?`<button class="blk rb" data-a="room:${l.id}" style="--c:${c};${pos(l)}"><b>${l.start} ${t('rehearsal')}</b>${esc(user(l.parentId)?.name||l.band||'')}</button>`:blkHTML(l,pos(l),false)).join('')}
+  ${rid?gb.filter(b=>b.roomId===rid).map(b=>`<div class="blk gblock" style="top:${(toMin(b.start)-H0*60)/60*PX+1}px;height:${Math.max(14,b.dur/60*PX-2)}px;left:2px;right:2px" title="${esc(b.title)}"><b>${ic('lock',12)} ${esc(b.title||t('gBlock'))}</b></div>`).join(''):''}</div>`};
+ const heads=cols.map(({r,L})=>`<div class="wh rh" style="--c:${r.color}"><i></i>${esc(r.name)}<small>${esc(L.name)}</small></div>`).join('')+(loose.length?`<div class="wh rh">${t('noRoomCol')}</div>`:'');
+ const body=cols.map(({r})=>colHTML(items.filter(x=>itemRoom(x)===r.id).concat(rbk.filter(b=>b.roomId===r.id).map(b=>({...b,kind:'room',dur:b.hours*60}))),r.id,r.color)).join('')+(loose.length?colHTML(loose,null):'');
+ const n=cols.length+(loose.length?1:0);
+ return abar(cap(fLong(pd(k))),`<button class="btn ghost" data-a="dday:0">${t('today')}</button><button class="ib" data-a="dday:-1" aria-label="‹">${ic('left')}</button><button class="ib" data-a="dday:1" aria-label="›">${ic('right')}</button>`)
+ +wkTools()+(n?`<div class="wkw"><div class="wk" style="grid-template-columns:52px repeat(${n},minmax(120px,1fr));min-width:${52+n*130}px"><div class="wh"></div>${heads}<div class="tl" style="height:${(H1-H0)*PX}px">${times}</div>${body}</div></div><p class="note">${t('clickRoom')}</p>`:`<p class="note">${t('noRoomsYet')}</p>`);
+}
+
+/* ---------- rehearsal rooms (family tab) ---------- */
+let rm=null;
+const RS=()=>db.settings.room||DEF.room;
+const rehRooms=()=>(db.spaces||[]).filter(r=>r.rehearsal&&r.active!==false).sort((a,b)=>bySort(locOf(a.locationId)||{},locOf(b.locationId)||{})||bySort(a,b));
+const rate=(r,people)=>people<=2?r.priceSmall:r.priceGroup;
+function roomStarts(rid,date,hours){
+ const s=RS(),out=[],nowM=date===todayK()?new Date().getHours()*60+new Date().getMinutes():-1;
+ for(let h=s.open;h+hours<=s.close;h++){const a=h*60;if(a<=nowM)continue;if(!roomOk(rid,date,pad(h)+':00',hours*60))continue;out.push(pad(h)+':00')}
+ return out;
+}
+function photoBox(r,big){
+ const ph=(r.photos||[]).filter(Boolean);
+ if(!ph.length)return `<div class="ph none" style="--c:${r.color}">${ic('room',big?44:28)}</div>`;
+ return `<div class="ph${big?' big':''}"><img src="${esc(ph[0])}" alt="${esc(r.name)}" loading="lazy">${ph.length>1?`<div class="thumbs">${ph.slice(1,5).map(u=>`<img src="${esc(u)}" alt="" loading="lazy">`).join('')}</div>`:''}</div>`;
+}
+function vRoom(){
+ const rs=rehRooms(),mine=db.rooms.filter(r=>r.parentId===me.id&&live(r)&&r.date>=todayK()).sort(cmp);
+ return `<div class="pt"><h1>${t('nav_room')}</h1></div><p class="note" style="margin-top:-6px;max-width:60ch">${t('roomD')}</p>
+ ${mine.length?`<section class="panel"><h2>${t('roomMine')}</h2><div class="list">${mine.map(r=>itemHTML(roomItem(r))).join('')}</div></section>`:''}
+ ${rs.length?`<div class="rgrid">${rs.map(r=>{const L=locOf(r.locationId);return `<article class="panel rcard">${photoBox(r,true)}<div class="rb"><div class="rt"><h2>${esc(r.name)}</h2><span class="rdot" style="--c:${r.color}"></span></div>
+ <p class="addr">${ic('pin',15)} ${esc(L?L.name+' · '+L.address:'')}</p>${r.description?`<p>${esc(r.description).replace(/\n/g,'<br>')}</p>`:''}
+ <dl class="prices"><div><dt>${t('pSmall')}</dt><dd>${zl(r.priceSmall)}<small>/h</small></dd></div><div><dt>${t('pGroup')}</dt><dd>${zl(r.priceGroup)}<small>/h</small></dd></div><div><dt>${t('capL')}</dt><dd>${r.capacity}</dd></div></dl>
+ <button class="btn pri" data-a="roomnew:${r.id}">${ic('plus')} ${t('roomBook')}</button></div></article>`}).join('')}</div>`:`<section class="panel"><p class="empty">${t('noRooms')}</p></section>`}`;
+}
+function openRoom(rid,seg){
+ const rs=rehRooms();if(!rs.length){toast(t('noRooms'));return}
+ rm={roomId:rid&&spaceOf(rid)?rid:rs[0].id,date:todayK(),hours:1,start:null,band:'',people:1,seg:!!seg};
+ for(let i=0;i<21;i++){const k=ymd(addD(new Date(),i));if(roomStarts(rm.roomId,k,1).length){rm.date=k;break}}
+ if(!seg)openSheet('');renderRoom(seg?bookSeg():'');
+}
+function renderRoom(modeSeg=''){
+ const body=sh.querySelector('.shb'),top=body?body.scrollTop:0,strip=sh.querySelector('.strip'),sl0=strip?strip.scrollLeft:null;
+ const r=spaceOf(rm.roomId),L=locOf(r.locationId),st=roomStarts(r.id,rm.date,rm.hours);if(rm.start&&!st.includes(rm.start))rm.start=null;
+ rm.people=Math.min(Math.max(1,rm.people),r.capacity);
+ const days=[...Array(28)].map((_,i)=>addD(pd(todayK()),i)),pr=rate(r,rm.people);
+ sh.innerHTML=head(t('roomBook'))+`<div class="shb">${modeSeg}
+ ${rehRooms().length>1?`<fieldset><legend>${t('roomL')}</legend><div class="chips">${rehRooms().map(x=>chip('rroom',x.id,esc(x.name)+` <small>${esc(locOf(x.locationId)?.name||'')}</small>`,x.id===r.id,x.color)).join('')}</div></fieldset>`:''}
+ <div class="locl">${ic('pin',16)}<span><b>${esc(r.name)}</b> · ${esc(L?L.address:'')}</span></div>
+ <fieldset><legend>${t('peopleL')}</legend><div class="stepper"><button type="button" class="ib" data-a="rppl:-1" aria-label="−"${rm.people<=1?' disabled':''}>−</button><b>${rm.people}</b><button type="button" class="ib" data-a="rppl:1" aria-label="+"${rm.people>=r.capacity?' disabled':''}>+</button><span class="note">${rm.people<=2?t('pSmall'):t('pGroup')} · ${zl(pr)}/h</span></div></fieldset>
+ <fieldset><legend>${t('hoursL')}</legend><div class="chips">${[1,2,3,4].map(h=>chip('rhrs',h,h+' h',h===rm.hours)).join('')}</div></fieldset>
+ <fieldset><legend>${t('day')}</legend><div class="strip">${days.map(d=>{const k=ymd(d);return `<button type="button" class="dy${k===rm.date?' on':''}" data-a="rday:${k}"><small>${fmt(d,{weekday:'short'})}</small><b>${d.getDate()}</b><small>${fmt(d,{month:'short'})}</small></button>`}).join('')}</div></fieldset>
+ <fieldset><legend>${t('roomFree')} · ${esc(fLong(pd(rm.date)))}</legend>${st.length?`<div class="chips tms">${st.map(x=>chip('rst',x,x+'–'+fromMin(toMin(x)+rm.hours*60),x===rm.start)).join('')}</div>`:`<p class="note">${t('noSlots')}</p>`}</fieldset>
+ <div class="form"><label>${t('band')}<input type="text" data-rm="band" maxlength="80" value="${esc(rm.band)}"></label></div>
+ <div class="box" style="margin-top:12px">${t('roomCancel')}</div>
+ </div><footer class="shf"><div><small>${rm.hours} h × ${zl(pr)}</small><b>${zl(pr*rm.hours)}</b></div><button class="btn pri" data-a="rsave"${rm.start?'':' disabled'}>${t('roomBook')}</button></footer>`;
+ sh.querySelector('.shb').scrollTop=top;
+ const ns=sh.querySelector('.strip');if(sl0!==null)ns.scrollLeft=sl0;else{const on=ns.querySelector('.on');if(on)ns.scrollLeft=on.offsetLeft-ns.offsetLeft-8}
+}
+const reRoom=()=>renderRoom(rm.seg?bookSeg():'');
+function saveRoom(){
+ if(!rm.start)return;const x={...rm},r=spaceOf(x.roomId);track('room_booked',{hours:x.hours,people:x.people});
+ const done=()=>{jumpTo(x.date);closeSheet();S.view='room'};
+ if(LIVE)return liveDo(()=>Live.bookRoom(x),t('roomBooked'),done);
+ if(!roomStarts(x.roomId,x.date,x.hours).includes(x.start)){toast(t('e_slot'));reRoom();return}
+ db.rooms.push({id:uid(),parentId:me.id,roomId:x.roomId,people:x.people,date:x.date,start:x.start,hours:x.hours,price:rate(r,x.people)*x.hours,promo:false,band:x.band.trim(),status:'booked',paid:false});
+ save();done();toast(t('roomBooked'));render();
+}
+function openRoomDetail(id,mode){
+ const r=db.rooms.find(x=>x.id===id);if(!r)return;
+ const st=isStudio(),h=(dtOf(r)-new Date())/36e5,fut=h>0,free=h>=db.settings.cancelH,u=user(r.parentId),sp=spaceOf(r.roomId);
+ let foot,note='';
+ if(mode==='cancel'){
+  note=`<div class="box${free||st?'':' hot'}"><p>${st?t('cancelTeacher'):free?t('cancelFree'):t('cancelLate')}</p>${r.paid&&(free||st)?`<p>${t('creditNote')}</p>`:''}</div>`;
+  foot=`<div class="row"><button class="btn ghost" data-a="room:${id}">${t('keep')}</button><button class="btn hot" data-a="rdocancel:${id}">${t('confirmCancel')}</button></div>`;
+ }else{
+  const b=[];
+  if(live(r)&&!r.paid&&(!st||canMoney()))b.push(st?`<button class="btn pri" data-a="rcash:${id}">${t('markCash')}</button>`:`<button class="btn pri" data-a="payone:room:${id}">${t('pay')} ${zl(r.price)}</button>`);
+  if(fut&&r.status==='booked'&&!isTeacher())b.push(`<button class="btn ghost red" data-a="rcancel:${id}">${st?t('studioCancel'):t('cancel')}</button>`);
+  foot=`<div class="row">${b.join('')||`<button class="btn ghost" data-a="close">${t('close')}</button>`}</div>`;
+ }
+ openSheet(head(esc(sp?sp.name:t('room'))+(r.band?' · '+esc(r.band):''))+`<div class="shb">${sp?photoBox(sp):''}<dl class="kv">
+ <dt>${t('when')}</dt><dd>${esc(fLong(pd(r.date)))}, ${r.start}–${fromMin(toMin(r.start)+r.hours*60)}</dd>
+ ${st&&u?`<dt>${t('family')}</dt><dd><button class="lnk" data-a="fam:${u.id}">${esc(u.name)}</button><br>${esc(u.phone||'')} · ${esc(u.email||'')}</dd>`:''}
+ <dt>${t('peopleL')}</dt><dd>${r.people||1}</dd>
+ ${st&&!canMoney()?`<dt>${t('length')}</dt><dd>${r.hours} h ${badge(r)}</dd>`:`<dt>${t('price')}</dt><dd>${zl(r.price)} · ${r.hours} h &nbsp;${badge(r)}</dd>`}
+ <dt>${t('place')}</dt><dd>${placeTxt(r.roomId)}</dd></dl>${note}</div><footer class="shf">${foot}</footer>`,st);
+}
+function doCancelRoom(id){
+ track('room_cancelled',{by:me.role});
+ if(LIVE)return liveDo(()=>Live.cancelRoom(id),t('cancelledT'));
+ const r=db.rooms.find(x=>x.id===id),h=(dtOf(r)-new Date())/36e5;
+ if(isStudio()||h>=db.settings.cancelH){r.status='cancelled';if(r.paid){const p=user(r.parentId);p.credit=(p.credit||0)+r.price;r.paid=false}}else r.status='late';
+ save();closeSheet();toast(t('cancelledT'));render();
+}
+function aRoom(){
+ const tk=todayK(),from=ymd(addD(new Date(),-14)),ws=ymd(monday(new Date())),we=ymd(addD(monday(new Date()),6)),mk=curM();
+ const all=db.rooms.filter(r=>r.date>=from).sort(cmp),up=all.filter(r=>r.date>=tk),past=all.filter(r=>r.date<tk).reverse();
+ const wh=db.rooms.filter(r=>live(r)&&r.date>=ws&&r.date<=we).reduce((a,r)=>a+r.hours,0);
+ const rev=db.rooms.filter(r=>r.paid&&r.date.slice(0,7)===mk).reduce((a,r)=>a+r.price,0);
+ const row=r=>{const sp=spaceOf(r.roomId);return `<tr class="trc" data-a="room:${r.id}"><td data-l="${t('when')}"><b>${esc(fShort(r.date))}</b> ${r.start}–${fromMin(toMin(r.start)+r.hours*60)}</td><td data-l="${t('roomL')}"><span class="rdot" style="--c:${sp?sp.color:ROOMC}"></span> ${esc(sp?sp.name:'—')}</td><td data-l="${t('family')}">${esc(user(r.parentId)?.name||'—')}${r.band?`<br><small class="note">${esc(r.band)}</small>`:''}</td><td class="num" data-l="${t('peopleL')}">${r.people||1}</td><td class="num" data-l="h">${r.hours} h</td>${canMoney()?`<td class="num" data-l="${t('price')}">${zl(r.price)}</td>`:''}<td data-l="">${badge(r)}</td></tr>`};
+ const tbl=rs=>rs.length?`<div class="scroll"><table class="stack"><thead><tr><th>${t('when')}</th><th>${t('roomL')}</th><th>${t('family')}</th><th class="num">${t('peopleL')}</th><th class="num">h</th>${canMoney()?`<th class="num">${t('price')}</th>`:''}<th></th></tr></thead><tbody>${rs.map(row).join('')}</tbody></table></div>`:`<p class="note">${t('noRoom')}</p>`;
+ return abar(t('a_room'))+`<div class="kpis">${kpi(t('roomWeek'),wh)}${kpi(t('upcomingR'),up.filter(live).length)}${canMoney()?kpi(t('roomRev'),zl(rev)):''}</div>
+ <section class="panel"><h2>${t('upcomingR')}</h2>${tbl(up)}</section><section class="panel" style="margin-top:16px"><h2>${t('pastR')}</h2>${tbl(past)}</section>`;
+}
+
+/* ---------- students: paper documents ---------- */
+function aKids(){
+ const q=(S.q||'').trim().toLowerCase(),mk=curM(),adm=isAdmin();
+ const ks=db.kids.filter(k=>!k.archived).map(k=>({k,p:parentOf(k)})).filter(({k,p})=>!q||(k.name+' '+p.name+' '+subj(k.instrument)).toLowerCase().includes(q)).sort((a,b)=>a.k.name.localeCompare(b.k.name));
+ const tch=k=>[...new Set(db.lessons.filter(l=>l.kidId===k.id&&live(l)&&l.date>=ymd(addD(new Date(),-30))).map(l=>teacher(l.teacherId)?.name).filter(Boolean))].join(', ');
+ const grs=k=>db.enr.filter(e=>e.kidId===k.id&&inM(e,mk)).map(e=>group(e.groupId)?.name).filter(Boolean).join(', ');
+ const ck=(k,f,lb)=>`<label class="dock"><input type="checkbox" data-doc="${k.id}:${f}"${k[f]?' checked':''}${adm?'':' disabled'}><span>${lb}</span></label>`;
+ const nReg=db.kids.filter(k=>!k.archived&&k.docReg).length,nImg=db.kids.filter(k=>!k.archived&&k.docImage).length,n=db.kids.filter(k=>!k.archived).length;
+ return abar(t('a_kids'),`<input class="search" id="q" type="search" placeholder="${t('search')}" value="${esc(S.q||'')}" data-q>`)
+ +`<div class="kpis">${kpi(t('a_kids'),n)}${kpi(t('docReg'),nReg+' / '+n,nReg<n?'warn':'')}${kpi(t('docImg'),nImg+' / '+n)}</div>
+ <section class="panel"><p class="note" style="margin-top:0">${t('docHint')}</p><div class="scroll"><table class="stack"><thead><tr><th>${t('kidName')}</th><th>${t('family')}</th><th>${t('teachers')}</th><th>${t('groupsT')}</th><th>${t('docReg')}</th><th>${t('docImg')}</th></tr></thead><tbody>
+ ${ks.map(({k,p})=>`<tr><td data-l="${t('kidName')}"><span class="kn"><span class="ini" style="--c:${kc(k)}">${esc(ini(k.name))}</span><span><b>${esc(k.name)}</b><small class="note">${esc(subj(k.instrument))}${k.year?' · '+esc(k.year):''}</small></span></span></td>
+ <td data-l="${t('family')}"><button class="lnk" data-a="fam:${p.id}">${esc(p.name)}</button><br><small class="note">${esc(p.phone||'')}</small></td><td data-l="${t('teachers')}">${esc(tch(k))||'—'}</td><td data-l="${t('groupsT')}">${esc(grs(k))||'—'}</td>
+ <td data-l="${t('docReg')}">${ck(k,'docReg',t('signed'))}</td><td data-l="${t('docImg')}">${ck(k,'docImage',t('signed'))}</td></tr>`).join('')||`<tr><td colspan="6" class="note">${t('none')}</td></tr>`}</tbody></table></div></section>`;
+}
+function setDoc(kidId,field,on){
+ const k=kid(kidId);if(!k||!isAdmin())return;track('kid_doc',{field,on});
+ if(LIVE){liveDo(()=>Live.setDocs(kidId,{[field==='docReg'?'doc_regulamin':'doc_image']:on}),t('saved'),()=>{});return}
+ k[field]=on;save();toast(t('saved'));render();
+}
+
+/* ---------- addresses, rooms, subjects (admin) ---------- */
+function aPlaces(){
+ return abar(t('a_places'),`<button class="btn ghost" data-a="locedit:new">${ic('plus')} ${t('addLoc')}</button>`)
+ +`<p class="note" style="margin-top:-8px;max-width:70ch">${t('placesHint')}</p>`
+ +LOCS().map(L=>`<section class="panel loc"><div class="loch"><span class="ti">${ic('pin',22)}</span><div><h2>${esc(L.name)}</h2><p class="note">${esc(L.address)}</p></div><button class="btn ghost" data-a="locedit:${L.id}">${t('edit')}</button><button class="btn pri" data-a="roomedit:new:${L.id}">${ic('plus')} ${t('addRoom')}</button></div>
+ ${spacesAt(L.id).length?`<div class="rgrid sm">${spacesAt(L.id).map(r=>`<button class="rcard sm" data-a="roomedit:${r.id}">${photoBox(r)}<span class="rb"><span class="rt"><b>${esc(r.name)}</b><span class="rdot" style="--c:${r.color}"></span></span>
+ <small class="note">${r.rehearsal?`<span class="tag">${t('rehTag')}</span> ${zl(r.priceSmall)} / ${zl(r.priceGroup)} · `:''}${t('capL')}: ${r.capacity}${db.gcal&&db.gcal['room:'+r.id]?' · Google ✓':''}</small></span></button>`).join('')}</div>`:`<p class="note">${t('noRoomsLoc')}</p>`}</section>`).join('')
+ +((db.locs||[]).some(l=>l.active===false)?`<p class="note">${t('inactiveLocs')}: ${(db.locs||[]).filter(l=>l.active===false).map(l=>esc(l.name)).join(', ')}</p>`:'');
+}
+function openLocForm(id){
+ const L=id==='new'?{id:'new',name:'',address:'',active:true,sort:(db.locs||[]).length+1}:locOf(id);
+ openSheet(head(id==='new'?t('addLoc'):esc(L.name))+`<form id="floc" data-id="${esc(L.id)}"><div class="shb form">
+ <label>${t('locName')}<input name="name" type="text" value="${esc(L.name)}" required maxlength="60"></label>
+ <label>${t('locAddr')}<input name="address" type="text" value="${esc(L.address)}" maxlength="140"></label>
+ ${id==='new'?'':`<label class="cons"><input type="checkbox" name="active"${L.active!==false?' checked':''}><span>${t('activeLoc')}</span></label><p class="note">${t('removeHint')}</p>`}
+ </div><footer class="shf"><button class="btn pri wide" type="submit">${t('save')}</button></footer></form>`,true);
+}
+function openRoomForm(id,locId){
+ const r=id==='new'?{id:'new',locationId:locId,name:'',color:TCOL[(db.spaces||[]).length%TCOL.length],description:'',photos:[],rehearsal:false,priceSmall:30,priceGroup:50,capacity:6,active:true,sort:spacesAt(locId).length+1}:spaceOf(id);
+ S.photos=[...(r.photos||[])];
+ openSheet(head(id==='new'?t('addRoom'):esc(r.name))+`<form id="froom" data-id="${esc(r.id)}"><div class="shb form">
+ <label>${t('roomName')}<input name="name" type="text" value="${esc(r.name)}" required maxlength="60"></label>
+ <label>${t('locAddr')}<select name="locationId">${LOCS().map(L=>`<option value="${L.id}"${L.id===r.locationId?' selected':''}>${esc(L.name)} · ${esc(L.address)}</option>`).join('')}</select></label>
+ <label>${t('roomColor')}<input name="color" type="color" value="${esc(r.color)}"></label>
+ <label>${t('roomDesc')}<textarea name="description" maxlength="1500" placeholder="${t('roomDescPh')}">${esc(r.description)}</textarea></label>
+ <fieldset><legend>${t('photos')}</legend><div class="phs" id="phs">${photoEdit()}</div><label class="btn ghost upl">${ic('plus')} ${t('addPhoto')}<input type="file" accept="image/*" data-photo multiple hidden></label></fieldset>
+ <label class="cons"><input type="checkbox" name="rehearsal"${r.rehearsal?' checked':''}><span>${t('roomReh')}</span></label>
+ <div class="row2"><label>${t('priceSmall')}<input name="priceSmall" type="number" min="0" value="${r.priceSmall}"></label><label>${t('priceGroup')}<input name="priceGroup" type="number" min="0" value="${r.priceGroup}"></label></div>
+ <label>${t('capL')}<input name="capacity" type="number" min="1" max="60" value="${r.capacity}"></label>
+ ${isAdmin()?`<label>${t('gcalId')}<input name="gcal" type="text" value="${esc(db.gcal&&db.gcal['room:'+r.id]||'')}" placeholder="…@group.calendar.google.com" spellcheck="false"><small class="note">${t('gcalHint')}</small></label>`:''}
+ ${id==='new'?'':`<label class="cons"><input type="checkbox" name="active"${r.active!==false?' checked':''}><span>${t('activeRoom')}</span></label><p class="note">${t('removeHint')}</p>`}
+ </div><footer class="shf"><button class="btn pri wide" type="submit">${t('save')}</button></footer></form>`,true);
+}
+const photoEdit=()=>(S.photos||[]).map((u,i)=>`<span class="phe"><img src="${esc(u)}" alt=""><button type="button" class="ib" data-a="phdel:${i}" aria-label="${t('photoDel')}">${ic('x',14)}</button></span>`).join('')||`<span class="note">${t('noPhotos')}</span>`;
+function shrink(file){return new Promise((ok,no)=>{const img=new Image(),u=URL.createObjectURL(file);img.onload=()=>{const s=Math.min(1,1400/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.round(img.width*s);c.height=Math.round(img.height*s);c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(b=>b?ok(b):no(new Error('image')),'image/jpeg',.82)};img.onerror=()=>no(new Error('image'));img.src=u})}
+async function addPhotos(files){
+ for(const f of [...files].slice(0,6)){
+  try{const b=await shrink(f);
+   if(LIVE){toast(t('uploading'));const path=`${Date.now()}-${Math.random().toString(36).slice(2,8)}.jpg`;const {error}=await sb.storage.from('rooms').upload(path,b,{contentType:'image/jpeg'});if(error)throw error;S.photos.push(sb.storage.from('rooms').getPublicUrl(path).data.publicUrl)}
+   else{const s=Math.min(1,640/1400);S.photos.push(await new Promise(ok=>{const r=new FileReader();r.onload=()=>ok(r.result);r.readAsDataURL(b)}))}
+  }catch(e){toast(errText(e))}
+ }
+ const box=$('#phs');if(box)box.innerHTML=photoEdit();
+}
+function subjPanel(){
+ return `<section class="panel"><h2>${t('subjects')}</h2><p class="note" style="margin-top:0">${t('subjHint')}</p>
+ <div class="subj">${subjects().slice().sort(bySort).map(s=>`<div class="mem"><span><b>${esc(s['name_'+lang]||s.name_pl)}</b><small>${t('k_'+s.kind)} · ${esc(s.id)}</small></span><span style="display:flex;gap:8px;align-items:center">${s.active===false?`<span class="tag">${t('off')}</span>`:''}<button class="btn ghost" data-a="subjedit:${s.id}">${t('edit')}</button></span></div>`).join('')}</div>
+ <button class="btn ghost" data-a="subjedit:new" style="margin-top:12px">${ic('plus')} ${t('addSubj')}</button></section>`;
+}
+function openSubjForm(id){
+ const s=id==='new'?{id:'',name_pl:'',name_en:'',name_uk:'',kind:'art',active:true,sort:subjects().length+1}:subjects().find(x=>x.id===id);
+ openSheet(head(id==='new'?t('addSubj'):esc(s.name_pl))+`<form id="fsubj" data-id="${esc(id)}"><div class="shb form">
+ ${id==='new'?`<label>${t('subjId')}<input name="id" type="text" pattern="[a-z0-9_-]{2,30}" required placeholder="ceramika" spellcheck="false"></label>`:''}
+ <label>${t('namePl')}<input name="name_pl" type="text" value="${esc(s.name_pl)}" required></label>
+ <label>${t('nameEn')}<input name="name_en" type="text" value="${esc(s.name_en||'')}"></label>
+ <label>${t('nameUk')}<input name="name_uk" type="text" value="${esc(s.name_uk||'')}"></label>
+ <label>${t('subjKind')}<select name="kind">${['music','art','other'].map(k=>`<option value="${k}"${s.kind===k?' selected':''}>${t('k_'+k)}</option>`).join('')}</select></label>
+ <label class="cons"><input type="checkbox" name="active"${s.active!==false?' checked':''}><span>${t('subjActive')}</span></label>
+ </div><footer class="shf"><button class="btn pri wide" type="submit">${t('save')}</button></footer></form>`,true);
+}
+
+/* ---------- teachers: subjects, hours per address, pay % ---------- */
+function aTeach(){
+ const hs=[...Array(17)].map((_,i)=>i+7);
+ const sel=(nm,v,lb)=>`<select name="${nm}" aria-label="${lb}">${hs.map(h=>`<option value="${h}"${h===v?' selected':''}>${pad(h)}:00</option>`).join('')}</select>`;
+ S.tlocs=S.tlocs||{};
+ return abar(t('a_teach'),isAdmin()||me.role==='staff'?`<button class="btn ghost" data-a="addteach">${ic('plus')} ${t('addTeacher')}</button>`:'')+`<div class="ted">${db.teachers.map(x=>{
+  const lh=x.locHours&&Object.keys(x.locHours).length?x.locHours:(LOCS()[0]?{[LOCS()[0].id]:x.hours||{}}:{});
+  const ids=S.tlocs[x.id]||Object.keys(lh).filter(id=>locOf(id));S.tlocs[x.id]=ids;
+  const rest=LOCS().filter(L=>!ids.includes(L.id)),pay=(db.tpay||{})[x.id]||{indiv:0,group:0};
+  return `<section class="panel"><form id="ft-${x.id}" class="form" data-tid="${x.id}">
+ <div style="display:flex;gap:12px;align-items:end"><span class="ini" style="--c:${x.color}">${esc(ini(x.name))}</span><label style="flex:1">${t('tName')}<input name="name" type="text" value="${esc(x.name)}"></label><label style="width:64px">${t('tColor')}<input name="color" type="color" value="${esc(x.color)}"></label></div>
+ <fieldset><legend>${t('instrs')}</legend><div class="ckl">${activeSubj().concat(subjects().filter(s=>s.active===false&&x.instr.includes(s.id))).map(s=>`<label><input type="checkbox" name="in_${s.id}"${x.instr.includes(s.id)?' checked':''}>${esc(subj(s.id))}</label>`).join('')}</div></fieldset>
+ <fieldset><legend>${t('tLocs')}</legend>${ids.map(lid=>{const L=locOf(lid),h=lh[lid]||{};return `<div class="tloc"><div class="tlh">${ic('pin',16)}<b>${esc(L.name)}</b><small class="note">${esc(L.address)}</small><button type="button" class="lnk red" data-a="tlocdel:${x.id}:${lid}">${t('remAddr')}</button></div>
+  ${DAYS.map(d=>{const v=h[d];return `<div class="hrow"><label><input type="checkbox" name="h_${lid}_on${d}"${v?' checked':''}>${wdS(d)}</label><span class="tt">${sel(`h_${lid}_f${d}`,v?+v[0]:15,wdS(d))} – ${sel(`h_${lid}_t${d}`,v?+v[1]:20,wdS(d))}</span></div>`}).join('')}</div>`}).join('')||`<p class="note">${t('noAddr')}</p>`}
+  ${rest.length?`<div class="tladd"><select id="tl-${x.id}" aria-label="${t('addAddr')}">${rest.map(L=>`<option value="${L.id}">${esc(L.name)}</option>`).join('')}</select><button type="button" class="btn ghost" data-a="tlocadd:${x.id}">${ic('plus')} ${t('addAddr')}</button></div>`:''}</fieldset>
+ ${isAdmin()?`<fieldset><legend>${t('payL')}</legend><div class="row2" style="margin-top:0"><label>${t('payIndiv')}<input name="payIndiv" type="number" min="0" max="100" step="0.5" value="${pay.indiv}"></label><label>${t('payGroup')}<input name="payGroup" type="number" min="0" max="100" step="0.5" value="${pay.group}"></label></div></fieldset>
+ <label>${t('gcalId')}<input name="gcal" type="text" value="${esc(db.gcal&&db.gcal['teacher:'+x.id]||'')}" placeholder="…@group.calendar.google.com" spellcheck="false"><small class="note">${t('gcalHint')}</small></label>`:''}
+ <label>${t('bio')}<textarea name="bio">${esc(bioOf(x))}</textarea></label>
+ <button class="btn pri" type="submit">${t('save')}</button></form>${isAdmin()?tLoginRow(x):''}</section>`}).join('')}</div>`;
+}
+function readLocHours(v,tid){
+ const lh={};(S.tlocs[tid]||[]).forEach(lid=>{const h={};DAYS.forEach(d=>{const a=+v[`h_${lid}_f${d}`],b=+v[`h_${lid}_t${d}`];if(v[`h_${lid}_on${d}`]&&b>a)h[d]=[a,b]});lh[lid]=h});
+ return lh;
+}
+
+/* ---------- teacher pay & analytics ---------- */
+function teacherMonth(tid,mk){
+ const from=mk+'-01',to=mEnd(mk),tk=todayK(),pay=(db.tpay||{})[tid]||{indiv:0,group:0};
+ const ls=db.lessons.filter(l=>l.teacherId===tid&&l.date>=from&&l.date<=to&&l.status!=='cancelled');
+ const done=ls.filter(l=>l.date<tk||(l.date===tk&&toMin(l.start)+l.dur<=new Date().getHours()*60+new Date().getMinutes()));
+ const indiv=ls.reduce((a,l)=>a+(l.trial?0:l.price),0),indivPaid=ls.filter(l=>l.paid).reduce((a,l)=>a+(l.trial?0:l.price),0);
+ let grp=0,grpPaid=0,sess=0;
+ db.groups.filter(g=>g.teacherId===tid).forEach(g=>{
+  const ss=genSessions(from,to).filter(s=>s.groupId===g.id&&live(s));sess+=ss.length;
+  if(g.billing==='month')members(g.id,mk).forEach(e=>{grp+=g.price;if(isPaid(subKey(e.id,mk)))grpPaid+=g.price});
+  else ss.forEach(s=>members(g.id,s.orig.slice(0,7)).filter(e=>s.orig>=sinceOf(e)).forEach(e=>{grp+=g.price;if(isPaid(sesKey(s.id,e.kidId)))grpPaid+=g.price}));
+ });
+ const pi=Math.round(indiv*pay.indiv/100),pg=Math.round(grp*pay.group/100);
+ return {ls:ls.length,done:done.length,hours:Math.round(ls.reduce((a,l)=>a+l.dur,0)/6)/10,sess,indiv,indivPaid,grp,grpPaid,pay,payout:pi+pg,pi,pg};
+}
+function aTStats(){
+ const mk=addM(curM(),S.tsM||0),rows=db.teachers.map(x=>({x,m:teacherMonth(x.id,mk)}));
+ const sum=k=>rows.reduce((a,r)=>a+r.m[k],0),rev=sum('indiv')+sum('grp'),pay=sum('payout');
+ const max=Math.max(1,...rows.map(r=>r.m.indiv+r.m.grp));
+ return abar(cap(mName(mk))+' '+mk.slice(0,4),`<button class="ib" data-a="tsm:-1" aria-label="‹">${ic('left')}</button><button class="ib" data-a="tsm:1" aria-label="›">${ic('right')}</button>`)
+ +`<p class="note" style="margin-top:-8px;max-width:75ch">${t('ts_note')}</p>
+ <div class="kpis">${kpi(t('ts_rev'),zl(rev))}${kpi(t('ts_pay'),zl(pay))}${kpi(t('ts_studio'),zl(rev-pay))}${kpi(t('ts_lessons'),sum('ls')+' · '+sum('sess'))}</div>
+ <section class="panel"><div class="scroll"><table class="stack"><thead><tr><th>${t('teacher')}</th><th class="num">${t('ts_lessons')}</th><th class="num">${t('ts_hours')}</th><th class="num">${t('ts_indiv')}</th><th class="num">${t('ts_group')}</th><th class="num">${t('ts_pay')}</th><th>${t('ts_share')}</th></tr></thead><tbody>
+ ${rows.map(({x,m})=>`<tr><td data-l="${t('teacher')}"><span class="kn"><span class="ini" style="--c:${x.color}">${esc(ini(x.name))}</span><span><b>${esc(x.name)}</b><small class="note">${m.pay.indiv}% / ${m.pay.group}%</small></span></span></td>
+ <td class="num" data-l="${t('ts_lessons')}">${m.ls}<small class="note"> (${m.done} ${t('ts_done')})</small> · ${m.sess} ${t('ts_sessions')}</td><td class="num" data-l="${t('ts_hours')}">${m.hours}</td>
+ <td class="num" data-l="${t('ts_indiv')}">${zl(m.indiv)}<br><small class="note">${t('ts_paidShare')}: ${zl(m.indivPaid)}</small></td><td class="num" data-l="${t('ts_group')}">${zl(m.grp)}<br><small class="note">${t('ts_paidShare')}: ${zl(m.grpPaid)}</small></td>
+ <td class="num" data-l="${t('ts_pay')}"><b>${zl(m.payout)}</b><br><small class="note">${zl(m.pi)} + ${zl(m.pg)}</small></td>
+ <td data-l="${t('ts_share')}"><div class="sbar" title="${zl(m.indiv+m.grp)}"><i style="width:${(m.indiv)/max*100}%;--c:${x.color}"></i><i class="g" style="width:${m.grp/max*100}%;--c:${x.color}"></i></div></td></tr>`).join('')}
+ <tr class="tot"><td><b>${t('ts_total')}</b></td><td class="num">${sum('ls')} · ${sum('sess')}</td><td class="num">${Math.round(rows.reduce((a,r)=>a+r.m.hours,0)*10)/10}</td><td class="num">${zl(sum('indiv'))}</td><td class="num">${zl(sum('grp'))}</td><td class="num"><b>${zl(pay)}</b></td><td></td></tr>
+ </tbody></table></div><p class="note"><span class="sw"></span> ${t('ts_indiv')} &nbsp; <span class="sw g"></span> ${t('ts_group')}</p></section>`;
+}
+
+/* ---------- payments recorded by the studio ---------- */
+function aPays(){
+ const mk=addM(curM(),S.payM);
+ const ps=db.payments.filter(p=>p.date.slice(0,7)===mk).sort((a,b)=>b.date.localeCompare(a.date));
+ const by=m=>ps.filter(p=>m.includes(p.method)).reduce((s,p)=>s+p.total,0),tot=ps.reduce((s,p)=>s+p.total,0);
+ const debt=parents().map(u=>({u,d:dueOf(u.id)})).filter(x=>x.d.length);
+ const inv=p=>p.invoice==='done'?t('invIssued'):p.invoice?`<button class="lnk" data-a="invdone:${p.id}">${t('invReq')} → ${t('invIssued')}</button>`:'—';
+ return abar(cap(mName(mk))+' '+mk.slice(0,4),`<button class="ib" data-a="pmv:-1" aria-label="‹">${ic('left')}</button><button class="ib" data-a="pmv:1" aria-label="›">${ic('right')}</button><button class="btn ghost" data-a="csv">${t('copyCsv')}</button>${canMoney()?`<button class="btn pri" data-a="recpay">${ic('plus')} ${t('recPay')}</button>`:''}`)
+ +`<div class="kpis">${kpi(t('p_total'),zl(tot))}${kpi(t('p_card'),zl(by(['stripe','stripe_test','card'])))}${kpi(t('p_transfer'),zl(by(['transfer'])))}${kpi(t('p_cash'),zl(by(['cash','other'])))}${kpi(t('p_out'),zl(debt.reduce((s,x)=>s+sumP(x.d),0)),debt.length?'warn':'')}</div>
+ <div class="two" style="grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)"><section class="panel"><h2>${t('history')}</h2>${ps.length?`<div class="scroll"><table class="stack"><thead><tr><th>${t('h_date')}</th><th>${t('family')}</th><th>${t('h_desc')}</th><th>${t('h_method')}</th><th class="num">${t('h_sum')}</th><th>${t('h_inv')}</th></tr></thead><tbody>
+ ${ps.map(p=>`<tr><td data-l="${t('h_date')}">${esc(fShort(p.date))}</td><td data-l="${t('family')}"><button class="lnk" data-a="fam:${p.parentId}">${esc(user(p.parentId)?.name)}</button></td><td data-l="${t('h_desc')}">${p.items.length?pN(p.items.length):t('topUp')}${p.rent?' + '+t('plusRent'):''}${p.note?`<br><small class="note">${esc(p.note)}</small>`:''}</td><td data-l="${t('h_method')}">${t('m_'+p.method)}</td><td class="num" data-l="${t('h_sum')}">${zl(p.total)}</td><td data-l="${t('h_inv')}">${inv(p)}</td></tr>`).join('')}</tbody></table></div>`:`<p class="note">${t('noPays')}</p>`}</section>
+ <section class="panel"><h2>${t('debtors')}</h2>${debt.length?`<ul class="al">${debt.map(x=>`<li><span><button class="lnk" data-a="fam:${x.u.id}">${esc(x.u.name)}</button><small>${pN(x.d.length)}${overdue(x.u.id)?' · '+t('overdue'):''}</small></span><b>${zl(sumP(x.d))}</b>${canMoney()?`<button class="btn ghost" data-a="recpay:${x.u.id}">${t('recPay')}</button>`:''}</li>`).join('')}</ul>`:`<p class="note">${t('none')}</p>`}</section></div>`;
+}
+function openRecPay(pid){
+ const ps=parents().sort((a,b)=>a.name.localeCompare(b.name));pid=pid||S.rp||ps[0]?.id;S.rp=pid;
+ const ch=pid?charges(pid,addM(curM(),1)).filter(c=>!c.paid&&(!c.lesson||c.lesson.status!=='cancelled')):[];
+ openSheet(head(t('recPayT'))+`<form id="fpay"><div class="shb form">
+ <label>${t('family')}<select name="pid" data-rp>${ps.map(u=>`<option value="${u.id}"${u.id===pid?' selected':''}>${esc(u.name)}${dueOf(u.id).length?' · '+zl(sumP(dueOf(u.id))):''}</option>`).join('')}</select></label>
+ <fieldset><legend>${t('payItems')}</legend>${ch.length?`<div class="pitems">${ch.map(c=>`<label class="cons"><input type="checkbox" name="k_${esc(c.key)}" data-amt="${c.price}"${c.date.slice(0,7)<=curM()?' checked':''}><span><b>${esc(c.title)}</b> · ${zl(c.price)}<small>${esc(c.sub)}</small></span></label>`).join('')}</div>`:`<p class="note">${t('noItems')}</p>`}</fieldset>
+ <fieldset><legend>${t('methodL')}</legend><div class="seg mth">${['cash','transfer','card','other'].map((m,i)=>`<label><input type="radio" name="method" value="${m}"${i===0?' checked':''}><span>${t('m_'+m)}</span></label>`).join('')}</div></fieldset>
+ <div class="row2"><label>${t('amountL')}<input name="amount" type="number" min="1" id="rpamt"></label><label>${t('payDate')}<input name="date" type="date" value="${todayK()}"></label></div>
+ <small class="note">${t('amountHint')}</small>
+ <label>${t('payNote')}<input name="note" type="text" maxlength="300" placeholder="${t('payNotePh')}"></label>
+ </div><footer class="shf"><div><small>${t('payItems')}</small><b id="rpsum">0 zł</b></div><button class="btn pri" type="submit">${t('recPay')}</button></footer></form>`,true);
+ rpSum(true);
+}
+function rpSum(fill){const f=$('#fpay');if(!f)return;const s=[...f.querySelectorAll('input[data-amt]')].filter(i=>i.checked).reduce((a,i)=>a+ +i.dataset.amt,0);$('#rpsum').textContent=zl(s);const a=$('#rpamt');if(a&&(fill||+a.value<s))a.value=s||'';a.min=Math.max(1,s)}
+function recordPay(v){
+ const pid=v.pid,keys=Object.keys(v).filter(k=>k.startsWith('k_')).map(k=>k.slice(2)),amount=Math.round(+v.amount||0),method=v.method||'cash',note=(v.note||'').trim(),date=v.date||todayK();
+ const items=charges(pid,addM(curM(),1)).filter(c=>keys.includes(c.key)),sub=sumP(items);
+ if(amount<Math.max(1,sub)){toast(t('e_amount'));return}
+ track('payment_recorded_manual',{method,n:keys.length});
+ if(LIVE){liveDo(()=>Live.recordPayment(pid,keys,method,amount,note,date),t('recorded'));return}
+ const pay={id:uid(),parentId:pid,date,items:keys,rent:false,total:amount,credit:0,method,note,invoice:false};
+ db.payments.push(pay);markPaid(keys,pay.id);if(amount>sub){const u=user(pid);u.credit=(u.credit||0)+(amount-sub)}
+ save();closeSheet();toast(t('recorded'));render();
+}
+
+/* ---------- family app shell: separate rehearsal tab ---------- */
+function renderParent(){
+ const nav=['cal','pay','teach','room','prof'];
+ const views={cal:vHome,pay:vPay,teach:vTeach,room:vRoom,prof:vProf};
+ if(!nav.includes(S.view))S.view='cal';
+ const nb=v=>`<button class="nv${S.view===v?' on':''}" data-a="nav:${v}">${ic(v)} ${t('nav_'+v)}</button>`;
+ const tb=v=>`<button class="tb${S.view===v?' on':''}" data-a="nav:${v}">${ic(v,22)}<span>${t('nav_'+v)}</span></button>`;
+ root.innerHTML=`<div class="app">
+ <aside class="side">${lockup(t('sub'))}${nav.map(nb).join('')}
+ <button class="btn hot" data-a="book" style="margin-top:14px">${ic('plus')} ${t('book')}</button>
+ <div class="who"><b>${esc(me.name)}</b>${esc(me.email)}</div></aside>
+ <div><header class="top">${lockup('',34)}<button class="av" data-a="nav:prof" aria-label="${t('nav_prof')}">${esc(ini(me.name))}</button></header>
+ <main>${views[S.view]()}</main></div>
+ <nav class="tabs">${tb('cal')}${tb('pay')}<button class="fab" data-a="book" aria-label="${t('book')}">${ic('plus')}</button>${tb('teach')}${tb('room')}</nav></div>`;
+}
+function vTeach(){
+ const gs=db.groups.filter(g=>g.active),mk=curM();
+ return `<div class="pt"><h1>${t('nav_teach')}</h1></div>
+ <h3 class="sec" style="margin-top:0">${t('groupT')}</h3><p class="note" style="margin-top:-6px">${t('grpHint')}</p>
+ <div class="tgrid">${gs.map(g=>{const n=memberCount(g.id,mk),te=teacher(g.teacherId);return `<section class="panel tc"><div class="hd"><span class="ini" style="--c:${te.color}">${ic('grp',24)}</span><div><h2>${esc(g.name)}</h2><small class="note">${esc(subj(g.instrument))} · ${esc(te.name)}</small></div></div>
+ <div class="price">${priceTxt(g)}</div><p class="hrs">${schedTxt(g)}</p>${g.roomId?`<p class="hrs">${ic('pin',14)} ${placeTxt(g.roomId)}</p>`:''}<div class="seats" aria-label="${n}/${g.cap}"><i style="width:${Math.min(100,n/g.cap*100)}%"></i></div><p class="hrs">${n>=g.cap?t('full'):`${t('free')}: ${g.cap-n} ${plw(g.cap-n,'sw')}`}</p>
+ <button class="btn pri" data-a="bookg:${g.id}">${ic('plus')} ${t('join')}</button></section>`}).join('')||`<p class="note">${t('noGroups')}</p>`}</div>
+ <h3 class="sec">${t('teachers')}</h3>
+ <div class="tgrid">${db.teachers.map(x=>`<section class="panel tc"><div class="hd"><span class="ini" style="--c:${x.color}">${esc(ini(x.name))}</span><h2>${esc(x.name)}</h2></div>
+ <div class="tags">${x.instr.map(i=>`<span class="tag">${esc(subj(i))}</span>`).join('')}</div><p style="margin:0">${esc(bioOf(x))}</p>
+ ${hoursByLoc(x)}<button class="btn ghost" data-a="bookt:${x.id}">${ic('plus')} ${t('bookWith')}</button></section>`).join('')}</div><p class="note">${t('teachHint')}</p>`;
+}
+function hoursByLoc(x){
+ const lh=locHoursOf(x);
+ return Object.entries(lh).map(([lid,h])=>{const L=locOf(lid),tx=DAYS.filter(d=>h&&h[d]).map(d=>`${wdS(d)} ${h[d][0]}–${h[d][1]}`).join(' · ');return tx?`<p class="hrs">${L?`${ic('pin',14)} <b>${esc(L.name)}</b> · `:''}${tx}</p>`:''}).join('');
+}
+function openGroupForm(id){
+ const s0=activeSubj()[0]?.id||'guitar';
+ const g=id==='new'?{id:'new',name:'',instrument:s0,teacherId:db.teachers[0].id,dur:45,cap:6,billing:'month',price:280,days:[{dow:2,start:'17:00'},{dow:4,start:'17:00'}],active:true,roomId:null}:group(id);
+ openSheet(head(id==='new'?t('newGroup'):esc(g.name))+`<form id="fgrp" data-id="${esc(g.id)}"><div class="shb form">
+ <label>${t('gName')}<input name="name" type="text" value="${esc(g.name)}" required></label>
+ <label>${t('instrument')}<select name="instrument">${activeSubj().map(s=>`<option value="${s.id}"${s.id===g.instrument?' selected':''}>${esc(subj(s.id))}</option>`).join('')}</select></label>
+ <label>${t('teacher')}<select name="teacherId">${db.teachers.map(x=>`<option value="${x.id}"${x.id===g.teacherId?' selected':''}>${esc(x.name)}</option>`).join('')}</select></label>
+ <label>${t('roomL')}<select name="roomId"><option value="">—</option>${LOCS().map(L=>`<optgroup label="${esc(L.name)}">${spacesAt(L.id).map(r=>`<option value="${r.id}"${r.id===g.roomId?' selected':''}>${esc(r.name)}</option>`).join('')}</optgroup>`).join('')}</select></label>
+ <label>${t('length')}<select name="dur">${[30,45,60,90].map(d=>`<option value="${d}"${d===g.dur?' selected':''}>${d} ${t('min')}</option>`).join('')}</select></label>
+ <label>${t('capN')}<input name="cap" type="number" min="1" max="30" value="${g.cap}"></label>
+ <label>${t('billing')}<select name="billing"><option value="month"${g.billing==='month'?' selected':''}>${t('billMonth')}</option><option value="lesson"${g.billing==='lesson'?' selected':''}>${t('billLesson')}</option></select></label>
+ <label>${t('gPrice')}<input name="price" type="number" min="0" value="${g.price}"></label>
+ <fieldset><legend>${t('schedule')}</legend>${DAYS.map(d=>{const s=g.days.find(x=>x.dow===d);return `<div class="hrow"><label><input type="checkbox" name="on${d}"${s?' checked':''}>${wdS(d)}</label><span class="tt"><input type="time" name="s${d}" value="${s?s.start:'17:00'}" step="900" aria-label="${wdS(d)}"></span></div>`}).join('')}</fieldset>
+ <label class="ckl"><span style="display:flex;gap:8px;align-items:center"><input type="checkbox" name="active"${g.active?' checked':''}>${t('active')}</span></label>
+ </div><footer class="shf"><button class="btn pri wide" type="submit">${t('save')}</button></footer></form>`);
+}
+
+/* ---------- settings (studio rules, subjects, Google) ---------- */
+function aSet(){
+ const s=db.settings;
+ return abar(t('a_set'))+`<form id="fset" class="sgrid"><section class="panel form"><h2>${t('s_prices')}</h2>
+ ${[30,45,60].map(n=>`<label>${t('s_lesson').replace('{n}',n)}<input name="p${n}" type="number" min="0" value="${s.price[n]}"></label>`).join('')}
+ <label>${t('s_rent')}<input name="rent" type="number" min="0" value="${s.rent}"></label><p class="note">${t('s_pricesNote')}</p></section>
+ <section class="panel form"><h2>${t('s_rules')}</h2><label>${t('s_cancel')}<input name="cancelH" type="number" min="0" max="168" value="${s.cancelH}"></label><label>${t('s_due')}<input name="dueDay" type="number" min="1" max="28" value="${s.dueDay}"></label>
+ <label class="cons"><input type="checkbox" name="trial"${s.trial!==false?' checked':''}><span>${t('s_trial')}</span></label>
+ <div class="row2"><label>${t('s_open')}<input name="ropen" type="number" min="0" max="23" value="${s.room.open}"></label><label>${t('s_close')}<input name="rclose" type="number" min="1" max="24" value="${s.room.close}"></label></div>
+ <label>${t('lang')}<select name="lang">${langOpts()}</select></label>
+ <button class="btn pri" type="submit">${t('save')}</button></section>
+ ${LIVE?'':`<section class="panel"><h2>${t('s_demo')}</h2><p class="note">${t('demoNote')}</p>${S.reset?`<div class="box hot"><p>${t('s_resetQ')}</p></div><div style="display:flex;gap:10px;flex-wrap:wrap"><button type="button" class="btn ghost" data-a="reset:no">${t('no')}</button><button type="button" class="btn hot" data-a="reset:yes">${t('yes')}</button></div>`:`<button type="button" class="btn ghost red" data-a="reset:ask">${t('s_reset')}</button>`}</section>`}</form>
+ <div class="sgrid" style="margin-top:16px">${subjPanel()}
+ <section class="panel"><h2>Google Calendar</h2><p class="note" style="margin-top:0">${t('gcalSet')}</p>${LIVE?`<button class="btn ghost" data-a="gsync" style="margin-bottom:10px">${ic('swap')} ${t('gsync')}</button>`:''}<ul class="al">${[...db.teachers.map(x=>['teacher',x.id,x.name]),...(db.spaces||[]).filter(r=>r.active!==false).map(r=>['room',r.id,r.name+' · '+(locOf(r.locationId)?.name||'')])].map(([e,id,n])=>`<li><span>${esc(n)}<small>${e==='room'?t('roomL'):t('teacher')}</small></span><b>${db.gcal&&db.gcal[e+':'+id]?'✓':'—'}</b></li>`).join('')}</ul></section>
+ <section class="panel"><h2>${t('team')}</h2>${db.users.filter(u=>isStaffRole(u.role)).map(u=>`<div class="mem"><span><b>${esc(u.name||u.email)}</b><small>${esc(u.email)}</small></span><span class="tag">${t('role_'+u.role)}</span></div>`).join('')}
+ <form id="frole" class="form" style="margin-top:14px"><label>${t('email')}<input name="email" type="email" required></label><label>${t('role')}<select name="role"><option value="staff">${t('role_staff')}</option><option value="admin">${t('role_admin')}</option><option value="parent">${t('role_parent')}</option></select></label><button class="btn pri" type="submit">${t('setRole')}</button><p class="note">${t('teamHint')}</p></form></section></div>`;
+}
+function roomSet(v){const o=RS(),op=Math.min(23,Math.max(0,+v.ropen||o.open)),cl=Math.min(24,Math.max(op+1,+v.rclose||o.close));return {...o,open:op,close:cl}}
+
+/* ---------- demo data: rooms, addresses, series (local mode) ---------- */
+function upgradeV5(){
+ if(!db.subjects||!db.subjects.length)db.subjects=SUBJ0.concat([{id:'drawing',name_pl:'Rysunek i malarstwo',name_en:'Drawing & painting',name_uk:'Малювання і живопис',kind:'art',sort:20,active:false}]);
+ if(!db.locs||!db.locs.length)db.locs=[{id:'fr',name:'Friedleina',address:'ul. Friedleina 3/1a, 30-009 Kraków',sort:1,active:true},{id:'ge',name:'Św. Gertrudy',address:'ul. Św. Gertrudy 19/9, Kraków',sort:2,active:true}];
+ const demo=t('demoRoom');
+ if(!db.spaces||!db.spaces.length)db.spaces=[
+  {id:'r1',locationId:'fr',name:'Sala 1',color:'#2e7d5b',description:demo,photos:[],rehearsal:false,priceSmall:30,priceGroup:50,capacity:4,sort:1,active:true},
+  {id:'r2',locationId:'fr',name:'Sala prób',color:'#c2552d',description:demo,photos:[],rehearsal:true,priceSmall:30,priceGroup:50,capacity:6,sort:2,active:true},
+  {id:'r3',locationId:'ge',name:'Sala 1',color:'#3a62b8',description:demo,photos:[],rehearsal:false,priceSmall:30,priceGroup:50,capacity:4,sort:1,active:true},
+  {id:'r4',locationId:'ge',name:'Sala zespołowa',color:'#8a4fb8',description:demo,photos:[],rehearsal:true,priceSmall:35,priceGroup:60,capacity:8,sort:2,active:true}];
+ db.moves??=[];db.blocks??=[];db.tpay??={};db.gcal??={};
+ db.teachers.forEach(x=>{if(!x.locHours||!Object.keys(x.locHours).length)x.locHours=x.id==='sofiia'?{ge:x.hours}:{fr:x.hours}});
+ if(!db.tpay.anna)Object.assign(db.tpay,{anna:{indiv:60,group:45},ed:{indiv:55,group:40},sofiia:{indiv:60,group:50}});
+ db.groups.forEach(g=>{if(g.roomId===undefined)g.roomId=g.teacherId==='sofiia'?'r4':'r2'});
+ db.rooms.forEach(r=>{r.roomId??='r2';r.people??=(r.promo?1:4)});
+ const ser=new Map();
+ db.lessons.slice().sort(cmp).forEach(l=>{
+  if(!l.seriesId){const k=[l.kidId,l.teacherId,l.start,pd(l.date).getDay()].join('|');if(!ser.has(k))ser.set(k,uid());l.seriesId=ser.get(k)}
+  if(l.roomId===undefined){const te=teacher(l.teacherId),m=toMin(l.start),loc=teacherLoc(te,l.date,m,m+l.dur)||'fr';const r=live(l)?pickRoom(loc,l.date,l.start,l.dur,[l.id]):null;l.roomId=r||null}
+ });
+ db.kids.forEach((k,i)=>{if(k.docReg===undefined){k.docReg=i%3!==2;k.docImage=i%2===0}});
+ if(!db.v5seeded){db.v5seeded=true;
+  const fut=db.lessons.filter(l=>l.status==='booked'&&l.date>ymd(addD(new Date(),3))).sort(cmp);
+  const z=fut.find(l=>kid(l.kidId)?.parentId==='u1');
+  if(z){const nd=ymd(addD(pd(z.date),1)),te=teacher(z.teacherId);const s=slots(te.id,nd,z.dur,z.kidId,[z.id]);if(s.length){const r=pickRoom(teacherLoc(te,nd,toMin(s[0]),toMin(s[0])+z.dur),nd,s[0],z.dur,[z.id]);
+   db.moves.push({id:uid(),lessonId:z.id,scope:'one',byRole:'studio',by:'s1',note:'W tym dniu mamy koncert w studiu — czy pasuje dzień później?',status:'pending',created:new Date().toISOString(),answer:'',items:[{lessonId:z.id,oldDate:z.date,oldStart:z.start,oldRoom:z.roomId,oldTeacher:z.teacherId,newDate:nd,newStart:s[0],newRoom:r||null,newTeacher:te.id}]})}}
+  const p=fut.find(l=>kid(l.kidId)?.parentId==='u2');
+  if(p){const nd=ymd(addD(pd(p.date),7)),te=teacher(p.teacherId),st=fromMin(toMin(p.start)+60);if(slots(te.id,nd,p.dur,p.kidId,[p.id]).includes(st)){const r=pickRoom(teacherLoc(te,nd,toMin(st),toMin(st)+p.dur),nd,st,p.dur,[p.id]);
+   db.moves.push({id:uid(),lessonId:p.id,scope:'one',byRole:'parent',by:'u2',note:'Olek ma w tym tygodniu zawody, prosimy o godzinę później tydzień później.',status:'pending',created:new Date().toISOString(),answer:'',items:[{lessonId:p.id,oldDate:p.date,oldStart:p.start,oldRoom:p.roomId,oldTeacher:p.teacherId,newDate:nd,newStart:st,newRoom:r||null,newTeacher:te.id}]})}}
+  const tm=addD(new Date(),1);db.blocks.push({id:'g1',roomId:'r1',teacherId:null,title:'Strojenie pianina',start:new Date(tm.getFullYear(),tm.getMonth(),tm.getDate(),12,0).toISOString(),end:new Date(tm.getFullYear(),tm.getMonth(),tm.getDate(),14,0).toISOString()});
+ }
 }
 
 /* ================= actions ================= */
@@ -1340,8 +1843,32 @@ const A={
  bookg:id=>openBook({mode:'group',gid:id}),
  bookfam:pid=>{closeSheet();openBook({parentId:pid})},
  close:()=>closeSheet(),
- bmode:m=>{bk.mode=m;if(m==='room'){openRoom(true);return}renderBook()},
- roomnew:()=>openRoom(false),
+ bmode:m=>{bk.mode=m;if(m==='room'){openRoom(null,true);return}renderBook()},
+ roomnew:id=>openRoom(id||null,false),
+ rroom:id=>{rm.roomId=id;rm.start=null;reRoom()},
+ rppl:d=>{rm.people+=+d;reRoom()},
+ broom:id=>{bk.room=id||null;renderBook()},
+ bscope:sc=>{bk.scope=sc;bk.exIds=moveSet(lesson(bk.editId),sc).map(x=>x.id);renderBook()},
+ cscope:sc=>{const id=sh.querySelector('[data-a^="docancel:"]')?.dataset.a.split(':')[1];S.cnote=$('#cnote')?.value||'';S.cscope=sc;if(id)openLesson(id,'cancel')},
+ mvyes:id=>decideMove(id,true,''),
+ mvno:id=>openDecide(id),
+ mvdo:id=>decideMove(id,false,($('#mvans')?.value||'').trim()),
+ wview:v=>{S.wview=v;render()},
+ wby:v=>{S.wby=v;render()},
+ rf:id=>{S.rf=id;render()},
+ dday:d=>{S.dsel=+d===0?todayK():ymd(addD(pd(S.dsel||todayK()),+d));render()},
+ rslot:(rid,e,el)=>{if(e.target!==el||isTeacher())return;const r=el.getBoundingClientRect(),m=8*60+Math.round((e.clientY-r.top)/48*60/15)*15,sp=spaceOf(rid);
+  const te=db.teachers.find(x=>dayHours(x,S.dsel||todayK()).some(h=>h.loc===sp.locationId&&m>=h.from*60&&m<h.to*60));
+  openBook({date:S.dsel||todayK(),start:fromMin(Math.min(m,21*60)),teacherId:te?te.id:undefined,room:rid})},
+ locedit:id=>openLocForm(id),
+ roomedit:(a)=>{const [id,loc]=a.split(':');openRoomForm(id,loc)},
+ phdel:i=>{S.photos.splice(+i,1);const b=$('#phs');if(b)b.innerHTML=photoEdit()},
+ subjedit:id=>openSubjForm(id),
+ tlocadd:tid=>{const f=$('#ft-'+tid),sel=$('#tl-'+tid);if(!f||!sel)return;const x=teacher(tid);x.locHours=readLocHours(Object.fromEntries(new FormData(f)),tid);S.tlocs[tid]=[...S.tlocs[tid],sel.value];x.locHours[sel.value]={};render()},
+ tlocdel:(a)=>{const [tid,lid]=a.split(':'),f=$('#ft-'+tid),x=teacher(tid);x.locHours=readLocHours(Object.fromEntries(new FormData(f)),tid);delete x.locHours[lid];S.tlocs[tid]=S.tlocs[tid].filter(v=>v!==lid);render()},
+ tsm:d=>{S.tsM=(S.tsM||0)+ +d;render()},
+ recpay:pid=>openRecPay(pid||null),
+ gsync:async()=>{toast(t('gsyncing'));try{const {data,error}=await sb.functions.invoke('gcal-sync',{body:{}});if(error)throw error;if(data&&data.error)throw new Error(data.error);const r=data.report||[],e=r.filter(x=>x.error);await Live.load();render();toast(e.length?t('gsyncErr')+': '+e[0].error:t('gsyncOk').replace('{n}',r.length))}catch(e){toast(t('gsyncErr')+': '+errText(e))}},
  rhrs:h=>{rm.hours=+h;reRoom()},
  rday:k=>{rm.date=k;reRoom()},
  rst:s=>{rm.start=s;reRoom()},
@@ -1398,7 +1925,7 @@ const A={
  inv:id=>{if(LIVE)return liveDo(()=>Live.invoice(id),t('invReq'),()=>{});db.payments.find(p=>p.id===id).invoice='req';save();toast(t('invReq'));render()},
  invdone:id=>{if(LIVE)return liveDo(()=>Live.invoiceDone(id),t('saved'),()=>{});db.payments.find(p=>p.id===id).invoice='done';save();toast(t('saved'));render()},
  addteach:()=>{const used=db.teachers.length;if(LIVE)return liveDo(()=>Live.addTeacher({name:t('teacher')+' '+(used+1),instr:['guitar'],color:TCOL[used%TCOL.length],hours:{1:[15,20],3:[15,20]},sort:used+1}),t('saved'),()=>{});db.teachers.push({id:uid(),name:t('teacher')+' '+(used+1),instr:['guitar'],color:TCOL[used%TCOL.length],hours:{1:[15,20],3:[15,20]}});save();render()},
- reset:v=>{if(v==='ask')S.reset=true;else if(v==='no')S.reset=false;else{db=seed();save();S.reset=false;toast(t('saved'))}render()},
+ reset:v=>{if(v==='ask')S.reset=true;else if(v==='no')S.reset=false;else{db=seed();upgradeV5();save();S.reset=false;toast(t('saved'))}render()},
  kidedit:id=>openKid(id),
  lang:l=>{lang=l;store.set('gag.lang',l);render()},
  amode:m=>{S.amode=m;S.err='';render()},
@@ -1416,11 +1943,16 @@ document.addEventListener('change',e=>{
  const el=e.target;
  if(el.dataset&&el.dataset.bkid!==undefined&&bk){A.kid(el.value);return}
  if(el.dataset&&el.dataset.trial!==undefined&&bk){bk.trial=el.checked;renderBook();return}
+ if(el.dataset&&el.dataset.bknow!==undefined&&bk){bk.now=el.checked;renderBook();return}
+ if(el.dataset&&el.dataset.doc){const [id,f]=el.dataset.doc.split(':');setDoc(id,f,el.checked);return}
+ if(el.dataset&&el.dataset.rp!==undefined){S.rp=el.value;openRecPay(el.value);return}
+ if(el.dataset&&el.dataset.amt!==undefined){rpSum(false);return}
+ if(el.dataset&&el.dataset.photo!==undefined){addPhotos(el.files);el.value='';return}
  const p=el.dataset&&el.dataset.pick;if(!p||!S.pick)return;
  if(p==='rent')S.pick.rent=el.checked;else el.checked?S.pick.keys.add(p):S.pick.keys.delete(p);
  render();
 });
-document.addEventListener('input',e=>{if(e.target.dataset&&e.target.dataset.rm&&rm){rm[e.target.dataset.rm]=e.target.value;roomTotals();return}if(e.target.dataset&&e.target.dataset.q!==undefined){S.q=e.target.value;const w=$('#famt');if(w)w.innerHTML=famTable()}});
+document.addEventListener('input',e=>{const d=e.target.dataset||{};if(d.rm&&rm){rm[d.rm]=e.target.value;return}if(d.bk&&bk){bk[d.bk]=e.target.value;return}if(d.q!==undefined){S.q=e.target.value;const w=$('#famt');if(w){w.innerHTML=famTable();return}if(S.aview==='a_kids'){const p=e.target.selectionStart;render();const q=$('#q');if(q){q.focus();q.setSelectionRange(p,p)}}}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!ov.hidden)closeSheet()});
 window.addEventListener('hashchange',()=>{closeSheet();S.err='';render()});
 document.addEventListener('submit',e=>{
@@ -1461,7 +1993,7 @@ document.addEventListener('submit',e=>{
   login(u);
  }
  if(f.id==='fcons'){
-  const rodo=!me.rodo&&!!v.rodo,photo=!!v.photo;if(!me.rodo&&!rodo){toast(t('needRodo'));return}
+  const rodo=!me.rodo&&!!v.rodo,photo=!!me.photo;if(!me.rodo&&!rodo){toast(t('needRodo'));return}
   track('consent_saved',{photo});
   if(LIVE){liveDo(()=>Live.consent(rodo,photo),t('saved'),()=>{});return}
   if(rodo)me.rodo=todayK();me.photo=photo;save();toast(t('saved'));render();return;
@@ -1497,20 +2029,43 @@ document.addEventListener('submit',e=>{
   if(f.dataset.id==='new')db.kids.push({id:uid(),parentId:me.id,...data});else Object.assign(kid(f.dataset.id),data);
   save();closeSheet();toast(t('saved'));render();
  }
- if(f.dataset.tid&&LIVE){
-  const ins=INSTR.filter(i=>v['in_'+i]),hours={};DAYS.forEach(d=>{const a=+v['f'+d],b=+v['t'+d];if(v['on'+d]&&b>a)hours[d]=[a,b]});
-  const x=teacher(f.dataset.tid);liveDo(()=>Live.saveTeacher(x.id,{name:(v.name||'').trim()||x.name,instr:ins.length?ins:x.instr,hours,bio:(v.bio||'').trim()}),t('saved'),()=>{});return;
+ if(f.dataset.tid&&f.id.startsWith('ft-')){
+  const x=teacher(f.dataset.tid),ins=subjects().map(z=>z.id).filter(i=>v['in_'+i]),lh=readLocHours(v,x.id);
+  const data={name:(v.name||'').trim()||x.name,instr:ins.length?ins:x.instr,locHours:lh,hours:Object.values(lh)[0]||{},bio:(v.bio||'').trim(),color:v.color||x.color};
+  const pay=isAdmin()?{indiv:Math.min(100,Math.max(0,+v.payIndiv||0)),group:Math.min(100,Math.max(0,+v.payGroup||0))}:null,gcal=isAdmin()?(v.gcal||'').trim():undefined;
+  track('teacher_saved');
+  if(LIVE){liveDo(()=>Live.saveTeacher5(x.id,data,pay,gcal),t('saved'),()=>{S.tlocs[x.id]=null});return}
+  Object.assign(x,data);if(pay)db.tpay[x.id]=pay;if(gcal!==undefined){if(gcal)db.gcal['teacher:'+x.id]=gcal;else delete db.gcal['teacher:'+x.id]}
+  S.tlocs[x.id]=null;save();toast(t('saved'));render();return;
  }
- if(f.dataset.tid){
-  const x=teacher(f.dataset.tid);x.name=(v.name||'').trim()||x.name;
-  const ins=INSTR.filter(i=>v['in_'+i]);if(ins.length)x.instr=ins;
-  x.hours={};DAYS.forEach(d=>{const a=+v['f'+d],b=+v['t'+d];if(v['on'+d]&&b>a)x.hours[d]=[a,b]});
-  x.bio=(v.bio||'').trim();save();toast(t('saved'));render();
+ if(f.id==='floc'){
+  const id=f.dataset.id,d={name:(v.name||'').trim(),address:(v.address||'').trim(),active:id==='new'?true:!!v.active};if(!d.name){toast(t('errFill'));return}
+  if(LIVE){liveDo(()=>Live.saveLoc(id,id==='new'?{...d,sort:(db.locs||[]).length+1}:d),t('saved'));return}
+  if(id==='new')db.locs.push({id:uid(),...d,sort:db.locs.length+1});else Object.assign(locOf(id),d);save();closeSheet();toast(t('saved'));render();return;
  }
+ if(f.id==='froom'){
+  const id=f.dataset.id,o=id==='new'?null:spaceOf(id);
+  const d={locationId:v.locationId,name:(v.name||'').trim(),color:v.color||'#56607a',description:(v.description||'').trim(),photos:[...(S.photos||[])],rehearsal:!!v.rehearsal,priceSmall:Math.max(0,+v.priceSmall||0),priceGroup:Math.max(0,+v.priceGroup||0),capacity:Math.max(1,+v.capacity||1),active:id==='new'?true:!!v.active,sort:o?o.sort:spacesAt(v.locationId).length+1};
+  if(!d.name){toast(t('errFill'));return}const gcal=isAdmin()?(v.gcal||'').trim():undefined;track('room_saved');
+  if(LIVE){liveDo(()=>Live.saveSpace(id,d,gcal),t('saved'));return}
+  let rid=id;if(id==='new'){rid=uid();db.spaces.push({id:rid,...d})}else Object.assign(o,d);
+  if(gcal!==undefined){if(gcal)db.gcal['room:'+rid]=gcal;else delete db.gcal['room:'+rid]}
+  save();closeSheet();toast(t('saved'));render();return;
+ }
+ if(f.id==='fsubj'){
+  const id=f.dataset.id,d={name_pl:(v.name_pl||'').trim(),name_en:(v.name_en||'').trim(),name_uk:(v.name_uk||'').trim(),kind:v.kind,active:!!v.active};
+  const nid=id==='new'?(v.id||'').trim().toLowerCase():id;if(!d.name_pl||!/^[a-z0-9_-]{2,30}$/.test(nid)){toast(t('errFill'));return}
+  if(id==='new'&&subjects().some(z=>z.id===nid)){toast(t('errExists'));return}
+  if(LIVE){liveDo(()=>Live.saveSubj(id,id==='new'?{id:nid,...d,sort:subjects().length+1}:d),t('saved'));return}
+  if(!db.subjects||!db.subjects.length)db.subjects=SUBJ0.slice();
+  if(id==='new')db.subjects.push({id:nid,...d,sort:db.subjects.length+1});else Object.assign(db.subjects.find(z=>z.id===id),d);
+  save();closeSheet();toast(t('saved'));render();return;
+ }
+ if(f.id==='fpay'){recordPay(v);return}
  if(f.id==='fgrp'){
   const days=DAYS.filter(d=>v['on'+d]&&v['s'+d]).map(d=>({dow:d,start:v['s'+d]}));
   if(!v.name?.trim()||!days.length){toast(t('errFill'));return}
-  const data={name:v.name.trim(),instrument:v.instrument,teacherId:v.teacherId,dur:+v.dur,cap:Math.max(1,+v.cap||1),billing:v.billing,price:Math.max(0,+v.price||0),days,active:!!v.active};
+  const data={name:v.name.trim(),instrument:v.instrument,teacherId:v.teacherId,dur:+v.dur,cap:Math.max(1,+v.cap||1),billing:v.billing,price:Math.max(0,+v.price||0),days,active:!!v.active,roomId:v.roomId||null};
   if(LIVE){liveDo(()=>Live.saveGroup(f.dataset.id,data),t('saved'));return}
   if(f.dataset.id==='new')db.groups.push({id:uid(),...data});else Object.assign(group(f.dataset.id),data);
   save();closeSheet();toast(t('saved'));render();
@@ -1552,7 +2107,6 @@ document.addEventListener('submit',e=>{
   lang=v.lang||lang;store.set('gag.lang',lang);save();toast(t('saved'));render();
  }
 });
-function roomSet(v){const o=RS(),op=Math.min(23,Math.max(0,+v.ropen||o.open)),cl=Math.min(24,Math.max(op+1,+v.rclose||o.close));return {price:Math.max(0,+v.rprice||0),promo:Math.max(0,+v.rpromo||0),code:(v.rcode||'').trim(),open:op,close:cl}}
 async function liveSignInDone(){me=await Live.me();track('signup');S.view='cal';await Live.load();render()}
-if(LIVE){render();liveBoot()}else render();
+if(LIVE){render();liveBoot()}else{upgradeV5();save();render()}
 }
