@@ -3,7 +3,7 @@
 begin;
 
 alter table public.profiles drop constraint if exists profiles_role_check;
-alter table public.profiles add constraint profiles_role_check check (role in ('parent','staff','admin'));
+alter table public.profiles add constraint profiles_role_check check (role in ('parent','teacher','staff','admin'));   -- teacher comes in the next update; listed here so a re-run keeps working
 
 create or replace function public.is_staff() returns boolean
 language sql stable security definer set search_path = public as $$
