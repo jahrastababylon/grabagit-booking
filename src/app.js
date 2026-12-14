@@ -241,9 +241,12 @@ Object.assign(TX.uk,{sub:'Музика і мистецтво · Краків',in
 TX.pl.grpCancelNote+=' Rodziny dostaną e-mail.';TX.en.grpCancelNote+=' Families get an e-mail.';TX.uk.grpCancelNote+=' Родини отримають лист.';
 const RULES_URL='https://grabagitstudio.pl/';
 const rulesUrl=()=>ST.rules_url||ST.website||(ST.slug==='grab'?RULES_URL:'#');
-Object.assign(TX.pl,{"joinRodo": "Zaznacz zgodę RODO dla tej szkoły — bez niej szkoła nie może prowadzić zajęć.", "calOf": "Kalendarz {studio}", "noStudioT": "Nie znaleźliśmy tej szkoły", "noStudioS": "Link może być niepełny albo szkoła nie korzysta już z aplikacji. Poproś szkołę o aktualny link.", "noStudioGo": "Otwórz aplikację", "joinT": "Dołącz do {studio}", "joinS": "Masz już konto w aplikacji. Dołącz do tej szkoły tym samym loginem — uczniowie, zapisy, saldo i płatności są osobne w każdej szkole.", "joinBtn": "Dołącz", "myStudios": "Moje szkoły", "goTo": "Otwórz", "st_T": "Studio i wygląd", "st_name": "Nazwa", "st_sub": "Podpis pod nazwą", "st_brandC": "Kolor marki", "st_accC": "Kolor akcentu", "st_logo": "Wgraj logo", "st_logoDel": "Usuń logo", "st_logoHint": "PNG, SVG lub WebP do 1 MB. Logo stoi na kolorze marki, więc najlepiej jasne na przezroczystym tle. Bez logo pokazujemy pierwszą literę nazwy.", "st_logoBig": "Plik jest większy niż 1 MB.", "st_contact": "Kontakt", "st_mail": "E-mail studia (tu trafiają odpowiedzi rodziców)", "st_web": "Strona www", "st_rules": "Link do regulaminu", "st_badUrl": "Linki muszą zaczynać się od https://", "st_links": "Linki do aplikacji", "st_linksHint": "Wyślij rodzinom pierwszy link: po rejestracji trafią prosto do tej szkoły. Drugi jest dla zespołu.", "st_parentL": "Aplikacja dla rodzin", "st_adminL": "Panel studia", "st_copy": "Kopiuj linki", "pf_T": "Platforma: szkoły", "pf_hint": "Widzisz to, bo zarządzasz platformą. Każda szkoła ma osobne dane, zespół, cennik i wygląd.", "pf_off": "wyłączona", "pf_new": "Nowa szkoła", "pf_slug": "Adres w linku", "pf_slugHint": "Małe litery, cyfry i myślnik, 2–31 znaków, np. nova-art.", "pf_admin": "E-mail administratora szkoły", "pf_pass": "Hasło startowe", "pf_passHint": "Potrzebne tylko, gdy ta osoba nie ma jeszcze konta. Co najmniej 8 znaków.", "pf_create": "Utwórz szkołę", "pf_done": "Szkoła utworzona", "pf_exists": "Ten adres jest już zajęty.", "pf_doneNew": "Konto administratora założone. Przekaż dane bezpiecznie i poproś o zmianę hasła po pierwszym logowaniu.", "pf_doneOld": "Ta osoba miała już konto: loguje się swoim hasłem i teraz jest administratorem nowej szkoły."});
-Object.assign(TX.en,{"joinRodo": "Tick the RODO consent for this studio — the studio cannot run classes without it.", "calOf": "{studio} calendar", "noStudioT": "We could not find this studio", "noStudioS": "The link may be incomplete, or the studio no longer uses the app. Ask the studio for the current link.", "noStudioGo": "Open the app", "joinT": "Join {studio}", "joinS": "You already have an account in the app. Join this studio with the same login — students, bookings, balance and payments are separate for each studio.", "joinBtn": "Join", "myStudios": "My studios", "goTo": "Open", "st_T": "Studio and look", "st_name": "Name", "st_sub": "Line under the name", "st_brandC": "Brand colour", "st_accC": "Accent colour", "st_logo": "Upload logo", "st_logoDel": "Remove logo", "st_logoHint": "PNG, SVG or WebP up to 1 MB. The logo sits on the brand colour, so a light logo on a transparent background works best. Without a logo we show the first letter of the name.", "st_logoBig": "The file is larger than 1 MB.", "st_contact": "Contact", "st_mail": "Studio e-mail (parents' replies go here)", "st_web": "Website", "st_rules": "Link to the rules", "st_badUrl": "Links must start with https://", "st_links": "Links to the app", "st_linksHint": "Send families the first link: after signing up they land straight in this studio. The second one is for the team.", "st_parentL": "App for families", "st_adminL": "Studio panel", "st_copy": "Copy links", "pf_T": "Platform: studios", "pf_hint": "You see this because you run the platform. Each studio has its own data, team, prices and look.", "pf_off": "switched off", "pf_new": "New studio", "pf_slug": "Address in the link", "pf_slugHint": "Lowercase letters, digits and hyphens, 2–31 characters, e.g. nova-art.", "pf_admin": "Studio administrator e-mail", "pf_pass": "Starting password", "pf_passHint": "Only needed if this person has no account yet. At least 8 characters.", "pf_create": "Create studio", "pf_done": "Studio created", "pf_exists": "This address is already taken.", "pf_doneNew": "Administrator account created. Share the details safely and ask them to change the password after the first sign-in.", "pf_doneOld": "This person already had an account: they sign in with their own password and now run the new studio."});
-Object.assign(TX.uk,{"joinRodo": "Позначте згоду RODO для цієї школи — без неї школа не може проводити заняття.", "calOf": "Календар {studio}", "noStudioT": "Ми не знайшли цю школу", "noStudioS": "Посилання може бути неповним, або школа більше не користується застосунком. Попросіть у школи актуальне посилання.", "noStudioGo": "Відкрити застосунок", "joinT": "Приєднатися до {studio}", "joinS": "У вас уже є акаунт у застосунку. Приєднайтеся до цієї школи з тим самим логіном — учні, записи, баланс і оплати окремі в кожній школі.", "joinBtn": "Приєднатися", "myStudios": "Мої школи", "goTo": "Відкрити", "st_T": "Студія та вигляд", "st_name": "Назва", "st_sub": "Підпис під назвою", "st_brandC": "Колір бренду", "st_accC": "Колір акценту", "st_logo": "Завантажити логотип", "st_logoDel": "Видалити логотип", "st_logoHint": "PNG, SVG або WebP до 1 МБ. Логотип стоїть на кольорі бренду, тож найкраще світлий на прозорому тлі. Без логотипа показуємо першу літеру назви.", "st_logoBig": "Файл більший за 1 МБ.", "st_contact": "Контакти", "st_mail": "E-mail студії (сюди приходять відповіді батьків)", "st_web": "Сайт", "st_rules": "Посилання на правила", "st_badUrl": "Посилання мають починатися з https://", "st_links": "Посилання на застосунок", "st_linksHint": "Надішліть родинам перше посилання: після реєстрації вони одразу потраплять до цієї школи. Друге — для команди.", "st_parentL": "Застосунок для родин", "st_adminL": "Панель студії", "st_copy": "Копіювати посилання", "pf_T": "Платформа: школи", "pf_hint": "Ви бачите це, бо керуєте платформою. Кожна школа має окремі дані, команду, ціни та вигляд.", "pf_off": "вимкнена", "pf_new": "Нова школа", "pf_slug": "Адреса в посиланні", "pf_slugHint": "Малі літери, цифри та дефіс, 2–31 символ, напр. nova-art.", "pf_admin": "E-mail адміністратора школи", "pf_pass": "Стартовий пароль", "pf_passHint": "Потрібен, лише якщо в цієї людини ще немає акаунта. Щонайменше 8 символів.", "pf_create": "Створити школу", "pf_done": "Школу створено", "pf_exists": "Ця адреса вже зайнята.", "pf_doneNew": "Акаунт адміністратора створено. Передайте дані безпечно й попросіть змінити пароль після першого входу.", "pf_doneOld": "У цієї людини вже був акаунт: вона входить своїм паролем і тепер керує новою школою."});
+Object.assign(TX.pl,{"joinRodo": "Zaznacz zgodę RODO dla tej szkoły — bez niej szkoła nie może prowadzić zajęć.", "calOf": "Kalendarz {studio}", "noStudioT": "Nie znaleźliśmy tej szkoły", "noStudioS": "Link może być niepełny albo szkoła nie korzysta już z aplikacji. Poproś szkołę o aktualny link.", "noStudioGo": "Otwórz aplikację", "joinT": "Dołącz do {studio}", "joinS": "Masz już konto w aplikacji. Dołącz do tej szkoły tym samym loginem — uczniowie, zapisy, saldo i płatności są osobne w każdej szkole.", "joinBtn": "Dołącz", "myStudios": "Moje szkoły", "goTo": "Otwórz", "st_T": "Studio i wygląd", "st_name": "Nazwa", "st_sub": "Podpis pod nazwą", "st_brandC": "Kolor marki", "st_accC": "Kolor akcentu", "st_logo": "Wgraj logo", "st_logoDel": "Usuń logo", "st_logoHint": "PNG, SVG lub WebP do 1 MB. Logo stoi na kolorze marki, więc najlepiej jasne na przezroczystym tle. Bez logo pokazujemy pierwszą literę nazwy.", "st_logoBig": "Plik jest większy niż 1 MB.", "st_contact": "Kontakt", "st_mail": "E-mail studia (tu trafiają odpowiedzi rodziców)", "st_web": "Strona www", "st_rules": "Link do regulaminu", "st_badUrl": "Linki muszą zaczynać się od https://", "st_links": "Linki do aplikacji", "st_linksHint": "Rodziny dodasz w zakładce Rodziny albo wyślesz im pierwszy link, żeby zarejestrowały się same. Każdy po zalogowaniu trafia do swojej szkoły. Drugi link jest dla zespołu.", "st_parentL": "Aplikacja dla rodzin", "st_adminL": "Panel studia", "st_copy": "Kopiuj linki", "pf_T": "Platforma: szkoły", "pf_hint": "Widzisz to, bo zarządzasz platformą. Każda szkoła ma osobne dane, zespół, cennik i wygląd.", "pf_off": "wyłączona", "pf_new": "Nowa szkoła", "pf_slug": "Adres w linku", "pf_slugHint": "Małe litery, cyfry i myślnik, 2–31 znaków, np. nova-art.", "pf_admin": "E-mail administratora szkoły", "pf_pass": "Hasło startowe", "pf_passHint": "Potrzebne tylko, gdy ta osoba nie ma jeszcze konta. Co najmniej 8 znaków.", "pf_create": "Utwórz szkołę", "pf_done": "Szkoła utworzona", "pf_exists": "Ten adres jest już zajęty.", "pf_doneNew": "Konto administratora założone. Przekaż dane bezpiecznie i poproś o zmianę hasła po pierwszym logowaniu.", "pf_doneOld": "Ta osoba miała już konto: loguje się swoim hasłem i teraz jest administratorem nowej szkoły."});
+Object.assign(TX.en,{"joinRodo": "Tick the RODO consent for this studio — the studio cannot run classes without it.", "calOf": "{studio} calendar", "noStudioT": "We could not find this studio", "noStudioS": "The link may be incomplete, or the studio no longer uses the app. Ask the studio for the current link.", "noStudioGo": "Open the app", "joinT": "Join {studio}", "joinS": "You already have an account in the app. Join this studio with the same login — students, bookings, balance and payments are separate for each studio.", "joinBtn": "Join", "myStudios": "My studios", "goTo": "Open", "st_T": "Studio and look", "st_name": "Name", "st_sub": "Line under the name", "st_brandC": "Brand colour", "st_accC": "Accent colour", "st_logo": "Upload logo", "st_logoDel": "Remove logo", "st_logoHint": "PNG, SVG or WebP up to 1 MB. The logo sits on the brand colour, so a light logo on a transparent background works best. Without a logo we show the first letter of the name.", "st_logoBig": "The file is larger than 1 MB.", "st_contact": "Contact", "st_mail": "Studio e-mail (parents' replies go here)", "st_web": "Website", "st_rules": "Link to the rules", "st_badUrl": "Links must start with https://", "st_links": "Links to the app", "st_linksHint": "Add families in Families, or send them the first link to sign up themselves. Everyone lands in their own studio after signing in. The second link is for the team.", "st_parentL": "App for families", "st_adminL": "Studio panel", "st_copy": "Copy links", "pf_T": "Platform: studios", "pf_hint": "You see this because you run the platform. Each studio has its own data, team, prices and look.", "pf_off": "switched off", "pf_new": "New studio", "pf_slug": "Address in the link", "pf_slugHint": "Lowercase letters, digits and hyphens, 2–31 characters, e.g. nova-art.", "pf_admin": "Studio administrator e-mail", "pf_pass": "Starting password", "pf_passHint": "Only needed if this person has no account yet. At least 8 characters.", "pf_create": "Create studio", "pf_done": "Studio created", "pf_exists": "This address is already taken.", "pf_doneNew": "Administrator account created. Share the details safely and ask them to change the password after the first sign-in.", "pf_doneOld": "This person already had an account: they sign in with their own password and now run the new studio."});
+Object.assign(TX.uk,{"joinRodo": "Позначте згоду RODO для цієї школи — без неї школа не може проводити заняття.", "calOf": "Календар {studio}", "noStudioT": "Ми не знайшли цю школу", "noStudioS": "Посилання може бути неповним, або школа більше не користується застосунком. Попросіть у школи актуальне посилання.", "noStudioGo": "Відкрити застосунок", "joinT": "Приєднатися до {studio}", "joinS": "У вас уже є акаунт у застосунку. Приєднайтеся до цієї школи з тим самим логіном — учні, записи, баланс і оплати окремі в кожній школі.", "joinBtn": "Приєднатися", "myStudios": "Мої школи", "goTo": "Відкрити", "st_T": "Студія та вигляд", "st_name": "Назва", "st_sub": "Підпис під назвою", "st_brandC": "Колір бренду", "st_accC": "Колір акценту", "st_logo": "Завантажити логотип", "st_logoDel": "Видалити логотип", "st_logoHint": "PNG, SVG або WebP до 1 МБ. Логотип стоїть на кольорі бренду, тож найкраще світлий на прозорому тлі. Без логотипа показуємо першу літеру назви.", "st_logoBig": "Файл більший за 1 МБ.", "st_contact": "Контакти", "st_mail": "E-mail студії (сюди приходять відповіді батьків)", "st_web": "Сайт", "st_rules": "Посилання на правила", "st_badUrl": "Посилання мають починатися з https://", "st_links": "Посилання на застосунок", "st_linksHint": "Додайте родини у вкладці «Сім'ї» або надішліть їм перше посилання, щоб вони зареєструвалися самі. Після входу кожен потрапляє до своєї школи. Друге посилання — для команди.", "st_parentL": "Застосунок для родин", "st_adminL": "Панель студії", "st_copy": "Копіювати посилання", "pf_T": "Платформа: школи", "pf_hint": "Ви бачите це, бо керуєте платформою. Кожна школа має окремі дані, команду, ціни та вигляд.", "pf_off": "вимкнена", "pf_new": "Нова школа", "pf_slug": "Адреса в посиланні", "pf_slugHint": "Малі літери, цифри та дефіс, 2–31 символ, напр. nova-art.", "pf_admin": "E-mail адміністратора школи", "pf_pass": "Стартовий пароль", "pf_passHint": "Потрібен, лише якщо в цієї людини ще немає акаунта. Щонайменше 8 символів.", "pf_create": "Створити школу", "pf_done": "Школу створено", "pf_exists": "Ця адреса вже зайнята.", "pf_doneNew": "Акаунт адміністратора створено. Передайте дані безпечно й попросіть змінити пароль після першого входу.", "pf_doneOld": "У цієї людини вже був акаунт: вона входить своїм паролем і тепер керує новою школою."});
+Object.assign(TX.pl,{"chooseT": "Wybierz szkołę", "chooseS": "To konto należy do kilku szkół.", "famAdd": "Dodaj rodzinę", "famAddHint": "Założymy rodzicowi konto z tym hasłem startowym. Potem dodasz uczniów, a rodzic po zalogowaniu od razu zobaczy Waszą szkołę. Hasło zmieni w Profilu.", "famAdded": "Rodzina dodana", "famLink": "Logowanie", "famCredsHint": "Przekaż te dane rodzicowi (SMS, wiadomość, osobiście). Hasło widać tylko teraz. Zgodę RODO rodzic potwierdzi przy pierwszym logowaniu albo zaznaczysz ją z papieru.", "famExisted": "Ta osoba miała już konto: loguje się swoim dotychczasowym hasłem i teraz widzi też Waszą szkołę.", "passT": "Hasło", "errMail": "Sprawdź adres e-mail."});
+Object.assign(TX.en,{"chooseT": "Choose a studio", "chooseS": "This account belongs to several studios.", "famAdd": "Add family", "famAddHint": "We create the parent's account with this starting password. Then add the students; after signing in the parent sees your studio straight away. They can change the password in Profile.", "famAdded": "Family added", "famLink": "Sign in at", "famCredsHint": "Pass these details to the parent (text, message, in person). The password is shown only now. The parent confirms the RODO consent at first sign-in, or you tick it from the paper form.", "famExisted": "This person already had an account: they sign in with their existing password and now see your studio too.", "passT": "Password", "errMail": "Check the e-mail address."});
+Object.assign(TX.uk,{"chooseT": "Оберіть школу", "chooseS": "Цей акаунт належить до кількох шкіл.", "famAdd": "Додати родину", "famAddHint": "Ми створимо акаунт батьків із цим стартовим паролем. Потім додайте учнів — після входу батьки одразу побачать вашу школу. Пароль можна змінити в Профілі.", "famAdded": "Родину додано", "famLink": "Вхід", "famCredsHint": "Передайте ці дані батькам (SMS, повідомлення, особисто). Пароль видно лише зараз. Згоду RODO батьки підтвердять під час першого входу, або ви позначите її з паперу.", "famExisted": "У цієї людини вже був акаунт: вона входить своїм паролем і тепер бачить і вашу школу.", "passT": "Пароль", "errMail": "Перевірте адресу e-mail."});
 const tl=k=>t(k).replace('{a}',`<a href="${esc(rulesUrl())}" target="_blank" rel="noopener">`).replace('{/a}','</a>');
 const KEY='gag.db.v7';
 const DEF={price:{30:70,45:100,60:130},rent:50,cancelH:24,dueDay:10,trial:true,room:{price:50,promo:30,code:'solo',open:9,close:22}};
@@ -321,6 +324,8 @@ const Live={
  joinStudio:rodo=>R('join_studio',{p_rodo:!!rodo}),
  async saveStudio(x){await T(sb.from('studios').update(x).eq('id',ST.id));await Live.studio()},
  async myStudios(){return T(sb.from('studio_members').select('role,studios(slug,name)').eq('user_id',me.id))},
+ addFamily:x=>R('admin_add_family',{p_email:x.email,p_name:x.name,p_phone:x.phone||null,p_password:x.pass||null}),
+ newPass:pass=>sb.auth.updateUser({password:pass}).then(({error})=>{if(error)throw error}),
  isOwner:()=>R('is_platform_admin',{}),
  studios:()=>T(sb.from('studios').select('*').order('created_at')),
  createStudio:x=>R('create_studio',{p_slug:x.slug,p_name:x.name,p_admin_email:x.email,p_password:x.pass||null}),
@@ -447,9 +452,9 @@ const Live={
  setRole:(email,role)=>R('set_role',{p_email:email,p_role:role}),
  saveNews:(id,n)=>{const row={title:n.title,body:n.body,pinned:n.pinned,published:n.published};return id==='new'?T(sb.from('news').insert(row)):T(sb.from('news').update({...row,updated_at:new Date().toISOString()}).eq('id',id))},
  delNews:id=>T(sb.from('news').delete().eq('id',id)),
- saveKid:(id,k)=>{const row={name:k.name,birth_year:k.year||null,instrument:k.instrument,color:k.color};return id==='new'?T(sb.from('kids').insert({...row,parent_id:me.id})):T(sb.from('kids').update(row).eq('id',id))}
+ saveKid:(id,k,pid)=>{const row={name:k.name,birth_year:k.year||null,instrument:k.instrument,color:k.color};return id==='new'?T(sb.from('kids').insert({...row,parent_id:pid||me.id})):T(sb.from('kids').update(row).eq('id',id))}
 };
-const ERRS=[['slug taken','pf_exists'],['bad slug','pf_slugHint'],['studio not found','noStudioT'],['platform admins only','notAdmin'],['slot taken','e_slot'],['group is full','full'],['already in group','inGroup'],['too late to move','lateNote'],['already paid','e_paid'],['Invalid login','errBad'],['already registered','errExists'],['Password should','e_pass'],['Email not confirmed','confirmEmail'],['rate limit','e_rate'],['Failed to fetch','offline'],['trial only','e_trial'],['no free room','e_noroom'],['room taken','e_slot'],['another address','e_addr'],['amount is lower','e_amount'],['request is closed','mvClosed'],['only the studio','e_studio'],['switched off','e_trialOff'],['opening hours','e_open']];
+const ERRS=[['bad e-mail','errMail'],['name required','errFill'],['slug taken','pf_exists'],['bad slug','pf_slugHint'],['studio not found','noStudioT'],['platform admins only','notAdmin'],['slot taken','e_slot'],['group is full','full'],['already in group','inGroup'],['too late to move','lateNote'],['already paid','e_paid'],['Invalid login','errBad'],['already registered','errExists'],['Password should','e_pass'],['Email not confirmed','confirmEmail'],['rate limit','e_rate'],['Failed to fetch','offline'],['trial only','e_trial'],['no free room','e_noroom'],['room taken','e_slot'],['another address','e_addr'],['amount is lower','e_amount'],['request is closed','mvClosed'],['only the studio','e_studio'],['switched off','e_trialOff'],['opening hours','e_open']];
 const errText=e=>{const m=String(e?.message||e||'');const hit=ERRS.find(([k])=>m.includes(k));return hit?t(hit[1]):t('e_generic')+(m?': '+m.slice(0,120):'')};
 async function liveDo(fn,msg,after){
  try{const r=await fn();await Live.load();if(after)after(r);else closeSheet();if(msg)toast(typeof msg==='function'?msg(r):msg);render();return r}
@@ -462,8 +467,12 @@ async function liveBoot(){
   const th=qs.get('token_hash'),ty=qs.get('type');
   if(th&&ty){const {error}=await sb.auth.verifyOtp({token_hash:th,type:ty});history.replaceState(null,'',keepUrl());
    if(error)S.err=errText(error);else if(ty==='recovery')S.recover=true;else{S.welcome=true;track('email_confirmed')}}
-  if(!await Live.studio()){S.nostudio=true;S.booting=false;render();return}
+  if(!await Live.studio()){
+   // a remembered studio that is gone: fall back to the default one; a typed link that is wrong: say so
+   if(!new URLSearchParams(location.search).get('s')&&SLUG!==(CFG.defaultStudio||'grab')){store.set('gag.studio',null);location.replace(location.pathname);return}
+   S.nostudio=true;S.booting=false;render();return}
   me=await Live.me();
+  if(me&&!me.member&&await pickStudio())return;
   if(me&&me.member&&isAdminRoute()!==isStaffRole(me.role)){S.err=t(isAdminRoute()?'notAdmin':'isAdmin');await sb.auth.signOut();me=null}
   if(me&&!me.member&&isAdminRoute()){S.err=t('notAdmin');await sb.auth.signOut();me=null}
   if(me){if(LANGS.some(l=>l[0]===me.lang))lang=me.lang;if(me.member)await Live.load()}
@@ -477,6 +486,7 @@ async function liveSignIn(email,pass){
  const {error}=await sb.auth.signInWithPassword({email,password:pass});
  if(error){S.err=errText(error);render();return}
  me=await Live.me();
+ if(!me.member&&await pickStudio())return;
  if(isAdminRoute()?!(me.member&&isStaffRole(me.role)):(me.member&&isStaffRole(me.role))){S.err=t(isAdminRoute()?'notAdmin':'isAdmin');await sb.auth.signOut();me=null;render();return}
  if(!me.member){render();return}
  if(LANGS.some(l=>l[0]===me.lang))lang=me.lang;track('login',{role:me.role});S.view='cal';S.aview='a_dash';S.sel=todayK();
@@ -631,6 +641,7 @@ function render(){
  applyStudio();
  if(S.booting){root.innerHTML=`<div class="alog">${lockup(t('loading'),64)}</div>`;return}
  if(S.nostudio){renderNoStudio();return}
+ if(S.choose){renderChoose();return}
  if(S.recover){renderRecover();return}
  document.title=isAdminRoute()?ST.name+' · '+t('adm'):t('calOf').replace('{studio}',ST.name);
  if(isAdminRoute()){me?renderAdmin():renderAdminLogin()}else{me?(me.member===false?renderJoin():renderParent()):renderAuth()}
@@ -920,17 +931,18 @@ function vProf(){
  ${ks.map(k=>{const es=db.enr.filter(e=>e.kidId===k.id&&(!e.to||e.to>=mk));return `<div class="krow"><span class="ini" style="--c:${kc(k)}">${esc(ini(k.name))}</span><div><b>${esc(k.name)}</b><small>${subj(k.instrument)}${k.year?' · '+esc(k.year):''}</small>${es.map(e=>{const g=group(e.groupId);return g?`<small>${t('group')}: ${esc(g.name)} (${fromTxt(e)}) ${e.to?'':`<button class="lnk" data-a="leave:${e.id}">${t('leave')}</button>`}</small>`:''}).join('')}</div><button class="btn ghost" data-a="kidedit:${k.id}">${t('edit')}</button></div>`}).join('')}
  <button class="btn ghost wide" data-a="kidedit:new" style="margin-top:12px">${ic('plus')} ${t('addKid')}</button></section>
  <section class="panel"><h2>${t('consT')}</h2>${consForm()}</section>
+ <section class="panel"><h2>${t('passT')}</h2><form id="fpass" class="form"><label>${t('newPass')}<input name="pass" type="password" minlength="8" autocomplete="new-password" required></label><p class="err"></p><button class="btn ghost" type="submit">${t('setPass')}</button></form></section>
  <section class="panel"><h2>${t('notifT')}</h2><label class="cons"><input type="checkbox" data-notify${me.notifyEmail!==false?' checked':''}><span>${t('notifEmail')}<small class="note" style="color:var(--mute);font-weight:400">${t('notifHint')}</small></span></label></section>
  ${myStudios()}<section class="panel"><h2>${esc(ST.name)}</h2><p style="margin:0 0 10px">${LOCS().map(L=>esc(L.address)).join('<br>')}${LOCS().length?'<br>':''}${[ST.email,ST.phone].filter(Boolean).map(esc).join(' · ')}${ST.website?`<br><a href="${esc(ST.website)}" target="_blank" rel="noopener">${esc(ST.website.replace(/^https?:\/\//,'').replace(/\/$/,''))}</a>`:''}</p><h3 style="font-size:15px;margin:14px 0 8px">${t('rules')}</h3><ul class="rules"><li>${t('r1')}</li><li>${t('r2')}</li><li>${t('r3')}</li><li>${t('r4')}</li></ul></section></div></div>`;
 }
-function openKid(id){
- const k=id==='new'?{id:'new',name:'',year:'',instrument:'piano',color:myKids().length%KC.length}:kid(id);
- openSheet(head(id==='new'?t('addKid'):esc(k.name))+`<form id="fkid" class="form" data-id="${esc(k.id)}"><div class="shb form">
+function openKid(id,forParent){
+ const k=id==='new'?{id:'new',name:'',year:'',instrument:activeSubj()[0]?.id||'piano',color:(forParent?db.kids.filter(x=>x.parentId===forParent).length:myKids().length)%KC.length}:kid(id);
+ openSheet(head(id==='new'?t('addKid'):esc(k.name))+`<form id="fkid" class="form" data-id="${esc(k.id)}" data-parent="${esc(forParent||'')}"><div class="shb form">
  <label>${t('kidName')}<input id="k-name" name="name" type="text" value="${esc(k.name)}" required></label>
  <label>${t('year')}<input id="k-year" name="year" type="number" min="1940" max="2025" value="${esc(k.year)}"></label>
  <label>${t('mainInstr')}<select id="k-ins" name="instrument">${activeSubj().map(x=>x.id).map(i=>`<option value="${i}"${i===k.instrument?' selected':''}>${subj(i)}</option>`).join('')}</select></label>
  <fieldset><legend>${t('color')}</legend><div class="sw">${KC.map((c,i)=>`<input type="radio" name="color" value="${i}" style="--c:${c}" aria-label="${t('color')} ${i+1}"${i===k.color?' checked':''}>`).join('')}</div></fieldset>
- </div><footer class="shf">${id==='new'?'':`<button type="button" class="btn ghost red" data-a="kiddel:${esc(k.id)}">${t('kidDel')}</button>`}<button class="btn pri${id==='new'?' wide':''}" type="submit" style="flex:1">${t('save')}</button></footer></form>`);
+ </div><footer class="shf">${id==='new'||forParent?'':`<button type="button" class="btn ghost red" data-a="kiddel:${esc(k.id)}">${t('kidDel')}</button>`}<button class="btn pri${id==='new'?' wide':''}" type="submit" style="flex:1">${t('save')}</button></footer></form>`);
 }
 function openKidDel(id){
  const k=kid(id),now=new Date(),fut=db.lessons.filter(l=>l.kidId===id&&l.status==='booked'&&dtOf(l)>now).length;
@@ -946,6 +958,19 @@ function archiveKid(id){
  k.archived=true;save();closeSheet();toast(msg({cancelled}));render();
 }
 
+// the account decides the studio: a family or a team member who signs in somewhere else is taken to their own studio
+async function pickStudio(){
+ let l=[];try{l=(await Live.myStudios()).filter(x=>x.studios)}catch(e){return false}
+ const fit=l.filter(x=>isAdminRoute()?isStaffRole(x.role):!isStaffRole(x.role));
+ if(fit.length===1){store.set('gag.studio',fit[0].studios.slug);location.replace(location.pathname+'?s='+encodeURIComponent(fit[0].studios.slug));return true}
+ if(fit.length>1){S.choose=fit;S.booting=false;render();return true}
+ return false;
+}
+function renderChoose(){
+ root.innerHTML=`<div class="alog"><div class="af">${langBtns()}<h1 style="font-size:22px">${t('chooseT')}</h1><p class="note">${t('chooseS')}</p>
+ <ul class="al">${S.choose.map(x=>`<li><span>${esc(x.studios.name)}<small>${t('role_'+x.role)}</small></span><a class="btn pri" href="${esc(location.pathname)}?s=${esc(x.studios.slug)}">${t('goTo')}</a></li>`).join('')}</ul>
+ <button class="lnk" data-a="logout">${t('logout')}</button></div></div>`;
+}
 function renderNoStudio(){
  root.innerHTML=`<div class="alog"><div class="af">${langBtns()}<h1 style="font-size:22px">${t('noStudioT')}</h1><p class="note">${t('noStudioS')}</p><a class="btn ghost wide" href="${esc(location.pathname)}?s=${esc(CFG.defaultStudio||'grab')}">${t('noStudioGo')}</a></div></div>`;
 }
@@ -1101,7 +1126,7 @@ function famTable(){
  ${fs.map(f=>`<tr class="trc" data-a="fam:${f.u.id}"><td data-l="${t('family')}"><b>${esc(f.u.name)}</b><br><small class="note">${esc(f.u.phone||'')} · ${esc(f.u.email)}</small></td><td data-l="${t('f_kids')}">${f.ks.filter(k=>!k.archived).map(k=>esc(k.name)+' ('+subj(k.instrument)+')').join(', ')||'—'}</td><td class="num" data-l="${t('f_month')}">${f.month}</td><td class="num" data-l="${t('groupsT')}">${f.groups}</td>${canMoney()?`<td class="num" data-l="${t('f_due')}">${f.due.length?`<span class="bd warn">${zl(sumP(f.due))}</span>`:'0 zł'}</td>`:''}<td data-l="${t('consT')}">${consTags(f.u)}</td><td data-l="${t('since')}">${esc(fShort(f.u.created))}</td></tr>`).join('')||`<tr><td colspan="6" class="note">${t('none')}</td></tr>`}
  </tbody></table>`;
 }
-function aFam(){return abar(t('a_fam'),`<input class="search" id="q" type="search" placeholder="${t('search')}" value="${esc(S.q)}" data-q>`)+`<section class="panel"><div class="scroll" id="famt">${famTable()}</div></section>`}
+function aFam(){return abar(t('a_fam'),`<input class="search" id="q" type="search" placeholder="${t('search')}" value="${esc(S.q)}" data-q>${isTeacher()?'':`<button class="btn pri" data-a="addfam">${ic('plus')} ${t('famAdd')}</button>`}`)+`<section class="panel"><div class="scroll" id="famt">${famTable()}</div></section>`}
 function openFam(pid){
  const u=user(pid),ks=db.kids.filter(k=>k.parentId===pid),set=new Set(ks.map(k=>k.id)),now=new Date(),mk=curM();
  const up=db.lessons.filter(l=>set.has(l.kidId)&&live(l)&&dtOf(l)>now).sort(cmp).slice(0,6);
@@ -1113,7 +1138,7 @@ function openFam(pid){
  ${canMoney()?sec(t('unpaidL')+' · '+zl(sumP(due))):''}${canMoney()?'':'<!--'}${due.length?`<ul class="rows">${due.map(c=>`<li><span>${esc(c.title)}<small>${esc(c.sub)}</small></span><b>${zl(c.price)}</b></li>`).join('')}</ul>`:`<p class="note">${t('allPaid')}</p>`}
 ${canMoney()?'':'-->'} ${sec(t('upcoming'))}${up.length?`<div class="list">${up.map(itemHTML).join('')}</div>`:`<p class="note">${t('none')}</p>`}
  ${canMoney()?sec(t('history')):''}${!canMoney()?'':pays.length?`<ul class="al">${pays.map(p=>`<li><span>${fShort(p.date)}<small>${pN(p.items.length)}${p.rent?' + '+t('plusRent'):''} · ${t('m_'+p.method)}</small></span><b>${zl(p.total)}</b></li>`).join('')}</ul>`:`<p class="note">${t('noHistory')}</p>`}
- </div><footer class="shf"><div class="row">${canMoney()&&due.length?`<button class="btn pri" data-a="cashall:${pid}">${t('cashAll')} · ${zl(sumP(due))}</button>`:''}<button class="btn ghost" data-a="bookfam:${pid}">${ic('plus')} ${t('bookFor')}</button></div></footer>`,true);
+ </div><footer class="shf"><div class="row">${canMoney()&&due.length?`<button class="btn pri" data-a="cashall:${pid}">${t('cashAll')} · ${zl(sumP(due))}</button>`:''}<button class="btn ghost" data-a="kidfor:${pid}">${ic('plus')} ${t('addKid')}</button><button class="btn ghost" data-a="bookfam:${pid}">${ic('plus')} ${t('bookFor')}</button></div></footer>`,true);
 }
 
 function csv(){
@@ -1247,6 +1272,30 @@ function openTLogin(tid,uid0){
  <label>${t('email')}<input name="email" type="email" value="${esc(u?u.email:'')}"${u?' readonly':''} required autocomplete="off"></label>
  <label>${t('passL')}<span class="pw"><input name="pass" type="text" minlength="8" value="${genPass()}" required autocomplete="off" spellcheck="false"><button type="button" class="btn ghost" data-a="genpass">${t('genPass')}</button></span></label>
  <p class="note">${t('credsHint')}</p></div><footer class="shf"><button class="btn pri wide" type="submit">${u?t('save'):t('giveLogin')}</button></footer></form>`,true);
+}
+function openAddFam(){
+ openSheet(head(t('famAdd'))+`<form id="faddfam"><div class="shb form"><p class="note" style="margin-top:0">${t('famAddHint')}</p>
+ <label>${t('name')}<input name="name" type="text" required autocomplete="off"></label>
+ <label>${t('email')}<input name="email" type="email" required autocomplete="off"></label>
+ <label>${t('phone')}<input name="phone" type="tel" autocomplete="off"></label>
+ <label>${t('passL')}<span class="pw"><input name="pass" type="text" minlength="8" value="${genPass()}" required autocomplete="off" spellcheck="false"><button type="button" class="btn ghost" data-a="genpass">${t('genPass')}</button></span></label>
+ <p class="err"></p></div><footer class="shf"><button class="btn pri wide" type="submit">${t('famAdd')}</button></footer></form>`,true);
+}
+function famCreds(pid,name,email,pass,created){
+ const link=studioLink(false);
+ S.creds=`${ST.name}\n${t('famLink')}: ${link}\n${t('email')}: ${email}${created?`\n${t('passL')}: ${pass}`:''}`;
+ openSheet(head(t('famAdded'))+`<div class="shb"><p><b>${esc(name)}</b></p><div class="creds"><dl class="kv"><dt>${t('famLink')}</dt><dd>${esc(link)}</dd><dt>${t('email')}</dt><dd><b>${esc(email)}</b></dd>${created?`<dt>${t('passL')}</dt><dd><code>${esc(pass)}</code></dd>`:''}</dl></div>
+ <p class="note">${created?t('famCredsHint'):t('famExisted')}</p></div>
+ <footer class="shf"><div class="row"><button class="btn ghost" data-a="copycreds">${t('copyCreds')}</button><button class="btn pri" data-a="kidfor:${esc(pid)}">${ic('plus')} ${t('addKid')}</button></div></footer>`,true);
+}
+async function addFamily(v,ferr){
+ const name=(v.name||'').trim(),email=(v.email||'').trim().toLowerCase(),phone=(v.phone||'').trim(),pass=v.pass||'';
+ if(!name||!email){ferr(t('errFill'));return}
+ track('family_added');
+ if(LIVE){try{const r=await Live.addFamily({name,email,phone,pass});await Live.load();render();famCreds(r.user,name,email,pass,r.created)}catch(e){ferr(errText(e))}return}
+ let u=db.users.find(x=>x.email===email),created=false;
+ if(!u){u={id:uid(),role:'parent',name,phone,email,pass:hash(pass),credit:0,created:todayK()};db.users.push(u);created=true}
+ save();render();famCreds(u.id,u.name,email,pass,created);
 }
 function showCreds(email,pass){
  const txt=`${ST.name}\n${t('loginUrl')}: ${adminUrl()}\n${t('email')}: ${email}\n${t('passL')}: ${pass}`;
@@ -2033,7 +2082,9 @@ const A={
  forgot:async()=>{const em=($('#a-email')||$('#ad-email'))?.value?.trim();if(!em){S.err=t('errFill');render();return}const {error}=await sb.auth.resetPasswordForEmail(em,{redirectTo:location.origin+keepUrl()});S.err=error?errText(error):'';S.info=error?'':t('resetSent');render()},
  copylinks:async()=>{try{await navigator.clipboard.writeText(`${ST.name}\n${t('st_parentL')}: ${studioLink(false)}\n${t('st_adminL')}: ${studioLink(true)}`);toast(t('copied'))}catch(e){toast(t('copyFail'))}},
  logodel:()=>saveStudio({logo_url:''}),
- logout:async()=>{if(LIVE){await sb.auth.signOut();me=null;S.owner=undefined;S.amode='login';S.err='';S.info='';render();return}store.set(isAdminRoute()?'gag.admin':'gag.session',null);S.amode='login';S.err='';render()}
+ addfam:()=>openAddFam(),
+ kidfor:pid=>openKid('new',pid),
+ logout:async()=>{if(LIVE){await sb.auth.signOut();me=null;S.owner=undefined;S.choose=null;S.amode='login';S.err='';S.info='';render();return}store.set(isAdminRoute()?'gag.admin':'gag.session',null);S.amode='login';S.err='';render()}
 };
 document.addEventListener('click',e=>{
  if(e.target===ov){closeSheet();return}
@@ -2129,9 +2180,10 @@ document.addEventListener('submit',e=>{
   if(!v.name?.trim())return;
   const data={name:v.name.trim(),year:v.year?+v.year:'',instrument:v.instrument,color:+(v.color??0)};
   if(f.dataset.id==='new')track('kid_added');
-  if(LIVE){liveDo(()=>Live.saveKid(f.dataset.id,data),t('saved'));return}
-  if(f.dataset.id==='new')db.kids.push({id:uid(),parentId:me.id,...data});else Object.assign(kid(f.dataset.id),data);
-  save();closeSheet();toast(t('saved'));render();
+  const pid=f.dataset.parent||'';
+  if(LIVE){liveDo(()=>Live.saveKid(f.dataset.id,data,pid),t('saved'),pid?()=>{closeSheet();openFam(pid)}:undefined);return}
+  if(f.dataset.id==='new')db.kids.push({id:uid(),parentId:pid||me.id,...data});else Object.assign(kid(f.dataset.id),data);
+  save();closeSheet();toast(t('saved'));render();if(pid)openFam(pid);
  }
  if(f.dataset.tid&&f.id.startsWith('ft-')){
   const x=teacher(f.dataset.tid),ins=subjects().map(z=>z.id).filter(i=>v['in_'+i]),lh=readLocHours(v,x.id);
@@ -2202,6 +2254,8 @@ document.addEventListener('submit',e=>{
  }
  if(f.id==='fstudio'){const ok=u=>!u||/^https?:\/\//.test(u);if(!ok(v.website)||!ok(v.rules_url)){toast(t('st_badUrl'));return}
   saveStudio({name:v.name,subtitle:(v.subtitle||'').trim(),brand:v.brand,accent:v.accent,email:(v.email||'').trim(),phone:(v.phone||'').trim(),website:(v.website||'').trim(),rules_url:(v.rules_url||'').trim()});return}
+ if(f.id==='faddfam'){addFamily(v,ferr);return}
+ if(f.id==='fpass'){if((v.pass||'').length<8){ferr(t('e_pass'));return}if(!LIVE){toast(t('passChanged'));f.reset();return}Live.newPass(v.pass).then(()=>{toast(t('passChanged'));f.reset()}).catch(x=>ferr(errText(x)));return}
  if(f.id==='fjoin'){if(!v.rodo){ferr(t('joinRodo'));return}(async()=>{try{await Live.joinStudio(true);track('studio_joined');me=await Live.me();if(!me.member)throw new Error('studio not found');await Live.load();render()}catch(x){ferr(errText(x))}})();return}
  if(f.id==='fnewstudio'){const slug=(v.slug||'').trim().toLowerCase();
   (async()=>{try{const r=await Live.createStudio({slug,name:v.name.trim(),email,pass:v.pass});S.studios=await Live.studios();
