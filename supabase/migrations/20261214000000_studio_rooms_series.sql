@@ -41,7 +41,7 @@ create table if not exists public.rooms (
   color text not null default '#56607a',
   description text not null default '',
   photos text[] not null default '{}',
-  rehearsal boolean not null default false,       -- can be rented as a rehearsal room
+  rehearsal boolean not null default false,       -- unused: every active room can be rented
   price_small int not null default 30 check (price_small >= 0),   -- per hour, 1–2 people
   price_group int not null default 50 check (price_group >= 0),   -- per hour, band / 3+ people
   capacity int not null default 6 check (capacity > 0),
@@ -273,7 +273,7 @@ declare r uuid;
 begin
   if not exists (select 1 from rooms where location_id = p_loc and active) then return null; end if;
   select id into r from rooms where location_id = p_loc and active and room_ok(id, d, p_start, p_dur, p_ex)
-   order by rehearsal, sort, name limit 1;
+   order by sort, name limit 1;
   if r is null then raise exception 'no free room'; end if;
   return r;
 end $$;
@@ -284,7 +284,7 @@ begin
   for l in select * from lessons where room_id is null and status <> 'cancelled' and date >= current_date order by date, start loop
     loc := teacher_loc(l.teacher_id, l.date, mins(l.start), mins(l.start) + l.dur);
     if loc is null then loc := 'a0000000-0000-4000-8000-000000000001'; end if;
-    select id into r from rooms where location_id = loc and active and not rehearsal and room_ok(id, l.date, l.start, l.dur, array[l.id])
+    select id into r from rooms where location_id = loc and active and room_ok(id, l.date, l.start, l.dur, array[l.id])
      order by sort limit 1;
     if r is not null then update lessons set room_id = r where id = l.id; end if;
   end loop;
@@ -470,7 +470,7 @@ declare st settings; rm rooms; s int := mins(p_start); e int; nid uuid;
 begin
   if auth.uid() is null then raise exception 'sign in first'; end if;
   select * into st from settings where id = 1;
-  select * into rm from rooms where id = p_room and active and rehearsal;
+  select * into rm from rooms where id = p_room and active;   -- every active room can be rented
   if rm is null then raise exception 'room not available'; end if;
   if p_hours not between 1 and 4 then raise exception 'bad length'; end if;
   if coalesce(p_people, 0) < 1 or p_people > rm.capacity then raise exception 'too many people'; end if;

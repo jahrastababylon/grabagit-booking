@@ -139,7 +139,7 @@ const sumP=a=>a.reduce((s,x)=>s+x.price,0);
 Object.assign(TX.pl,{
  trialOn:'Pierwsza lekcja próbna — gratis',trialD:'Pierwsza lekcja nowego ucznia jest bezpłatna. Odwołana min. {h} h wcześniej — wraca do wykorzystania.',trialIncl:'w tym lekcja próbna gratis',st_trial:'Próbna · gratis',f4:'Pierwsza lekcja gratis',ob_trial:'Umów lekcję próbną',
  e_trial:'Lekcja próbna przysługuje tylko nowemu uczniowi',e_trialOff:'Lekcje próbne są wyłączone',e_open:'Poza godzinami otwarcia sali',
- room:'Sala prób',roomD:'Sala do prób dla zespołów i do ćwiczeń solo. Rezerwacja na pełne godziny, odwołanie do {h} h przed.',roomBook:'Zarezerwuj salę',hoursL:'Ile godzin',perH:'zł/h',band:'Zespół / nazwa (opcjonalnie)',promo:'Kod promocyjny',promoOk:'Kod przyjęty',promoHint:'Ćwiczysz sam? Kod „{c}” obniża cenę do {p} zł/h.',roomMine:'Twoje rezerwacje sali',roomBooked:'Sala zarezerwowana',roomFree:'Wolne godziny',roomCancel:'Odwołanie min. {h} h przed — opłacona kwota wraca na saldo. Później rezerwacja pozostaje płatna.',noRoom:'Brak rezerwacji sali',a_room:'Sala prób',roomWeek:'Godzin w tym tygodniu',roomRev:'Sala · przychód w miesiącu',upcomingR:'Najbliższe rezerwacje',pastR:'Ostatnie 2 tygodnie',solo:'solo',
+ room:'Sala prób',roomD:'Wynajmij salę na próbę zespołu albo ćwiczenia solo. Rezerwacja na pełne godziny, odwołanie do {h} h przed.',roomBook:'Zarezerwuj salę',hoursL:'Ile godzin',perH:'zł/h',band:'Zespół / nazwa (opcjonalnie)',promo:'Kod promocyjny',promoOk:'Kod przyjęty',promoHint:'Ćwiczysz sam? Kod „{c}” obniża cenę do {p} zł/h.',roomMine:'Twoje rezerwacje sali',roomBooked:'Sala zarezerwowana',roomFree:'Wolne godziny',roomCancel:'Odwołanie min. {h} h przed — opłacona kwota wraca na saldo. Później rezerwacja pozostaje płatna.',noRoom:'Brak rezerwacji sali',a_room:'Sala prób',roomWeek:'Godzin w tym tygodniu',roomRev:'Sala · przychód w miesiącu',upcomingR:'Najbliższe rezerwacje',pastR:'Ostatnie 2 tygodnie',solo:'solo',
  s_room:'Sala prób i lekcja próbna',s_roomPrice:'Cena za godzinę (zł)',s_roomPromo:'Cena z kodem (zł/h)',s_roomCode:'Kod promocyjny',s_open:'Otwarcie (godz.)',s_close:'Zamknięcie (godz.)',s_trial:'Pierwsza lekcja nowego ucznia gratis',
  role_teacher:'Nauczyciel',tCab:'Panel nauczyciela',t_today:'Moje zajęcia',t_students:'Moi uczniowie',attended:'Obecność',wasHere:'Był(a)',wasNot:'Nieobecny(a)',noteL:'Notatka i zadanie domowe',noteHint:'Rodzina zobaczy notatkę w szczegółach zajęć.',noteFromT:'Od nauczyciela',groupNote:'Notatka dla grupy',toFill:'Do uzupełnienia',toFillD:'Zajęcia z ostatnich dni bez zaznaczonej obecności',k_students:'Uczniów',
  teachLogin:'Konto do logowania',giveLogin:'Utwórz login',newPassBtn:'Nowe hasło',credsT:'Dane do logowania',credsHint:'Przekaż je nauczycielowi osobiście. Hasło widać tylko teraz — później można nadać nowe.',hasLogin:'Login',noLogin:'Bez konta — nauczyciel nie widzi jeszcze swojego panelu.',passL:'Hasło',copyCreds:'Kopiuj dane',admDemoTeacher:'Demo: nauczyciel',genPass:'Wygeneruj',loginUrl:'Adres panelu',
@@ -149,7 +149,7 @@ Object.assign(TX.pl,{
 Object.assign(TX.en,{
  trialOn:'First lesson is a free trial',trialD:'A new student\'s first lesson is free. Cancel at least {h} h ahead and you keep it.',trialIncl:'incl. free trial lesson',st_trial:'Trial · free',f4:'First lesson free',ob_trial:'Book a free trial',
  e_trial:'The trial lesson is for new students only',e_trialOff:'Trial lessons are switched off',e_open:'Outside the room\'s opening hours',
- room:'Rehearsal room',roomD:'A room for band rehearsals and solo practice. Booked by the full hour, cancel up to {h} h before.',roomBook:'Book the room',hoursL:'How many hours',perH:'zł/h',band:'Band / name (optional)',promo:'Promo code',promoOk:'Code accepted',promoHint:'Practising alone? Code “{c}” brings it down to {p} zł/h.',roomMine:'Your room bookings',roomBooked:'Room booked',roomFree:'Free times',roomCancel:'Cancel at least {h} h before and any payment goes to your balance. Later, the booking stays payable.',noRoom:'No room bookings',a_room:'Rehearsal room',roomWeek:'Hours this week',roomRev:'Room · revenue this month',upcomingR:'Upcoming bookings',pastR:'Last 2 weeks',solo:'solo',
+ room:'Rehearsal room',roomD:'Rent a room for a band rehearsal or solo practice. Booked by the full hour, cancel up to {h} h before.',roomBook:'Book the room',hoursL:'How many hours',perH:'zł/h',band:'Band / name (optional)',promo:'Promo code',promoOk:'Code accepted',promoHint:'Practising alone? Code “{c}” brings it down to {p} zł/h.',roomMine:'Your room bookings',roomBooked:'Room booked',roomFree:'Free times',roomCancel:'Cancel at least {h} h before and any payment goes to your balance. Later, the booking stays payable.',noRoom:'No room bookings',a_room:'Rehearsal room',roomWeek:'Hours this week',roomRev:'Room · revenue this month',upcomingR:'Upcoming bookings',pastR:'Last 2 weeks',solo:'solo',
  s_room:'Rehearsal room & trial lesson',s_roomPrice:'Price per hour (zł)',s_roomPromo:'Price with code (zł/h)',s_roomCode:'Promo code',s_open:'Opens (hour)',s_close:'Closes (hour)',s_trial:'First lesson of a new student is free',
  role_teacher:'Teacher',tCab:'Teacher panel',t_today:'My classes',t_students:'My students',attended:'Attendance',wasHere:'Attended',wasNot:'Absent',noteL:'Note & homework',noteHint:'The family sees this note in the class details.',noteFromT:'From the teacher',groupNote:'Note for the group',toFill:'To fill in',toFillD:'Recent classes without attendance',k_students:'Students',
  teachLogin:'Login',giveLogin:'Create login',newPassBtn:'New password',credsT:'Login details',credsHint:'Hand them to the teacher in person. The password is shown only now — you can set a new one later.',hasLogin:'Login',noLogin:'No login yet — the teacher can\'t see their panel.',passL:'Password',copyCreds:'Copy details',admDemoTeacher:'Demo: teacher',genPass:'Generate',loginUrl:'Panel address',
@@ -183,7 +183,7 @@ Object.assign(TX.pl,{sub:'Muzyka i plastyka · Kraków',instrument:'Przedmiot',m
  wkWeek:'Tydzień',wkDay:'Dzień · sale',byT:'Nauczyciele',byR:'Sale',rehearsal:'Próba',gBlock:'Zajęte (Google)',noRoomCol:'Bez sali',clickRoom:'Kliknij wolne miejsce w kolumnie sali, aby zapisać ucznia do tej sali.',noRoomsYet:'Dodaj sale w zakładce Adresy i sale.',
  pSmall:'1–2 osoby',pGroup:'Zespół (3+ os.)',capL:'Maks. osób',noRooms:'Studio nie udostępnia jeszcze sal do prób.',peopleL:'Ile osób',
  a_room:'Rezerwacje sal',a_kids:'Uczniowie',docReg:'Regulamin',docImg:'Zgoda na wizerunek',docHint:'Zaznacz, gdy rodzic podpisze papierowy dokument. Zmieniać może tylko administrator.',signed:'podpisane',notSigned:'brak',docImgYes:'Wizerunek: tak',docImgNo:'Wizerunek: nie',
- a_places:'Adresy i sale',addLoc:'Dodaj adres',addRoom:'Dodaj salę',placesHint:'Sale przypisujesz do lekcji i grup. Sale oznaczone „do prób” rodziny widzą w zakładce Sala prób — ze zdjęciami, opisem i cenami.',
+ a_places:'Adresy i sale',addLoc:'Dodaj adres',addRoom:'Dodaj salę',placesHint:'Sale przypisujesz do lekcji i grup. Każdą aktywną salę rodziny mogą też wynająć na próbę w zakładce Sala prób — widzą zdjęcia, opis i ceny.',
  rehTag:'Próby',noRoomsLoc:'Brak sal pod tym adresem.',inactiveLocs:'Ukryte adresy',locName:'Nazwa',locAddr:'Adres',activeLoc:'Adres aktywny',activeRoom:'Sala aktywna',removeHint:'Odznacz, aby ukryć. Historia zajęć zostaje.',
  roomName:'Nazwa sali',roomColor:'Kolor w kalendarzu',roomDesc:'Opis',roomDescPh:'Wyposażenie, wielkość, dla kogo',photos:'Zdjęcia',addPhoto:'Dodaj zdjęcia',photoDel:'Usuń zdjęcie',noPhotos:'Brak zdjęć',uploading:'Wysyłanie zdjęcia…',
  roomReh:'Do wynajęcia na próby (widoczna dla rodzin)',priceSmall:'Cena za godzinę, 1–2 os. (zł)',priceGroup:'Cena za godzinę, zespół (zł)',gcalId:'ID kalendarza Google',gcalHint:'Np. abc123@group.calendar.google.com. Kalendarz musi być udostępniony kontu synchronizacji. Puste = bez synchronizacji.',
@@ -203,7 +203,7 @@ Object.assign(TX.en,{sub:'Music & art · Kraków',instrument:'Subject',mainInstr
  wkWeek:'Week',wkDay:'Day · rooms',byT:'Teachers',byR:'Rooms',rehearsal:'Rehearsal',gBlock:'Busy (Google)',noRoomCol:'No room',clickRoom:'Click a free spot in a room column to book a student into that room.',noRoomsYet:'Add rooms in Addresses & rooms.',
  pSmall:'1–2 people',pGroup:'Band (3+)',capL:'Max people',noRooms:'The studio has no rehearsal rooms to rent yet.',peopleL:'How many people',
  a_room:'Room bookings',a_kids:'Students',docReg:'Studio rules',docImg:'Image consent',docHint:'Tick once the parent signs the paper document. Only the admin can change it.',signed:'signed',notSigned:'missing',docImgYes:'Image: yes',docImgNo:'Image: no',
- a_places:'Addresses & rooms',addLoc:'Add address',addRoom:'Add room',placesHint:'Rooms are assigned to lessons and groups. Rooms marked “for rehearsals” are shown to families in the Rehearsal tab, with photos, description and prices.',
+ a_places:'Addresses & rooms',addLoc:'Add address',addRoom:'Add room',placesHint:'Rooms are assigned to lessons and groups. Families can also rent any active room for a rehearsal in the Rehearsal tab, with photos, description and prices.',
  rehTag:'Rehearsals',noRoomsLoc:'No rooms at this address.',inactiveLocs:'Hidden addresses',locName:'Name',locAddr:'Address',activeLoc:'Address active',activeRoom:'Room active',removeHint:'Untick to hide it. Class history stays.',
  roomName:'Room name',roomColor:'Calendar colour',roomDesc:'Description',roomDescPh:'Equipment, size, who it suits',photos:'Photos',addPhoto:'Add photos',photoDel:'Remove photo',noPhotos:'No photos',uploading:'Uploading photo…',
  roomReh:'For rent as a rehearsal room (shown to families)',priceSmall:'Price per hour, 1–2 people (zł)',priceGroup:'Price per hour, band (zł)',gcalId:'Google Calendar ID',gcalHint:'E.g. abc123@group.calendar.google.com. Share the calendar with the sync account. Empty = no sync.',
@@ -223,7 +223,7 @@ Object.assign(TX.uk,{sub:'Музика і мистецтво · Краків',in
  wkWeek:'Тиждень',wkDay:'День · кабінети',byT:'Викладачі',byR:'Кабінети',rehearsal:'Репетиція',gBlock:'Зайнято (Google)',noRoomCol:'Без кабінету',clickRoom:'Клацніть вільне місце в колонці кабінету, щоб записати учня туди.',noRoomsYet:'Додайте кабінети в «Адреси і кабінети».',
  pSmall:'1–2 особи',pGroup:'Гурт (3+)',capL:'Макс. осіб',noRooms:'Студія ще не здає кабінети для репетицій.',peopleL:'Скільки осіб',
  a_room:'Бронювання кабінетів',a_kids:'Учні',docReg:'Правила студії',docImg:'Згода на зображення',docHint:'Позначте, коли батьки підпишуть паперовий документ. Змінювати може лише адміністратор.',signed:'підписано',notSigned:'немає',docImgYes:'Зображення: так',docImgNo:'Зображення: ні',
- a_places:'Адреси і кабінети',addLoc:'Додати адресу',addRoom:'Додати кабінет',placesHint:'Кабінети призначаються урокам і групам. Кабінети «для репетицій» родини бачать у вкладці «Репточка» — з фото, описом і цінами.',
+ a_places:'Адреси і кабінети',addLoc:'Додати адресу',addRoom:'Додати кабінет',placesHint:'Кабінети призначаються урокам і групам. Будь-який активний кабінет родини можуть орендувати для репетиції у вкладці «Репточка» — з фото, описом і цінами.',
  rehTag:'Репетиції',noRoomsLoc:'За цією адресою немає кабінетів.',inactiveLocs:'Приховані адреси',locName:'Назва',locAddr:'Адреса',activeLoc:'Адреса активна',activeRoom:'Кабінет активний',removeHint:'Зніміть позначку, щоб приховати. Історія занять лишається.',
  roomName:'Назва кабінету',roomColor:'Колір у календарі',roomDesc:'Опис',roomDescPh:'Обладнання, розмір, для кого',photos:'Фото',addPhoto:'Додати фото',photoDel:'Видалити фото',noPhotos:'Немає фото',uploading:'Завантаження фото…',
  roomReh:'Здається для репетицій (видно родинам)',priceSmall:'Ціна за годину, 1–2 особи (зл)',priceGroup:'Ціна за годину, гурт (зл)',gcalId:'ID календаря Google',gcalHint:'Напр. abc123@group.calendar.google.com. Календар треба надати акаунту синхронізації. Порожньо = без синхронізації.',
@@ -1160,7 +1160,7 @@ const bySort=(a,b)=>(a.sort||0)-(b.sort||0)||String(a.name||a.id).localeCompare(
 const LOCS=()=>(db.locs||[]).filter(l=>l.active!==false).sort(bySort);
 const locOf=id=>(db.locs||[]).find(l=>l.id===id);
 const spaceOf=id=>(db.spaces||[]).find(r=>r.id===id);
-const spacesAt=loc=>(db.spaces||[]).filter(r=>r.locationId===loc&&r.active!==false).sort((a,b)=>(a.rehearsal-b.rehearsal)||bySort(a,b));
+const spacesAt=loc=>(db.spaces||[]).filter(r=>r.locationId===loc&&r.active!==false).sort(bySort);
 const SUBJ0=INSTR.map((id,i)=>({id,name_pl:TX.pl['i_'+id],name_en:TX.en['i_'+id],name_uk:TX.uk['i_'+id],kind:'music',sort:i+1,active:true}));
 const subjects=()=>(db.subjects&&db.subjects.length?db.subjects:SUBJ0);
 const activeSubj=()=>subjects().filter(s=>s.active!==false).sort(bySort);
@@ -1452,7 +1452,7 @@ function aDayRooms(){
 /* ---------- rehearsal rooms (family tab) ---------- */
 let rm=null;
 const RS=()=>db.settings.room||DEF.room;
-const rehRooms=()=>(db.spaces||[]).filter(r=>r.rehearsal&&r.active!==false).sort((a,b)=>bySort(locOf(a.locationId)||{},locOf(b.locationId)||{})||bySort(a,b));
+const rehRooms=()=>(db.spaces||[]).filter(r=>r.active!==false).sort((a,b)=>bySort(locOf(a.locationId)||{},locOf(b.locationId)||{})||bySort(a,b));
 const rate=(r,people)=>people<=2?r.priceSmall:r.priceGroup;
 function roomStarts(rid,date,hours){
  const s=RS(),out=[],nowM=date===todayK()?new Date().getHours()*60+new Date().getMinutes():-1;
@@ -1571,7 +1571,7 @@ function aPlaces(){
  +`<p class="note" style="margin-top:-8px;max-width:70ch">${t('placesHint')}</p>`
  +LOCS().map(L=>`<section class="panel loc"><div class="loch"><span class="ti">${ic('pin',22)}</span><div><h2>${esc(L.name)}</h2><p class="note">${esc(L.address)}</p></div><button class="btn ghost" data-a="locedit:${L.id}">${t('edit')}</button><button class="btn pri" data-a="roomedit:new:${L.id}">${ic('plus')} ${t('addRoom')}</button></div>
  ${spacesAt(L.id).length?`<div class="rgrid sm">${spacesAt(L.id).map(r=>`<button class="rcard sm" data-a="roomedit:${r.id}">${photoBox(r)}<span class="rb"><span class="rt"><b>${esc(r.name)}</b><span class="rdot" style="--c:${r.color}"></span></span>
- <small class="note">${r.rehearsal?`<span class="tag">${t('rehTag')}</span> ${zl(r.priceSmall)} / ${zl(r.priceGroup)} · `:''}${t('capL')}: ${r.capacity}${db.gcal&&db.gcal['room:'+r.id]?' · Google ✓':''}</small></span></button>`).join('')}</div>`:`<p class="note">${t('noRoomsLoc')}</p>`}</section>`).join('')
+ <small class="note">${zl(r.priceSmall)} / ${zl(r.priceGroup)} · ${t('capL')}: ${r.capacity}${db.gcal&&db.gcal['room:'+r.id]?' · Google ✓':''}</small></span></button>`).join('')}</div>`:`<p class="note">${t('noRoomsLoc')}</p>`}</section>`).join('')
  +((db.locs||[]).some(l=>l.active===false)?`<p class="note">${t('inactiveLocs')}: ${(db.locs||[]).filter(l=>l.active===false).map(l=>esc(l.name)).join(', ')}</p>`:'');
 }
 function openLocForm(id){
@@ -1591,7 +1591,6 @@ function openRoomForm(id,locId){
  <label>${t('roomColor')}<input name="color" type="color" value="${esc(r.color)}"></label>
  <label>${t('roomDesc')}<textarea name="description" maxlength="1500" placeholder="${t('roomDescPh')}">${esc(r.description)}</textarea></label>
  <fieldset><legend>${t('photos')}</legend><div class="phs" id="phs">${photoEdit()}</div><label class="btn ghost upl">${ic('plus')} ${t('addPhoto')}<input type="file" accept="image/*" data-photo multiple hidden></label></fieldset>
- <label class="cons"><input type="checkbox" name="rehearsal"${r.rehearsal?' checked':''}><span>${t('roomReh')}</span></label>
  <div class="row2"><label>${t('priceSmall')}<input name="priceSmall" type="number" min="0" value="${r.priceSmall}"></label><label>${t('priceGroup')}<input name="priceGroup" type="number" min="0" value="${r.priceGroup}"></label></div>
  <label>${t('capL')}<input name="capacity" type="number" min="1" max="60" value="${r.capacity}"></label>
  ${isAdmin()?`<label>${t('gcalId')}<input name="gcal" type="text" value="${esc(db.gcal&&db.gcal['room:'+r.id]||'')}" placeholder="…@group.calendar.google.com" spellcheck="false"><small class="note">${t('gcalHint')}</small></label>`:''}
@@ -2045,7 +2044,7 @@ document.addEventListener('submit',e=>{
  }
  if(f.id==='froom'){
   const id=f.dataset.id,o=id==='new'?null:spaceOf(id);
-  const d={locationId:v.locationId,name:(v.name||'').trim(),color:v.color||'#56607a',description:(v.description||'').trim(),photos:[...(S.photos||[])],rehearsal:!!v.rehearsal,priceSmall:Math.max(0,+v.priceSmall||0),priceGroup:Math.max(0,+v.priceGroup||0),capacity:Math.max(1,+v.capacity||1),active:id==='new'?true:!!v.active,sort:o?o.sort:spacesAt(v.locationId).length+1};
+  const d={locationId:v.locationId,name:(v.name||'').trim(),color:v.color||'#56607a',description:(v.description||'').trim(),photos:[...(S.photos||[])],rehearsal:false,priceSmall:Math.max(0,+v.priceSmall||0),priceGroup:Math.max(0,+v.priceGroup||0),capacity:Math.max(1,+v.capacity||1),active:id==='new'?true:!!v.active,sort:o?o.sort:spacesAt(v.locationId).length+1};
   if(!d.name){toast(t('errFill'));return}const gcal=isAdmin()?(v.gcal||'').trim():undefined;track('room_saved');
   if(LIVE){liveDo(()=>Live.saveSpace(id,d,gcal),t('saved'));return}
   let rid=id;if(id==='new'){rid=uid();db.spaces.push({id:rid,...d})}else Object.assign(o,d);
