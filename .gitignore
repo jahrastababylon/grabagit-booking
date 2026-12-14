@@ -3,3 +3,4 @@ node_modules/
 .env
 supabase/.temp/
 test/gcal/gcal.mjs
+test/notify/notify.mjs
